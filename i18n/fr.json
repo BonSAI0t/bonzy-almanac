@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>Mention IA :</b> cette page a été créée avec Claude (Anthropic). Claude a écrit l'analyseur qui extrait les données de recettes des fichiers de script et de traduction du jeu, ainsi que le code de la page, à partir des consignes et corrections de BonSAI0t. Les données viennent directement des fichiers du jeu. Les règles de recherche viennent du code du jeu lui-même, mais le code peut être mal lu et change entre les mises à jour, et les niveaux de compétence de départ sont notre propre calcul : vérifiez en jeu avant de vous y fier.",
   "footer.translate": "Les noms du jeu viennent des traductions officielles du jeu. Le reste de la page a été traduit automatiquement par Claude, certaines formulations peuvent donc être approximatives.",
   "footer.made": "Fait par BonSAI0t. Retrouvez les streams sur {link}.",
-  "footer.license": "Code de la page © 2026 BonSAI0t, {mit}. Les données de recettes, les noms et l'icône du trait Inventif proviennent des fichiers de Project Zomboid, © The Indie Stone, et ne sont pas couverts par cette licence. Projet de fan, non affilié à The Indie Stone ni approuvé par eux. Drapeaux : flag-icons (MIT).",
+  "footer.license": "Code de la page © 2026 BonSAI0t, {mit}. Les données de recettes, les noms, les icônes et les images de la carte proviennent des fichiers de Project Zomboid, © The Indie Stone, et ne sont pas couverts par cette licence. Projet de fan, non affilié à The Indie Stone ni approuvé par eux. Drapeaux : flag-icons (MIT).",
   "footer.mit": "licence MIT",
   "footer.views": "{n} vues",
   "legend.inventiveAlt": "Icône du trait Inventif",

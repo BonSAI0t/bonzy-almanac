@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>Nota sull'IA:</b> questa pagina è stata fatta con Claude (Anthropic). Claude ha scritto il parser che estrae i dati delle ricette dai file di script e di traduzione del gioco e il codice della pagina, seguendo le indicazioni e le correzioni di BonSAI0t. I dati vengono direttamente dai file di gioco. Le regole di ricerca vengono dal codice del gioco stesso, ma il codice si può leggere male e cambia tra un aggiornamento e l'altro, e i livelli iniziali delle abilità sono un nostro calcolo, quindi controlla nel gioco prima di fidarti.",
   "footer.translate": "I nomi di gioco vengono dalle traduzioni ufficiali del gioco. Il resto della pagina è stato tradotto automaticamente da Claude, quindi qualche frase potrebbe suonare strana.",
   "footer.made": "Fatto da BonSAI0t. Le live sono su {link}.",
-  "footer.license": "Codice della pagina © 2026 BonSAI0t, {mit}. Dati delle ricette, nomi e icona del tratto Inventiva provengono dai file di Project Zomboid, © The Indie Stone, e non rientrano in quella licenza. Progetto di fan, non affiliato né approvato da The Indie Stone. Bandiere: flag-icons (MIT).",
+  "footer.license": "Codice della pagina © 2026 BonSAI0t, {mit}. Dati delle ricette, nomi, icone e immagini della mappa provengono dai file di Project Zomboid, © The Indie Stone, e non rientrano in quella licenza. Progetto di fan, non affiliato né approvato da The Indie Stone. Bandiere: flag-icons (MIT).",
   "footer.mit": "licenza MIT",
   "footer.views": "{n} visualizzazioni",
   "legend.inventiveAlt": "Icona del tratto Inventiva",

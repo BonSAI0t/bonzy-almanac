@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>AI 고지:</b> 이 페이지는 Claude(Anthropic)로 만들었습니다. 게임 스크립트와 번역 파일에서 제작법 데이터를 뽑아내는 파서와 페이지 코드는 BonSAI0t의 요청과 수정에 따라 Claude가 작성했습니다. 데이터는 게임 파일에서 그대로 가져왔습니다. 연구 규칙은 게임 코드 자체에서 나왔지만 코드를 잘못 읽을 수 있고 업데이트마다 바뀌며, 시작 기술 단계는 자체 계산이므로 믿기 전에 게임에서 확인하세요.",
   "footer.translate": "게임 내 이름은 게임 공식 번역에서 가져왔습니다. 나머지는 Claude가 기계 번역했으므로 어색한 표현이 있을 수 있습니다.",
   "footer.made": "제작: BonSAI0t. 방송은 {link}에서.",
-  "footer.license": "페이지 코드 © 2026 BonSAI0t, {mit}. 제작법 데이터, 이름, 발명가 특성 아이콘은 Project Zomboid 게임 파일에서 가져왔으며 © The Indie Stone이고 이 라이선스에 포함되지 않습니다. 팬 프로젝트이며 The Indie Stone과 관련이 없고 승인받지 않았습니다. 국기 이미지: flag-icons (MIT).",
+  "footer.license": "페이지 코드 © 2026 BonSAI0t, {mit}. 제작법 데이터, 이름, 아이콘, 지도 이미지은 Project Zomboid 게임 파일에서 가져왔으며 © The Indie Stone이고 이 라이선스에 포함되지 않습니다. 팬 프로젝트이며 The Indie Stone과 관련이 없고 승인받지 않았습니다. 국기 이미지: flag-icons (MIT).",
   "footer.mit": "MIT 라이선스",
   "footer.views": "조회수 {n}",
   "legend.inventiveAlt": "발명가 특성 아이콘",

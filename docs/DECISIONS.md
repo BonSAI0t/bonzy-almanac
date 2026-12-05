@@ -38,7 +38,7 @@ Each entry shows the decision **as it stands now**. When a decision changes, rew
 2. the site stays non-commercial;
 3. the images stay outside the MIT license (they live in the separate static repo, D16).
 
-The map is a full tile pyramid, because it needs tile-level zoom. Every feature must still work with no image; the trap map works as data alone. The credit sentence is section 2.2 of their terms (last updated Oct 6, 2022), kept in `web/src/config.ts` (`indieStoneCredit`) and the static repo's README, in English as written; the only change is the "(" their page lacks before the address. It is shown under the map on the trap map page.
+The map is a full tile pyramid, because it needs tile-level zoom. Every feature must still work with no image; the trap map works as data alone. The credit sentence is section 2.2 of their terms (last updated Oct 6, 2022), kept in `web/src/config.ts` (`indieStoneCredit`) and the static repo's README, in English as written; the only change is the "(" their page lacks before the address. It is shown in every page's footer, since item and trait icons appear across the site, and under the map on the trap map page.
 **Why:** The Indie Stone's terms allow use of game assets that promotes the game, is non-commercial and carries their credit wording. Rob checked them on 5 Dec 2026.
 **Status:** accepted.
 

@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>MI-közlemény:</b> ez az oldal a Claude (Anthropic) segítségével készült. A Claude írta a parsert, amely a receptadatokat kinyeri a játék szkript- és fordítási fájljaiból, valamint az oldal kódját, BonSAI0t utasításai és javításai alapján. Az adatok közvetlenül a játékfájlokból származnak. A kutatási szabályok a játék saját kódjából erednek, de a kód félreolvasható és frissítésenként változik, a kezdő képességszintek pedig saját számításaink, ezért mielőtt hagyatkoznál rá, ellenőrizd a játékban.",
   "footer.translate": "A játékbeli nevek a játék hivatalos fordításaiból származnak. Az oldal többi részét a Claude gépi fordítással fordította, ezért egyes megfogalmazások pontatlanok lehetnek.",
   "footer.made": "Készítette: BonSAI0t. A streamek itt: {link}.",
-  "footer.license": "Oldalkód © 2026 BonSAI0t, {mit}. A receptadatok, nevek és a Találékony tulajdonság ikonja a Project Zomboid játékfájljaiból származnak, © The Indie Stone, és nem tartoznak e licenc alá. Ez rajongói projekt, nem kapcsolódik a The Indie Stone-hoz, és nem ők támogatják. Zászlók: flag-icons (MIT).",
+  "footer.license": "Oldalkód © 2026 BonSAI0t, {mit}. A receptadatok, nevek, ikonok és térképképek a Project Zomboid játékfájljaiból származnak, © The Indie Stone, és nem tartoznak e licenc alá. Ez rajongói projekt, nem kapcsolódik a The Indie Stone-hoz, és nem ők támogatják. Zászlók: flag-icons (MIT).",
   "footer.mit": "MIT-licenc",
   "footer.views": "{n} megtekintés",
   "legend.inventiveAlt": "A Találékony tulajdonság ikonja",

@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>Yapay zekâ bildirimi:</b> bu sayfa Claude (Anthropic) ile yapıldı. Oyunun betik ve çeviri dosyalarından tarif verilerini çıkaran ayrıştırıcıyı ve sayfa kodunu BonSAI0t'un istekleri ve düzeltmeleriyle Claude yazdı. Veriler doğrudan oyun dosyalarından geliyor. Araştırma kuralları oyunun kendi kodundan geliyor, ama kod yanlış okunabilir ve güncellemeler arasında değişir; başlangıç beceri seviyeleri de bizim hesabımız, bu yüzden güvenmeden önce oyunda kontrol et.",
   "footer.translate": "Oyun içi adlar oyunun resmi çevirilerinden gelir. Sayfanın geri kalanı Claude tarafından makine çevirisiyle çevrildi, bu yüzden bazı ifadeler tuhaf olabilir.",
   "footer.made": "BonSAI0t tarafından yapıldı. Yayınlar {link} adresinde.",
-  "footer.license": "Sayfa kodu © 2026 BonSAI0t, {mit}. Tarif verileri, adlar ve Mucit özelliği simgesi Project Zomboid oyun dosyalarından gelir, © The Indie Stone, ve bu lisansa dahil değildir. Bu bir hayran projesidir; The Indie Stone ile bağlantılı değildir ve onlarca onaylanmamıştır. Bayrak görselleri: flag-icons (MIT).",
+  "footer.license": "Sayfa kodu © 2026 BonSAI0t, {mit}. Tarif verileri, adlar, simgeler ve harita görselleri Project Zomboid oyun dosyalarından gelir, © The Indie Stone, ve bu lisansa dahil değildir. Bu bir hayran projesidir; The Indie Stone ile bağlantılı değildir ve onlarca onaylanmamıştır. Bayrak görselleri: flag-icons (MIT).",
   "footer.mit": "MIT Lisansı",
   "footer.views": "{n} görüntülenme",
   "legend.inventiveAlt": "Mucit özelliği simgesi",

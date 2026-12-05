@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>Avís d'IA:</b> aquesta pàgina s'ha fet amb Claude (Anthropic). Claude va escriure l'analitzador que extreu les dades de receptes dels fitxers de script i traducció del joc, i el codi de la pàgina, seguint les indicacions i correccions de BonSAI0t. Les dades vénen directament dels fitxers del joc. Les regles d'investigació surten del codi del joc mateix, però el codi es pot llegir malament i canvia entre actualitzacions, i els nivells inicials d'habilitat són càlcul nostre, així que comprova-ho al joc abans de refiar-te'n.",
   "footer.translate": "Els noms del joc vénen de les traduccions oficials del joc. La resta de la pàgina l'ha traduït automàticament Claude, així que alguna frase pot sonar estranya.",
   "footer.made": "Fet per BonSAI0t. Mira els directes a {link}.",
-  "footer.license": "Codi de la pàgina © 2026 BonSAI0t, {mit}. Les dades de receptes, els noms i la icona del tret Inventiu provenen dels fitxers de Project Zomboid, © The Indie Stone, i no estan coberts per aquesta llicència. És un projecte de fans, sense relació amb The Indie Stone ni avalat per ells. Banderes: flag-icons (MIT).",
+  "footer.license": "Codi de la pàgina © 2026 BonSAI0t, {mit}. Les dades de receptes, els noms, les icones i les imatges del mapa provenen dels fitxers de Project Zomboid, © The Indie Stone, i no estan coberts per aquesta llicència. És un projecte de fans, sense relació amb The Indie Stone ni avalat per ells. Banderes: flag-icons (MIT).",
   "footer.mit": "llicència MIT",
   "footer.views": "{n} visites",
   "legend.inventiveAlt": "Icona del tret Inventiu",

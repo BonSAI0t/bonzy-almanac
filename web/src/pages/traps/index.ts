@@ -8,6 +8,7 @@ import { loadMap, loadTraps } from "../../core/data";
 import { html, qs, setHtml, type Raw } from "../../core/dom";
 import { itemName } from "../../core/names";
 import type { MapData, Trap, Traps } from "../../types/data";
+import { indieCreditHtml } from "../../widgets/indie-credit";
 import { mapLayer, nearPlace } from "./map-layer";
 
 /** Grid lines every this many squares, when the view is wider than FINE_BELOW squares; else every FINE. */
@@ -31,12 +32,6 @@ const COLORS: Record<string, string> = {
 const color = (item: string): string => COLORS[item] ?? "other";
 
 type View = { x: number; y: number; w: number };
-
-/** The Indie Stone's credit, shown with the map images whenever they are (D7). */
-function creditHtml(): Raw {
-  const c = config.indieStoneCredit;
-  return html`<p class="mapcredit" id="mapcredit" lang="en">${c.before}<a href="${c.siteUrl}" rel="noopener">${c.siteUrl}</a>${c.middle}<a href="${c.termsUrl}" rel="noopener">${c.termsLabel}</a></p>`;
-}
 
 /** "#traps:<x>,<y>,<width>" -> a view, or null. */
 export function parseView(id: string | null): View | null {
@@ -106,7 +101,7 @@ export function trapsPage(): Page {
                   ></svg>
                   <span class="trapxy" id="trapxy" aria-hidden="true"></span>
                 </div>
-                ${map ? creditHtml() : null}
+                ${map ? indieCreditHtml("mapcredit", "mapcredit") : null}
                 <div class="trapsel" id="trapsel" aria-live="polite"></div>
               </div>
               <div class="traplist">

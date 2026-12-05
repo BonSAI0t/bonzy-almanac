@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>Upozornění na AI:</b> tato stránka vznikla s Claude (Anthropic). Claude napsal parser, který vytahuje data receptů ze skriptů a překladových souborů hry, a kód stránky, podle zadání a oprav od BonSAI0t. Data pocházejí přímo z herních souborů. Pravidla výzkumu pocházejí z kódu samotné hry, ale kód lze špatně přečíst a mění se mezi aktualizacemi, a počáteční úrovně dovedností jsou náš vlastní výpočet, takže si to před spolehnutím ověřte ve hře.",
   "footer.translate": "Herní názvy pocházejí z oficiálních překladů hry. Zbytek stránky přeložil strojově Claude, takže některé formulace mohou být nepřesné.",
   "footer.made": "Vytvořil BonSAI0t. Streamy najdete na {link}.",
-  "footer.license": "Kód stránky © 2026 BonSAI0t, {mit}. Data receptů, názvy a ikona vlastnosti Vynalézavý pocházejí z herních souborů Project Zomboid, © The Indie Stone, a tato licence se na ně nevztahuje. Jde o fanouškovský projekt, který není spojen s The Indie Stone ani jimi schválen. Vlajky: flag-icons (MIT).",
+  "footer.license": "Kód stránky © 2026 BonSAI0t, {mit}. Data receptů, názvy, ikony a obrázky mapy pocházejí z herních souborů Project Zomboid, © The Indie Stone, a tato licence se na ně nevztahuje. Jde o fanouškovský projekt, který není spojen s The Indie Stone ani jimi schválen. Vlajky: flag-icons (MIT).",
   "footer.mit": "licence MIT",
   "footer.views": "Zobrazení: {n}",
   "legend.inventiveAlt": "Ikona vlastnosti Vynalézavý",

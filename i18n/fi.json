@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>Tekoälyilmoitus:</b> tämä sivu tehtiin Clauden (Anthropic) avulla. Claude kirjoitti jäsentimen, joka poimii reseptitiedot pelin skripti- ja käännöstiedostoista, sekä sivun koodin BonSAI0t:n ohjeiden ja korjausten pohjalta. Tiedot tulevat suoraan pelitiedostoista. Tutkimussäännöt tulevat pelin omasta koodista, mutta koodin voi lukea väärin ja se muuttuu päivitysten välillä, ja aloitustaitotasot ovat omaa laskentaamme, joten tarkista pelissä ennen kuin luotat niihin.",
   "footer.translate": "Pelin nimet tulevat pelin omista käännöksistä. Muu sivu on Clauden konekääntämä, joten osa sanamuodoista voi olla kömpelöitä.",
   "footer.made": "Tehnyt BonSAI0t. Striimit osoitteessa {link}.",
-  "footer.license": "Sivun koodi © 2026 BonSAI0t, {mit}. Reseptitiedot, nimet ja Kekseliäs-ominaisuuden kuvake ovat Project Zomboidin pelitiedostoista, © The Indie Stone, eikä tämä lisenssi koske niitä. Tämä on faniprojekti, joka ei liity The Indie Stoneen eikä ole sen hyväksymä. Liput: flag-icons (MIT).",
+  "footer.license": "Sivun koodi © 2026 BonSAI0t, {mit}. Reseptitiedot, nimet, kuvakkeet ja karttakuvat ovat Project Zomboidin pelitiedostoista, © The Indie Stone, eikä tämä lisenssi koske niitä. Tämä on faniprojekti, joka ei liity The Indie Stoneen eikä ole sen hyväksymä. Liput: flag-icons (MIT).",
   "footer.mit": "MIT-lisenssi",
   "footer.views": "{n} katselukertaa",
   "legend.inventiveAlt": "Kekseliäs-ominaisuuden kuvake",

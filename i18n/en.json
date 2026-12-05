@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>AI disclosure:</b> this page was built with Claude (Anthropic). Claude wrote the parser that pulls the recipe data out of the game's script and translation files and wrote the page code, working from BonSAI0t's prompts and corrections. The data comes straight from the game files. The research rules come from the game's own code, but code can be misread and things change between updates, and starting skill levels are our own calculation, so check in game before relying on them.",
   "footer.translate": "Game names come from the game's own translations. The rest of the page was machine-translated by Claude, so some wording may be off.",
   "footer.made": "Made by BonSAI0t. Catch the streams at {link}.",
-  "footer.license": "Page code © 2026 BonSAI0t, {mit}. Recipe data, names and the Inventive trait icon come from Project Zomboid game files, © The Indie Stone, and are not covered by that license. This is a fan project, not affiliated with or endorsed by The Indie Stone. Flag images: flag-icons (MIT).",
+  "footer.license": "Page code © 2026 BonSAI0t, {mit}. Recipe data, names, icons and map images come from Project Zomboid game files, © The Indie Stone, and are not covered by that license. This is a fan project, not affiliated with or endorsed by The Indie Stone. Flag images: flag-icons (MIT).",
   "footer.mit": "MIT License",
   "footer.views": "{n} views",
   "legend.inventiveAlt": "Inventive trait icon",

@@ -1,6 +1,7 @@
 // The frame around every page: header (logo, name, game build and data date, Twitch, language, theme),
 // page links, an error banner, the page root and the footer. Re-mounted whole when the language changes.
 import { config } from "../config";
+import { indieCreditHtml } from "../widgets/indie-credit";
 import { stampHtml } from "./stamp";
 import { html, qs, raw, setHtml, type Raw } from "../core/dom";
 import { formatDate } from "../core/format";
@@ -90,6 +91,7 @@ export function mountShell(app: HTMLElement, options: ShellOptions): Shell {
         ${lang.code === "en" ? null : html`<p>${t("footer.translate")}</p>`}
         <p>${tHtml("footer.made", { link: twitch })}</p>
         <p>${tHtml("footer.license", { mit: html`<a href="${config.mitUrl}" rel="noopener">${t("footer.mit")}</a>` })}</p>
+        ${indieCreditHtml("indiecredit")}
         <p class="views" hidden></p>
       </footer>`,
   );

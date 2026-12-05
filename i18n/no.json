@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>KI-merknad:</b> denne siden er laget med Claude (Anthropic). Claude skrev parseren som henter oppskriftsdata fra spillets skript- og oversettelsesfiler, og sidekoden, ut fra BonSAI0t sine instrukser og rettelser. Dataene kommer rett fra spillfilene. Forskningsreglene kommer fra spillets egen kode, men kode kan leses feil og endres mellom oppdateringer, og startferdighetene er vår egen beregning, så sjekk i spillet før du stoler på det.",
   "footer.translate": "Spillnavn kommer fra spillets egne oversettelser. Resten av siden er maskinoversatt av Claude, så noen formuleringer kan være litt rare.",
   "footer.made": "Laget av BonSAI0t. Se strømmene på {link}.",
-  "footer.license": "Sidekode © 2026 BonSAI0t, {mit}. Oppskriftsdata, navn og ikonet for egenskapen Oppfinnsom kommer fra spillfilene til Project Zomboid, © The Indie Stone, og dekkes ikke av den lisensen. Dette er et fanprosjekt, ikke tilknyttet eller godkjent av The Indie Stone. Flagg: flag-icons (MIT).",
+  "footer.license": "Sidekode © 2026 BonSAI0t, {mit}. Oppskriftsdata, navn, ikoner og kartbilder kommer fra spillfilene til Project Zomboid, © The Indie Stone, og dekkes ikke av den lisensen. Dette er et fanprosjekt, ikke tilknyttet eller godkjent av The Indie Stone. Flagg: flag-icons (MIT).",
   "footer.mit": "MIT-lisens",
   "footer.views": "{n} visninger",
   "legend.inventiveAlt": "Ikon for egenskapen Oppfinnsom",

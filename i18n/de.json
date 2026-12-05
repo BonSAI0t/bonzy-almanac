@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>KI-Hinweis:</b> Diese Seite wurde mit Claude (Anthropic) erstellt. Claude hat den Parser geschrieben, der die Rezeptdaten aus den Skript- und Übersetzungsdateien des Spiels liest, und den Seitencode, nach den Vorgaben und Korrekturen von BonSAI0t. Die Daten kommen direkt aus den Spieldateien. Die Forschungsregeln stammen aus dem Spielcode selbst, aber Code kann falsch gelesen werden und sich mit Updates ändern, und die Startfertigkeiten sind unsere eigene Berechnung, also prüfe es im Spiel, bevor du dich darauf verlässt.",
   "footer.translate": "Spielnamen stammen aus den spieleigenen Übersetzungen. Der Rest der Seite wurde von Claude maschinell übersetzt, daher kann manche Formulierung danebenliegen.",
   "footer.made": "Gemacht von BonSAI0t. Die Streams gibt es auf {link}.",
-  "footer.license": "Seitencode © 2026 BonSAI0t, {mit}. Rezeptdaten, Namen und das Symbol der Eigenschaft Erfinderisch stammen aus den Spieldateien von Project Zomboid, © The Indie Stone, und fallen nicht unter diese Lizenz. Dies ist ein Fanprojekt, nicht mit The Indie Stone verbunden oder von ihnen unterstützt. Flaggenbilder: flag-icons (MIT).",
+  "footer.license": "Seitencode © 2026 BonSAI0t, {mit}. Rezeptdaten, Namen, Symbole und Kartenbilder stammen aus den Spieldateien von Project Zomboid, © The Indie Stone, und fallen nicht unter diese Lizenz. Dies ist ein Fanprojekt, nicht mit The Indie Stone verbunden oder von ihnen unterstützt. Flaggenbilder: flag-icons (MIT).",
   "footer.mit": "MIT-Lizenz",
   "footer.views": "{n} Aufrufe",
   "legend.inventiveAlt": "Symbol der Eigenschaft Erfinderisch",

@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>Pengungkapan AI:</b> halaman ini dibuat dengan Claude (Anthropic). Claude menulis parser yang mengambil data resep dari file skrip dan terjemahan game, serta kode halamannya, berdasarkan arahan dan koreksi dari BonSAI0t. Datanya langsung dari file game. Aturan penelitian berasal dari kode game itu sendiri, tetapi kode bisa salah dibaca dan berubah antar pembaruan, dan tingkat skill awal adalah hitungan kami sendiri, jadi cek di game sebelum mengandalkannya.",
   "footer.translate": "Nama dalam game diambil dari terjemahan resmi game. Bagian lain halaman diterjemahkan mesin oleh Claude, jadi beberapa kalimat mungkin terasa janggal.",
   "footer.made": "Dibuat oleh BonSAI0t. Tonton stream-nya di {link}.",
-  "footer.license": "Kode halaman © 2026 BonSAI0t, {mit}. Data resep, nama, dan ikon sifat Inventif berasal dari file game Project Zomboid, © The Indie Stone, dan tidak tercakup lisensi itu. Ini proyek penggemar, tidak berafiliasi dengan atau didukung oleh The Indie Stone. Gambar bendera: flag-icons (MIT).",
+  "footer.license": "Kode halaman © 2026 BonSAI0t, {mit}. Data resep, nama, ikon, dan gambar peta berasal dari file game Project Zomboid, © The Indie Stone, dan tidak tercakup lisensi itu. Ini proyek penggemar, tidak berafiliasi dengan atau didukung oleh The Indie Stone. Gambar bendera: flag-icons (MIT).",
   "footer.mit": "Lisensi MIT",
   "footer.views": "{n} kali dilihat",
   "legend.inventiveAlt": "Ikon sifat Inventif",

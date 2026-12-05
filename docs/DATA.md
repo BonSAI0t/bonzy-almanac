@@ -25,7 +25,7 @@ The patch-day pipeline is not built against v1 (D11); archiving is the only patc
 Game files and anything substantially copied from them are The Indie Stone's. The repo may contain:
 - **Derived data** in `data/` (names, numbers, relationships) as v1 already publishes.
 - **The Inventive icon**, as in v1.
-- **No other game images.** Trait icons, map tiles and similar live in the separate `bonzy-almanac-static` repo (D16) under D7: the page showing them carries The Indie Stone's credit sentence, copied exactly from their terms page (https://projectzomboid.com/blog/support/terms-conditions/), with a link to those terms; the site stays non-commercial; the images stay outside the MIT license. The credit goes on the map page itself, not only in the footer. Every feature must still work without the images; the trap map works as data alone.
+- **No other game images.** Trait icons, map tiles and similar live in the separate `bonzy-almanac-static` repo (D16) under D7: the page showing them carries The Indie Stone's credit sentence, copied exactly from their terms page (https://projectzomboid.com/blog/support/terms-conditions/), with a link to those terms; the site stays non-commercial; the images stay outside the MIT license. Every page carries the credit in its footer, since icons appear across the site; the map page also shows it under the map. Every feature must still work without the images; the trap map works as data alone.
 
 It must never contain raw script dumps, Lua files, translation files or decompiled code.
 

@@ -75,7 +75,7 @@ v2 is item-first. It must show everything v1 shows (information parity), not cop
 
 - **Header:** one bar with the logo (the link back to the start, which also clears stored filters), the site name, game build and data date, a tilted red "v2 · New & improved!" stamp (`app/stamp.ts`, decoration only, with its words in the page's language), Twitch link, language and theme; the page links sit in a row under it. Both wrap on a narrow screen, where the date stacks under the site name so the stamp still fits on the first row, where the Twitch link and the language button shorten to "Twitch" and a flag. Results start near the top: the site's one-line description is in the footer, not the header.
 - **Page links:** Items and recipes, Build a character, Growing seasons, Metalworking path, Credits. Craft path appears once a path has been opened, as in v1.
-- **Footer:** the description with the data date, the AI disclosure, the translation note (not in English), "made by", the license line.
+- **Footer:** the description with the data date, the AI disclosure, the translation note (not in English), "made by", the license line, The Indie Stone's credit sentence (`widgets/indie-credit.ts`, in English, on every page because game icons appear across the site).
 - **Items and recipes page:** search covers items, recipes, magazines and traits. Left column: item list. Right column: the chosen item, then a "Made by" block per recipe, then "Used in". Columns stack on a phone. Recipes with no item output (builds, unknown) are found by recipe name and open directly.
 - **`widgets/recipe-block.ts`** is the one recipe display, used on item pages, search results and the craft path. It carries everything the v1 card does: craft needs (all skills), auto-learn with all/any and the Inventive level, literature by name and id, components with quantity, alternatives ("Any of"), kept/destroyed/wear flags, how-to-get markers on every component, what it makes, the source file, the craft path button, and its verification state.
 - **`widgets/research-block.ts`:** full width. What you need (skills joined by "or", with the Inventive level), then what to hold, grouped by display name with a variant count (`Shin Guard ×10`), each a link. The group and its count cover only the variants that teach this recipe. An expander, closed by default, lists every variant by id.
@@ -101,7 +101,7 @@ bonzy-almanac-static/
 - **A folder per game build** keeps old links working after a map update.
 - **Map tiles:** the lab's full pyramid, five levels, 256 px tiles, level 0 at 1 px per game tile (19,968 × 16,128 px); about 6,577 tiles, roughly 56 MB as PNG (estimate).
 - The v2 build never fetches or copies the static repo. If images fail to load, pages fall back to data-only views.
-- Any page showing game images carries The Indie Stone's credit sentence and link on the page itself (D7).
+- Any page showing game images carries The Indie Stone's credit sentence and link on the page itself (D7): every page has it in the footer, and the trap map also under the map.
 
 ## Styling
 

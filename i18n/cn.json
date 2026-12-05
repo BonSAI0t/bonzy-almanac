@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>AI 说明：</b>本页面由 Claude（Anthropic）协助制作。Claude 编写了从游戏脚本和翻译文件中提取配方数据的解析器以及页面代码，依据的是 BonSAI0t 的提示和修正。数据直接来自游戏文件。研究规则来自游戏本身的代码，但代码可能被误读，也会随更新变化，初始技能等级是我们自己的计算，所以依赖前请在游戏中确认。",
   "footer.translate": "游戏名称来自游戏官方翻译。页面其余部分由 Claude 机器翻译，部分措辞可能不准确。",
   "footer.made": "由 BonSAI0t 制作。直播请看 {link}。",
-  "footer.license": "页面代码 © 2026 BonSAI0t，{mit}。配方数据、名称和创新者特质图标来自 Project Zomboid 游戏文件，© The Indie Stone，不受该许可约束。这是粉丝项目，与 The Indie Stone 无关，也未获其认可。旗帜图片：flag-icons（MIT）。",
+  "footer.license": "页面代码 © 2026 BonSAI0t，{mit}。配方数据、名称、图标和地图图片来自 Project Zomboid 游戏文件，© The Indie Stone，不受该许可约束。这是粉丝项目，与 The Indie Stone 无关，也未获其认可。旗帜图片：flag-icons（MIT）。",
   "footer.mit": "MIT 许可证",
   "footer.views": "浏览量 {n}",
   "legend.inventiveAlt": "创新者特质图标",

@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>Informacja o AI:</b> ta strona powstała z pomocą Claude (Anthropic). Claude napisał parser, który wyciąga dane receptur z plików skryptów i tłumaczeń gry, oraz kod strony, według poleceń i poprawek BonSAI0t. Dane pochodzą wprost z plików gry. Zasady badań pochodzą z samego kodu gry, ale kod można źle odczytać i zmienia się między aktualizacjami, a startowe poziomy umiejętności to nasze własne wyliczenia, więc sprawdź w grze, zanim na tym polegasz.",
   "footer.translate": "Nazwy z gry pochodzą z oficjalnych tłumaczeń gry. Reszta strony została przetłumaczona maszynowo przez Claude, więc niektóre sformułowania mogą być nietrafione.",
   "footer.made": "Autor: BonSAI0t. Streamy na {link}.",
-  "footer.license": "Kod strony © 2026 BonSAI0t, {mit}. Dane receptur, nazwy i ikona cechy Pomysłowość pochodzą z plików Project Zomboid, © The Indie Stone, i nie są objęte tą licencją. To projekt fanowski, niezwiązany z The Indie Stone ani przez nich niepopierany. Flagi: flag-icons (MIT).",
+  "footer.license": "Kod strony © 2026 BonSAI0t, {mit}. Dane receptur, nazwy, ikony i obrazy mapy pochodzą z plików Project Zomboid, © The Indie Stone, i nie są objęte tą licencją. To projekt fanowski, niezwiązany z The Indie Stone ani przez nich niepopierany. Flagi: flag-icons (MIT).",
   "footer.mit": "licencja MIT",
   "footer.views": "Wyświetlenia: {n}",
   "legend.inventiveAlt": "Ikona cechy Pomysłowość",

@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>AI-melding:</b> deze pagina is gemaakt met Claude (Anthropic). Claude schreef de parser die de receptgegevens uit de script- en vertaalbestanden van het spel haalt en de paginacode, op basis van de opdrachten en correcties van BonSAI0t. De gegevens komen rechtstreeks uit de spelbestanden. De onderzoeksregels komen uit de spelcode zelf, maar code kan verkeerd gelezen worden en verandert tussen updates, en de startniveaus zijn onze eigen berekening, dus controleer het in het spel voordat je erop vertrouwt.",
   "footer.translate": "Spelnamen komen uit de eigen vertalingen van het spel. De rest van de pagina is automatisch vertaald door Claude, dus sommige formuleringen kunnen wat vreemd zijn.",
   "footer.made": "Gemaakt door BonSAI0t. Bekijk de streams op {link}.",
-  "footer.license": "Paginacode © 2026 BonSAI0t, {mit}. Receptgegevens, namen en het pictogram van de eigenschap Inventief komen uit de spelbestanden van Project Zomboid, © The Indie Stone, en vallen niet onder die licentie. Dit is een fanproject, niet verbonden aan of goedgekeurd door The Indie Stone. Vlaggen: flag-icons (MIT).",
+  "footer.license": "Paginacode © 2026 BonSAI0t, {mit}. Receptgegevens, namen, pictogrammen en kaartafbeeldingen komen uit de spelbestanden van Project Zomboid, © The Indie Stone, en vallen niet onder die licentie. Dit is een fanproject, niet verbonden aan of goedgekeurd door The Indie Stone. Vlaggen: flag-icons (MIT).",
   "footer.mit": "MIT-licentie",
   "footer.views": "{n} weergaven",
   "legend.inventiveAlt": "Pictogram van de eigenschap Inventief",

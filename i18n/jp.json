@@ -24,7 +24,7 @@
   "footer.aiHtml": "<b>AI について：</b>このページは Claude（Anthropic）で作りました。ゲームのスクリプトと翻訳ファイルからレシピデータを取り出すパーサーとページのコードは、BonSAI0t の指示と修正をもとに Claude が書きました。データはゲームファイルからそのまま取っています。研究ルールはゲーム自体のコードによるものですが、コードを読み違えることもあり、アップデートで変わることもあります。また初期スキルレベルは独自の計算なので、頼る前にゲーム内で確認してください。",
   "footer.translate": "ゲーム内の名前はゲーム公式の翻訳から取っています。ページのその他の部分は Claude による機械翻訳なので、不自然な表現があるかもしれません。",
   "footer.made": "制作：BonSAI0t。配信は {link} で。",
-  "footer.license": "ページのコード © 2026 BonSAI0t、{mit}。レシピデータ、名前、ひらめき特性のアイコンは Project Zomboid のゲームファイル由来で © The Indie Stone であり、このライセンスの対象外です。これはファンプロジェクトで、The Indie Stone とは無関係であり、公認も受けていません。国旗画像：flag-icons（MIT）。",
+  "footer.license": "ページのコード © 2026 BonSAI0t、{mit}。レシピデータ、名前、アイコン、マップ画像は Project Zomboid のゲームファイル由来で © The Indie Stone であり、このライセンスの対象外です。これはファンプロジェクトで、The Indie Stone とは無関係であり、公認も受けていません。国旗画像：flag-icons（MIT）。",
   "footer.mit": "MIT ライセンス",
   "footer.views": "閲覧数 {n}",
   "legend.inventiveAlt": "ひらめき特性のアイコン",

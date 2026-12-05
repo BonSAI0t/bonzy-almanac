@@ -172,3 +172,14 @@ test("the header stamp says v2 and the words in the page's language, tilted, and
     await page.close();
   }
 });
+
+test("every page's footer carries The Indie Stone's credit, in English, with both links", async ({ page }) => {
+  await open(page, { lang: "de", hash: "#items" });
+  for (const route of ["#items", "#build", "#seasons"]) {
+    await page.goto(`./${route}`);
+    const credit = page.locator("footer .indiecredit");
+    await expect(credit).toHaveAttribute("lang", "en");
+    await expect(credit).toContainText("Thanks to The Indie Stone for creating Project Zomboid (https://projectzomboid.com/)");
+    await expect(credit.locator("a").nth(1)).toHaveAttribute("href", "https://projectzomboid.com/blog/support/terms-conditions/");
+  }
+});
