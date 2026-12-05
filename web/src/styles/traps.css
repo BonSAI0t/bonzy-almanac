@@ -1,0 +1,62 @@
+/* Trap map. */
+.trapbar { display: flex; flex-wrap: wrap; gap: var(--gap-2); margin: var(--gap-3) 0; }
+.chipbtn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.chipbtn b { font-weight: 600; color: var(--muted); }
+.chipbtn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chipbtn[aria-pressed="true"] b { color: inherit; }
+/* A trap type's color swatch. */
+.sw { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--muted)); box-shadow: 0 0 0 1px var(--panel); margin-right: 6px; }
+.chipbtn .sw { margin-right: 0; }
+.t-snare { --c: var(--trap-snare); }
+.t-box { --c: var(--trap-box); }
+.t-cage { --c: var(--trap-cage); }
+.t-crate { --c: var(--trap-crate); }
+.t-stick { --c: var(--trap-stick); }
+.t-mouse { --c: var(--trap-mouse); }
+.trapcols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--gap-4); align-items: start; }
+.trapmap { min-width: 0; }
+.trapframe { position: relative; }
+#trapsvg { display: block; width: 100%; max-height: 80vh; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; touch-action: none; cursor: grab; user-select: none; }
+#trapsvg.dragging { cursor: grabbing; }
+#trapsvg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#trapsvg .grid { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#trapsvg .tick { fill: var(--muted); font-family: var(--mono); }
+#trapsvg .dot { fill: var(--c); stroke: var(--panel); stroke-width: 1.5; vector-effect: non-scaling-stroke; cursor: pointer; }
+#trapsvg .dot.sel { stroke: var(--ink); stroke-width: 2.5; }
+.trapxy { position: absolute; left: var(--gap-2); bottom: var(--gap-2); font: 12px/1.5 var(--mono); color: var(--muted); background: var(--panel); padding: 0 6px; border-radius: 4px; pointer-events: none; }
+.trapxy:empty { display: none; }
+.trapzoom { display: flex; justify-content: flex-end; gap: var(--gap-1); margin-bottom: var(--gap-2); }
+.trapzoom button { min-width: 32px; height: 32px; padding: 0 8px; font: inherit; font-size: 13px; line-height: 1; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.trapzoom #trapin, .trapzoom #trapout { font-size: 18px; }
+.trapzoom button:disabled { color: var(--muted); cursor: default; opacity: .6; }
+.trapsel { min-height: 1.5em; margin: var(--gap-2) 0 0; font-size: 13.5px; }
+.trapsel ul { margin: 0; padding: 0; list-style: none; }
+.trapsel li { padding: 2px 0; }
+.trapsel li .sw { vertical-align: -1px; }
+#trapleft { margin-top: var(--gap-4); }
+.traplist { min-width: 0; max-height: 80vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.traphead { display: flex; align-items: center; gap: var(--gap-2); padding: var(--gap-2) var(--gap-3); }
+.traphead input { flex: 1; min-width: 0; font: inherit; font-size: 13.5px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.trapcount { flex: none; font-size: 13px; color: var(--muted); }
+.traplist table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.traplist th { position: sticky; top: 0; background: var(--panel); text-align: left; font-weight: 600; padding: 4px var(--gap-3); border-bottom: 1px solid var(--line); }
+.traplist td { padding: 3px var(--gap-3); border-top: 1px solid var(--line); }
+.traplist td.num { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+.traplist tr { cursor: pointer; }
+.traplist tr.sel td { background: var(--hit); }
+.trapname { display: inline-flex; align-items: center; white-space: nowrap; font: inherit; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+@media (max-width: 820px) {
+  .trapcols { grid-template-columns: minmax(0, 1fr); }
+  .traplist { max-height: 60vh; }
+}
+/* With the game's map under the dots. */
+#trapsvg.hasmap { background: var(--map-bg); }
+#trapsvg.hasmap .grid { stroke: var(--map-grid); }
+#trapsvg.hasmap .tick, #trapsvg .maplbl { fill: var(--map-ink); paint-order: stroke; stroke: var(--map-halo); stroke-width: 3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#trapsvg image.sharp { image-rendering: pixelated; }
+#trapsvg .maplbl { font-style: italic; pointer-events: none; }
+#trapsvg .maplbl-town { font-style: normal; font-weight: 700; letter-spacing: .03em; }
+#trapsvg.hasmap .dot { stroke: var(--map-ring); stroke-width: 2; }
+#trapsvg.hasmap .dot.sel { stroke: var(--map-ink); stroke-width: 3; }
+.mapcredit { margin: var(--gap-1) 0 0; font-size: 12px; color: var(--muted); }
+.traplist td.near { font-size: 12.5px; color: var(--muted); }

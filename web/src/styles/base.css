@@ -1,0 +1,53 @@
+/* Page-wide rules: body, headings, links, form controls, and the small text styles every page uses. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.5 var(--body);
+  padding-inline: var(--gap-4);
+  padding-block: var(--gap-3) 48px;
+}
+
+.wrap {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-4);
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-3);
+  min-width: 0;
+  min-height: 40vh;
+  align-content: start;
+}
+.page:focus { outline: none; }
+
+h1 { font: 700 1.9rem/1 var(--display); letter-spacing: .01em; margin: 0; text-transform: uppercase; overflow-wrap: anywhere; }
+h2 { font: 700 1.35rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); }
+
+input, select {
+  min-width: 0; width: 100%; box-sizing: border-box;
+  font: 14px var(--body); color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 4px; padding: 7px 8px;
+}
+input:focus, select:focus, button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 1px;
+}
+
+.id { font: 12.5px var(--mono); color: var(--muted); word-break: break-word; }
+
+.banner {
+  background: var(--negbg); color: var(--neg);
+  border: 1px solid var(--neg); border-radius: var(--radius);
+  padding: var(--gap-2) var(--gap-3);
+}
+
+.note { font-size: 13px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; max-width: 80ch; }

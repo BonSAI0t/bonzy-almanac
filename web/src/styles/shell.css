@@ -1,0 +1,68 @@
+/* Header, page links and footer (app/shell.ts). */
+.hdr { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-2); }
+.hdr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-2) var(--gap-3); }
+
+.home { display: block; flex: none; border-radius: 8px; line-height: 0; }
+.home img { width: 40px; height: 40px; image-rendering: pixelated; transition: transform .15s; }
+.home:hover img { transform: translateY(-2px) rotate(-3deg); }
+
+.site-name { font: 700 1.6rem/1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+.databuild { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.databuild .id { color: var(--ink); }
+
+.hdr-tools { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--gap-2); min-width: 0; }
+
+.twitch {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 12px var(--body); text-transform: uppercase; letter-spacing: .05em;
+  color: var(--ink); text-decoration: none;
+  border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); padding: 6px 10px;
+}
+.twitch:hover { border-color: var(--accent); }
+.twitch-short { display: none; }
+.twitch .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--twitch); flex: none; }
+.twitch .dot.live { background: var(--live); box-shadow: 0 0 0 0 var(--live-glow); animation: live-pulse 1.6s infinite; }
+.twitch .live-lbl { font: 700 10.5px var(--body); color: var(--live-ink); background: var(--live); border-radius: 3px; padding: 1px 5px; }
+@keyframes live-pulse {
+  70% { box-shadow: 0 0 0 6px var(--live-glow-end); }
+  100% { box-shadow: 0 0 0 0 var(--live-glow-end); }
+}
+
+.theme { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+.theme button {
+  font: 600 12px var(--body); text-transform: uppercase; letter-spacing: .05em;
+  color: var(--muted); background: transparent; border: 0; padding: 6px 10px; cursor: pointer;
+}
+.theme button + button { border-left: 1px solid var(--line); }
+.theme button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: var(--gap-1); border-bottom: 2px solid var(--line); }
+.tabs a {
+  font: 700 1.05rem var(--display); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap;
+  color: var(--muted); text-decoration: none;
+  padding: 6px 12px; border: 2px solid transparent; border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; margin-bottom: -2px;
+}
+.tabs a[aria-current="page"] { color: var(--ink); background: var(--panel); border-color: var(--line); border-bottom: 2px solid var(--panel); }
+
+.foot {
+  border-top: 1px solid var(--line); padding-top: 14px;
+  font-size: 12.5px; color: var(--muted);
+  display: grid; gap: 6px; max-width: 80ch;
+}
+
+@media (max-width: 620px) {
+  .site-name { font-size: 1.35rem; }
+  .twitch-name { display: none; }
+  .twitch-short { display: inline; }
+  .tabs a { font-size: .95rem; padding: 5px 8px; }
+  .theme button { padding: 6px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home img { transition: none; }
+  .home:hover img { transform: none; }
+  .twitch .dot.live { animation: none; }
+}
+
+/* The text shown when JavaScript is off (tools/seo.ts). */
+.nojs { max-width: 70ch; margin: var(--s-5, 24px) auto; padding: 0 16px; font-size: 15px; line-height: 1.5; color: var(--ink); }

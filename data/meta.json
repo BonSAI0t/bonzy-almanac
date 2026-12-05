@@ -1,0 +1,10 @@
+{
+  "game_build": "42.22.2",
+  "inputs": {
+    "lua": "sha256:0fb7eec968681f3f39dcefa6747bceb654092ec65622d74ae9437327049d6f6a",
+    "scripts": "sha256:1ca9fbbf4c869a30a2d5c0116aeccc065fe5a78c8af98e3fdf86ead900a3adae",
+    "translate": "sha256:4fa21e675c3db64a88daee404be9852cae350a65ce22f3ed0d73ef084531cbd6"
+  },
+  "parsed_at": "2026-11-27",
+  "schema": 1
+}

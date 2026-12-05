@@ -1,0 +1,13 @@
+/* Entry point: every stylesheet, in order. One file per widget and page (ARCHITECTURE.md, Styling). */
+@import "./tokens.css";
+@import "./base.css";
+@import "./shell.css";
+@import "./lang-picker.css";
+@import "./controls.css";
+@import "./season-table.css";
+@import "./recipe-block.css";
+@import "./items.css";
+@import "./build.css";
+@import "./tree.css";
+@import "./traps.css";
+@import "./credits.css";

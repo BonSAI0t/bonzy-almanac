@@ -1,0 +1,31 @@
+// The page table: route -> page module, and the label each page has in the navigation.
+import type { Page } from "../app/context";
+import type { PageId } from "../app/router";
+import type { Key } from "../core/i18n";
+import { buildPage } from "./build";
+import { creditsPage } from "./credits";
+import { itemsPage } from "./items";
+import { metalPage } from "./metal";
+import { pathPage } from "./path";
+import { seasonsPage } from "./seasons";
+import { trapsPage } from "./traps";
+
+export const PAGE_LABELS: Record<PageId, Key> = {
+  items: "nav.items",
+  build: "nav.build",
+  seasons: "nav.seasons",
+  metal: "nav.metal",
+  path: "nav.path",
+  traps: "nav.traps",
+  credits: "nav.credits",
+};
+
+export const PAGES: Record<PageId, Page> = {
+  items: itemsPage(),
+  build: buildPage(),
+  seasons: seasonsPage(),
+  metal: metalPage(),
+  path: pathPage(),
+  traps: trapsPage(),
+  credits: creditsPage(),
+};

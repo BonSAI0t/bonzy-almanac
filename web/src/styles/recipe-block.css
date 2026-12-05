@@ -1,0 +1,57 @@
+/* The recipe block (widgets/recipe-block.ts), the research block and the how-to-get markers. */
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-2); }
+.r { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); }
+.r.have { border-color: var(--ok); }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.name { font: 600 15px var(--body); margin: 0; text-transform: none; letter-spacing: 0; }
+.id { font: 12.5px var(--mono); color: var(--muted); word-break: break-word; }
+.meta { color: var(--muted); font-size: 12px; word-break: break-word; }
+.alt { color: var(--muted); font-size: 12px; }
+.pill.ok { background: var(--okbg); color: var(--ok); }
+.pill.no { color: var(--warn); }
+.pathbtn {
+  margin-left: auto; font: 600 11.5px var(--body); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); text-decoration: none;
+  background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer; white-space: nowrap;
+}
+.pathbtn:hover { border-color: var(--accent); }
+
+.grid { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 3px 12px; font-size: 13px; margin: 0; }
+.grid dt { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; overflow-wrap: anywhere; }
+.grid dd { margin: 0; word-break: break-word; }
+.sk { font-family: var(--mono); font-size: 12.5px; background: var(--chip); padding: 1px 6px; border-radius: 3px; display: inline-block; }
+.sk.met { background: var(--okbg); color: var(--ok); }
+.sk .inv { color: var(--muted); }
+
+.clist, .olist { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.clist li { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: var(--gap-2); }
+.qty { font-family: var(--mono); color: var(--muted); text-align: right; }
+.k { font: 600 10.5px var(--mono); background: var(--chip); color: var(--muted); border-radius: 3px; padding: 0 4px; margin-left: var(--gap-1); }
+.flags { font-size: 11.5px; color: var(--muted); }
+.arrow { color: var(--muted); }
+
+.cfind { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; text-align: left; }
+.cfind:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.vcount { font: 12px var(--mono); color: var(--muted); }
+.vids { margin-top: var(--gap-1); }
+.vids summary, .rest summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+.vids ul { margin: var(--gap-1) 0 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 12px; color: var(--muted); }
+
+.rfoot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.verify { font-size: 12px; color: var(--new); }
+
+.obt { display: inline-flex; gap: 2px; margin-left: 5px; vertical-align: -2px; }
+.oi { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 4px; background: var(--chip); color: var(--muted); }
+.oi svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.oi.oC { color: var(--accent); }
+.oi.oL { color: var(--obtain-loot); }
+.oi.oF { color: var(--obtain-forage); }
+.oi.oG { color: var(--obtain-farm); }
+.oi.oA { color: var(--obtain-animals); }
+.oi.oS { color: var(--obtain-fishing); }
+.olegend { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.olegend .obt { margin-left: 0; }
+
+@media (max-width: 520px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid dt { padding-top: 6px; }
+}

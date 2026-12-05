@@ -1,0 +1,94 @@
+# CLAUDE.md: working on The Bonzy Almanac v2
+
+You are Claude (Opus or Fable), and you do all of v2: design, implementation, tests and review of your own work. Read `README.md`, then the docs it lists, before your first edit. `docs/CONVENTIONS.md` is binding. This file covers only what the docs don't: how to work here, where things stand, and what's next.
+
+## Roles
+
+- **Rob:** product calls, pushes and deploys. Any command you give him is **PowerShell**.
+- **Claude (you; Opus or Fable):** everything else. There is no separate reviewer and there are no handoff files (D17). Decisions come from Rob in the session and are recorded in `docs/DECISIONS.md`.
+- **Lab:** ClaudeBridge on BON-PLAY-01. It delivers exports to `C:\claudebridge-lab\exports\almanac\<game_build>\`. You never write mod code.
+
+## Commands (PowerShell, from the repo root)
+
+```powershell
+npm install                                   # once
+npm run check                                 # typecheck + data schema check + i18n check + data, i18n and rule tests
+npm test                                      # browser tests (Playwright, Chromium) against a fresh build
+npm run build                                 # dist/
+npm run serve                                 # build, then http://127.0.0.1:4173/
+npm run shots -- "#items"                     # screenshots/ at 420 and 1200 px, for Rob to look at
+python parser/run.py --game-build 42.22.2     # parse; default paths are in parser/config.json
+python parser/run.py --game-build 42.22.2 --force --parsed-at 2026-11-27   # re-parse the baseline
+python parser/traps.py --csv \\BON-PLAY-01\almanacexports\_found\map_traps.csv --game-build 42.22.2 --scanned-at 2026-12-05   # trap map data
+node tools/map-fetch.mjs http://127.0.0.1:8765 C:\dev\bonzy-almanac-static 42.22.2 C:\temp\map-42.22.2.json   # map tiles + labels from the lab dashboard
+python parser/map.py --map C:\temp\map-42.22.2.json --game-build 42.22.2   # -> data/map.json
+python parser/run.py --v1                     # v1's unchanged parser -> parser/out/v1/
+python tools/data-diff.py C:\temp\Recipies\build\almanac.json C:\temp\Recipies\build\sources.json
+python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Recipies\build\sources.json   # regenerate the first changelog
+```
+
+- The parser is stdlib Python and must run on 3.10.
+- If the input hashes haven't changed, it says so and leaves `data/` alone.
+- Each run writes `parser/out/report.md`. Read it after every parse.
+- A parse that writes data also writes or refreshes `data/changes/<game_build>.json` (DATA.md, Changelog).
+
+## Inputs (never commit, never copy into the repo)
+
+| Input | Path |
+|---|---|
+| Script dump | `C:\temp\Recipies\generated`; the `Claude outputs` folder in it is excluded |
+| Translations | `C:\temp\Recipies\Translate` |
+| Game Lua | `C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media\lua` |
+| v1 data, for `data-diff.py` | `C:\temp\Recipies\build\almanac.json` and `sources.json` |
+| v1 site repo | `C:\dev\bonzy-almanac` (live at https://bonsai0t.github.io/bonzy-almanac/) |
+
+## State (6 Dec 2026)
+
+- **Data contract:** `docs/SCHEMA.md`, reviewed on 5 Dec 2026 with its four conditions applied, and kept in step with `parser/schema.py` since.
+- **Phase 0:** done.
+- **Phase 1, done:**
+  - the parser stages: `scripts`, `farming`, `sources`, `derive` and `packs`;
+  - `schema.py`, which validates the data and generates `web/src/types/data.ts`;
+  - `rules.py`, the research rule;
+  - the lab ingest stage, with the stale-verify-file drop;
+  - `tools/data-diff.py`;
+  - `parser/diff.py`, the changelog, with its schema type;
+  - tests in `tests/parser` and `tests/lab`;
+  - UI strings in `i18n/<code>.json` (28 languages, 254 keys), imported once from v1 with `tools/i18n-import.mjs` and the mapping table `tools/i18n-map.json`;
+  - `tools/i18n-check.mjs`, with tests in `tests/i18n`.
+- **Hand-written content:** `content/credits.json` (6 texts) and `content/metal.json` (118 texts: gates, steps, blockers), each in 28 languages, imported from v1 by `tools/content-import.mjs`. Nothing is left in v1's language packs.
+- **Phase 2, done:** the shell (`web/src/app`), the shared modules (`web/src/core`), and browser tests in `tests/web` covering all 28 languages at 420, 1200 and 1650 px.
+- **Phase 3, done:** all six pages.
+  - Metalworking path (`web/src/pages/metal`, `content/metal.json`, the shared tree parts in `web/src/widgets/tree` and `web/src/widgets/popup.ts`, `tests/web/metal.spec.ts`, parity tree in `tests/parity/metal.json`);
+  - Build a character (`web/src/pages/build`: `model.ts` holds the rules, `index.ts` the page; `tests/web/build.spec.ts`, parity builds in `tests/parity/builds.json`);
+  - Items and recipes (`web/src/pages/items`, the recipe and research blocks and how-to-get markers in `web/src/widgets`, the research rule in `web/src/core/rules.ts`, indexes in `web/src/core/derive.ts`, `tests/web/items.spec.ts`, parity lists in `tests/parity/search.json`). The craft path button already links to `#path:<id>`;
+  - Credits (`web/src/pages/credits`, `content/credits.json`, `tests/web/credits.spec.ts`);
+  - Craft path (`web/src/pages/path`: `model.ts` holds the path rules, `index.ts` the page; `tests/web/path.spec.ts`, parity paths in `tests/parity/paths.json`);
+  - Growing seasons (`web/src/pages/seasons`, `web/src/widgets/season-table.ts`, `tests/web/seasons.spec.ts`, parity numbers in `tests/parity/seasons.json`). Build a character uses the same season table.
+- **Trap map, done** (Rob approved it on Dec 6, 2026): `parser/traps.py` turns the lab's offline map scan into `data/traps.json` (79 placed traps; 8 in seeded basements and 13 decorative mouse traps left out), and `web/src/pages/traps` draws them over the game's map, in the lab dashboard's colors, with labels, a Near column, wheel and keyboard zoom, search, and the view kept in the address. Map tiles (6,577) are in the static repo, `C:devonzy-almanac-static`, on GitHub as BonSAI0t/bonzy-almanac-static with Pages on; labels and the tile index are in `data/map.json`. The Indie Stone's credit sentence shows under the map (D7). Tests: `tests/parser/test_traps.py`, `tests/parser/test_map.py`, `tests/web/traps.spec.ts`. Next for it: in-game photos of each trap from the lab (BACKLOG.md).
+- **Game code:** decompiled in `C:\dev\decompile`; Lua in the Steam Zomboid folder (Inputs table).
+- **Lab share:** `\\BON-PLAY-01\almanacexports` is `C:\claudebridge-lab\exports`, read-only. Its `_found` folder holds the trap scan.
+- **Committed `data/`** lists every item the scripts define (5,092), not only those recipes use. It is the 42.22.2 baseline, parsed with `--parsed-at 2026-11-27` because the inputs are the Nov 27 files.
+  - `data-diff.py` shows 0 unexpected differences from v1. Every difference is a listed correction.
+  - Output is byte-identical whatever the Python hash seed, and the same on the cloud copy as on Rob's PC.
+- **Committed `data/changes/42.22.2.json`** is the first changelog: v1's Nov 27 data against the baseline. 1,910 entries, all `"source": "parser"`, each a listed correction.
+- **Waiting on the lab:** what the 38 `unknown`-output recipes do (the `RecipeCodeOnCreate` functions). The answer feeds a hand-written labels file (BACKLOG.md); nothing in Phase 1 depends on it.
+
+## Next, in order
+
+1. **Phase 4: cutover** (PLAN.md). SEO files, view counter and deploy workflow are done; what is left is Rob's look at the screenshots and the cutover itself (v2 as one commit on top of v1's history, Pages source switched to GitHub Actions). Until then it is developed as `almanac-v2` and the live site stays v1.
+
+Show Rob screenshots at 420 and 1200 px when a phase or a page is done; layout and wording are his call.
+Not yours to start:
+- `lab/sandbox-profile.json` and the fact-check specs come from the lab side. Until the profile exists, ingest rejects every lab file, by design.
+- The patch-day pipeline (D11).
+
+## Rules that bite
+
+- **Docs:** they show the current state only. Rewrite, never append. A changed decision gets its entry rewritten plus one line under Superseded (CONVENTIONS.md, Docs). If code and a doc disagree, fix the doc in the same commit.
+- **Contract changes:** change `docs/SCHEMA.md` and `parser/schema.py` together, and run `python parser/schema.py` to regenerate the TypeScript types.
+- **Corrections:** every new difference from v1 goes into `CORRECTIONS` in `tools/data-diff.py` with a reason, or the diff fails.
+- **Python:** stdlib only. A new dependency needs a DECISIONS.md entry (`lupa` for the foraging stage is the known future case).
+- **Licensing:** never commit game files, Lua, translation files or decompiled code. Game images go only in the separate `bonzy-almanac-static` repo (D7, D16).
+- **Commits:** you commit (Rob's call, Dec 6, 2026): one commit per concern, a page per commit, once `npm run check` and `npm test` pass. Never push; Rob pushes and deploys.
+- **Spelling:** US spelling. English dates are written "Nov 27, 2026".

@@ -1,0 +1,47 @@
+/* Colors, fonts and spacing. v1's values; --new (the logo's purple) is the one added color (D13).
+   Breakpoints, for reference (media queries cannot read custom properties): 620px, 820px, 980px. */
+:root {
+  --bg: #ECEEE8; --panel: #F7F8F4; --ink: #1D221E; --muted: #5E665C; --line: #CDD2C6;
+  --accent: #4E6A2E; --accent-ink: #F3F6EE; --warn: #9A3B22; --chip: #E1E5DA;
+  --ok: #2F6B45; --okbg: #DCEBDF; --hit: #F2E3B8; --neg: #8A3A2A; --negbg: #F1DDD6;
+  --new: #7B3FE4;
+  --twitch: #9146FF; --live: #2EC25B; --live-ink: #FFFFFF; --live-glow: rgba(46, 194, 91, .6); --live-glow-end: rgba(46, 194, 91, 0);
+  --shadow: rgba(0, 0, 0, .25); --veil: rgba(12, 14, 11, .22);
+  /* Growing-season months: the cell color, and the text color that reads on it. Same in both themes. */
+  --season-sow: #7FB069; --season-sow-ink: #14200F;
+  --season-best: #2F8F4E; --season-best-ink: #FFFFFF;
+  --season-risk: #D9A441; --season-risk-ink: #2A1D05;
+  --season-bad: #B5483A; --season-bad-ink: #FFFFFF;
+  /* The trap map's game map: under the tiles (water, the world's edge), grid, label halo and ink, ring round a dot. */
+  --map-bg: #4A5A3A; --map-grid: rgba(0, 0, 0, .22); --map-halo: rgba(255, 255, 255, .85); --map-ink: #111; --map-ring: #FFFFFF;
+  /* Trap types: the Okabe-Ito colors the lab's trap maps use, readable in both themes. */
+  --trap-snare: #E69F00; --trap-box: #0072B2; --trap-cage: #D55E00; --trap-crate: #009E73; --trap-stick: #CC79A7; --trap-mouse: #56B4E9;
+  /* How-to-get markers (v1's colors). */
+  --obtain-loot: #B07D2A; --obtain-forage: #5E9A4C; --obtain-farm: #7FA83C; --obtain-animals: #A0645A; --obtain-fishing: #4B86A8;
+
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --gap-1: 4px; --gap-2: 8px; --gap-3: 12px; --gap-4: 16px; --gap-5: 24px;
+  --radius: 6px;
+  --page-width: 1100px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #151916; --panel: #1D221E; --ink: #E4E8E0; --muted: #98A194; --line: #333B33;
+    --accent: #9DBE6A; --accent-ink: #141813; --warn: #E08A6A; --chip: #2A312A;
+    --ok: #8FD0A5; --okbg: #1F3326; --hit: #4A4023; --neg: #E49A86; --negbg: #3A2420;
+    --new: #B79CF5; --obtain-loot: #D9A441;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151916; --panel: #1D221E; --ink: #E4E8E0; --muted: #98A194; --line: #333B33;
+  --accent: #9DBE6A; --accent-ink: #141813; --warn: #E08A6A; --chip: #2A312A;
+  --ok: #8FD0A5; --okbg: #1F3326; --hit: #4A4023; --neg: #E49A86; --negbg: #3A2420;
+  --new: #B79CF5; --obtain-loot: #D9A441;
+}

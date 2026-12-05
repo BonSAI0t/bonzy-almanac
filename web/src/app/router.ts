@@ -1,0 +1,60 @@
+// Hash routes (ARCHITECTURE.md, Router): #items, #item:<id>, #recipe:<id>, #path:<id>, #build, #seasons, #metal,
+// #traps (or #traps:<x>,<y>,<width>), #credits.
+
+export const PAGE_IDS = ["items", "build", "seasons", "metal", "path", "traps", "credits"] as const;
+export type PageId = (typeof PAGE_IDS)[number];
+
+export type Route = {
+  page: PageId;
+  /** What the page should open: an item, a recipe or a craft path, by id. */
+  view: "item" | "recipe" | "path" | null;
+  id: string | null;
+  /** The hash this route is written as. Differs from the address when an old or unknown hash was given. */
+  hash: string;
+};
+
+// v1 addresses that moved.
+const V1_PAGES: Record<string, PageId> = { recipes: "items" };
+
+const HOME: Route = { page: "items", view: null, id: null, hash: "#items" };
+
+export function parseHash(hash: string): Route {
+  const text = hash.replace(/^#/, "");
+  const colon = text.indexOf(":");
+  const head = colon < 0 ? text : text.slice(0, colon);
+  let id: string | null = null;
+  if (colon >= 0) {
+    try {
+      id = decodeURIComponent(text.slice(colon + 1)) || null;
+    } catch {
+      id = null;
+    }
+  }
+  if (id && (head === "item" || head === "recipe")) {
+    return { page: "items", view: head, id, hash: `#${head}:${encodeURIComponent(id)}` };
+  }
+  // The trap map keeps its view in the address: #traps:<x>,<y>,<width>.
+  if (head === "traps" && id) return { page: "traps", view: null, id, hash: `#traps:${encodeURIComponent(id).replace(/%2C/gi, ",")}` };
+  if (head === "path") return id ? { page: "path", view: "path", id, hash: `#path:${encodeURIComponent(id)}` } : HOME;
+  const page = V1_PAGES[head] ?? (PAGE_IDS as readonly string[]).find((p) => p === head);
+  if (!page || colon >= 0) return HOME;
+  return { page: page as PageId, view: null, id: null, hash: `#${page}` };
+}
+
+export type Router = { current(): Route; stop(): void };
+
+/** Calls onRoute now and on every hash change. An old or unknown hash is rewritten in place, so Back still works. */
+export function startRouter(onRoute: (route: Route) => void): Router {
+  let route = HOME;
+  const apply = (): void => {
+    route = parseHash(window.location.hash);
+    if (window.location.hash !== route.hash) window.history.replaceState(null, "", route.hash);
+    onRoute(route);
+  };
+  window.addEventListener("hashchange", apply);
+  apply();
+  return {
+    current: () => route,
+    stop: () => window.removeEventListener("hashchange", apply),
+  };
+}

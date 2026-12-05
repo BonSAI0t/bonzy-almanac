@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-single/
+parser/out/
+__pycache__/
+*.pyc
+.DS_Store
+_backup-*/
+screenshots/
+test-results/
+playwright-report/

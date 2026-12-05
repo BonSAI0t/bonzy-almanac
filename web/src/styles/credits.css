@@ -1,0 +1,12 @@
+/* Credits page (pages/credits). */
+.credits { display: grid; gap: 10px; max-width: 760px; }
+.credit { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--gap-3) 14px; display: grid; gap: var(--gap-1); }
+.credit .who { display: flex; flex-wrap: wrap; gap: 6px var(--gap-3); align-items: baseline; }
+.credit h2 { font-size: 1.15rem; }
+.credit .who a { font: 13px var(--mono); overflow-wrap: anywhere; }
+.credit ul { margin: 2px 0 0; padding-left: 18px; font-size: 13.5px; }
+
+.live-state { display: inline-flex; align-items: center; gap: 5px; font: 600 11px var(--body); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.live-state i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.live-state.on { color: var(--live); }
+.live-state.on i { background: var(--live); }

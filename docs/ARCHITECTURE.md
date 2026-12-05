@@ -1,0 +1,123 @@
+# Architecture
+
+## Repo layout
+
+```
+almanac-v2/
+  parser/               Python. Game files -> data/*.json. Runs locally only.
+    run.py              Single entry point: python parser/run.py --scripts <dump> --translate <path> --lua <path> --game-build <build> [--lab <dir>]
+    config.json         Default input paths, and v1's data files for the first changelog
+    scriptfile.py       Script dump reader (block tree)
+    stages/             scripts.py, farming.py, sources.py, derive.py (assembles core.json), packs.py (language packs), lab.py (ingests lab exports)
+    rules.py            Research and auto-learn rules (DATA.md, Research rule)
+    v1/                 v1's parser, unchanged; `run.py --v1` reproduces v1's data for tools/data-diff.py
+    schema.py           Validates output; writes web/src/types/data.ts
+    diff.py             Previous vs new data -> data/changes/<game_build>.json
+  data/                 Generated, committed. Input to the web build. Never hand-edited.
+    core.json           Recipes, items, tags, skills, profs, traits, crops, sources
+    meta.json           Schema version, game build, parse date
+    lang/<code>.json    Game-name translations per language
+    changes/<build>.json  Changelog per game build
+    verify/<build>.json   Engine verification records per game build (from the lab)
+  i18n/                 Hand-maintained UI strings
+    en.json             Source of truth
+    <code>.json         One per language
+  content/              Hand-authored data: metalworking gates/nodes, blockers, credits, tips, guides
+  web/
+    index.html          Static shell, no inline JS
+    src/
+      main.ts           Boot: load data, init i18n, mount shell, start router
+      config.ts         Site name, addresses, staticBase
+      app/              shell.ts, router.ts, theme.ts, live.ts, lang-picker.ts, context.ts (what a page is given)
+      core/             i18n.ts, langs.ts, content.ts, data.ts, store.ts, dom.ts, format.ts, text.ts, names.ts (display names), derive.ts (made by, used in, taught by, granted by), recipe-index.ts (what a search matches a recipe by), rules.ts (the research rule)
+      widgets/          season-table.ts, recipe-block.ts, research-block.ts, obtain.ts, popup.ts (the details dialog over a tree), tree/ (edges.ts, highlight.ts)
+      pages/            index.ts (the page table), items/ ("Items and recipes"), build/, seasons/, metal/, path/, traps/, changes/, credits/  (one folder each)
+      styles/           main.css (imports the rest in order), tokens.css, base.css, one .css per widget and page
+    public/             logo/, flags/ (one PNG per language), fonts/ and fonts.css (self-hosted, D18), theme-init.js, robots.txt, og-image.png, Google's verification file, and v1's metalworking chart PNG (kept at its address)
+  lab/                  Fact-check specs, lab export schema, sandbox profile. No mod code (the mod is ClaudeBridge on the lab PC).
+  tools/                build.mjs (esbuild), seo.ts (search and AI files, run by build.mjs), serve.mjs (serves dist/ locally), screenshots.mjs, i18n-check.mjs, i18n-add.mjs (adds a string to all 28 files), i18n-import.mjs and i18n-map.json (the one-time v1 import), content-import.mjs (v1's hand-written content), data-diff.py, translate-todo.mjs
+  tests/                parser/ and lab/ (Python unittest), i18n/ (Node test runner), web/ (Playwright), parity/ (what v1 shows, recorded from v1's data)
+  docs/
+```
+
+## Data flow
+
+```
+game files (local, not in git)
+  -> parser/run.py
+  -> data/*.json  (committed)
+  -> tools/build.mjs (esbuild bundles web/src, copies data/, i18n/, public/; tools/seo.ts writes sitemap.xml, llms.txt and llms-full.txt and fills the page head and no-JavaScript text from data/, with the site's own name and rule code)
+  -> dist/        (static site, any host)
+```
+
+CI starts from committed `data/`, so it never needs the game files.
+
+## Runtime design
+
+- **Boot:** `main.ts` fetches `data/core.json` and `data/meta.json` in parallel with the chosen language (`data/lang/<code>.json` + `i18n/<code>.json`), and checks `meta.schema` against the schema version compiled into the bundle. A mismatched schema or a failed load shows an error banner and mounts no page. English UI strings are compiled into the bundle, so a language that fails to load, or lacks a key, shows English.
+- **Language choice:** the saved one (`bz_lang`), else the first browser language the site has, else English.
+- **State:** no globals. Each page module exports a function returning `{ mount(root, ctx, route), unmount() }`; `pages/index.ts` is the table of them. `ctx` carries `data`, `names` (game names in the current language), `lang`, `t()` and `tHtml()`, `store` and `live`. Pages don't import each other.
+- **Twitch live state:** one watcher (`app/live.ts`) asks Twitch every two minutes about the site's channel and any channel a page has asked it to watch. The header and the Credits page subscribe to it.
+- **Router:** hash-based (`#items`, `#item:<id>`, `#recipe:<id>`, `#path:<id>`, `#build`, `#seasons`, `#metal`, `#traps` or `#traps:<x>,<y>,<width>`, `#credits`). v1's `#recipes` and any unknown hash are rewritten to `#items`, so old links keep working. Router calls `unmount` on the old page and `mount` on the new one.
+- **Language switch:** loads the new language, re-mounts the shell and the current page with a new `ctx`. No page holds translated strings across a switch; pages read game names from `ctx.names`.
+- **Game names:** a language's pack holds only what the game translates, so `ctx.names` is English with that language laid over it (`withEnglish` in `core/data.ts`). `ctx.namesEn` is English alone, so a search also finds the English name.
+- **Filters:** Items and recipes and Build a character keep their filters and the build in storage under v1's keys (`rf`, `build`, `bf`), so they survive a reload and carry over from v1; the logo link clears them, as in v1. Growing seasons keeps its filters in memory between visits and forgets them on reload, as v1's form fields did; the logo link calls each page's `reset()`.
+- **Opening an item:** a page may have `update(route)`. When the address changes but the page does not (`#items` to `#item:<id>`), the page is told and keeps its list and search; without `update` it is mounted again.
+- **Items and recipes on a phone:** the list and the chosen item take turns; the chosen item has a link back to the list. On a wide screen both show, and with nothing chosen the first result is open.
+- **Shared tree:** metalworking and craft path both use `widgets/tree/` for column layout, SVG edges and hover/selection highlighting. Each page supplies its own node model and box renderer. See DECISIONS.md D3.
+- **Popup:** one `widgets/popup.ts` used by both tree pages: bottom-third placement, backdrop, Esc, keep the selected node visible.
+- **Trap map:** `pages/traps` fetches `data/traps.json` when first opened (`loadTraps` in `core/data.ts`), not at start. It draws the traps as dots on a grid of world squares in one SVG, one color per trap type (tokens `--trap-*`, the lab's colors), and lists them beside it with a search box. Zoom with the buttons, the wheel (at the pointer), double-click or the keys; move by dragging or with the arrow keys. A row and its dot select each other; a press on dots drawn over each other lists every trap there. The view is kept in the address as `#traps:<x>,<y>,<width>` (written with `replaceState`, so no history entries), so a link opens the same place. `pages/traps/map-layer.ts` puts the game's map under the dots: `data/map.json` (fetched with the traps, optional) gives the labels and which tiles exist; the coarsest tiles are always drawn and a finer level is added as you zoom in, all from `staticBase` (D16). Towns are labeled from afar, other places closer in, and each trap is listed near a place. Without the map data or the images the page falls back to the grid (D7).
+- **Persistence:** `core/store.ts` wraps localStorage with `bz_` keys, same names as v1 so saved builds and settings carry over.
+
+## Layout (D13)
+
+v2 is item-first. It must show everything v1 shows (information parity), not copy v1's layout.
+
+- **Header:** one bar with the logo (the link back to the start, which also clears stored filters), the site name, game build and data date, Twitch link, language and theme; the page links sit in a row under it. Both wrap on a narrow screen, where the Twitch link and the language button shorten to "Twitch" and a flag. Results start near the top: the site's one-line description is in the footer, not the header.
+- **Page links:** Items and recipes, Build a character, Growing seasons, Metalworking path, Credits. Craft path appears once a path has been opened, as in v1.
+- **Footer:** the description with the data date, the AI disclosure, the translation note (not in English), "made by", the license line.
+- **Items and recipes page:** search covers items, recipes, magazines and traits. Left column: item list. Right column: the chosen item, then a "Made by" block per recipe, then "Used in". Columns stack on a phone. Recipes with no item output (builds, unknown) are found by recipe name and open directly.
+- **`widgets/recipe-block.ts`** is the one recipe display, used on item pages, search results and the craft path. It carries everything the v1 card does: craft needs (all skills), auto-learn with all/any and the Inventive level, literature by name and id, components with quantity, alternatives ("Any of"), kept/destroyed/wear flags, how-to-get markers on every component, what it makes, the source file, the craft path button, and its verification state.
+- **`widgets/research-block.ts`:** full width. What you need (skills joined by "or", with the Inventive level), then what to hold, grouped by display name with a variant count (`Shin Guard ×10`), each a link. The group and its count cover only the variants that teach this recipe. An expander, closed by default, lists every variant by id.
+- **Item page for a variant** shows its id beside the name and its own "Researching this teaches" list.
+- **"Used in" ships with the first item page:** collapsed to a count plus the first ten recipes, with "show all"; built from every recipe's components, including "Any of" alternatives and tag groups.
+- **Verification state** on each recipe: "Not yet checked in game" until `data/verify/` says otherwise.
+- **How-to-get markers are v1's icons** (craftable, lootable, forageable, farmable, animals, fishing).
+- **Kept from v1:** how-to-get legend, "include recipes everyone knows", the unlock-route filter, "my skill" highlighting, the caveat line.
+- **Identity unchanged:** v1's palette, Barlow Condensed headings, IBM Plex text and ids, the book logo. The logo's purple is the only added color, used for "new" and verification marks.
+
+## Static assets (D16)
+
+Game images are not in this repo. They live in the public repo **`bonzy-almanac-static`**, served by GitHub Pages at `https://bonsai0t.github.io/bonzy-almanac-static/`:
+
+```
+bonzy-almanac-static/
+  README.md                         The Indie Stone's credit sentence and link to their terms
+  map/tiles/<game_build>/<level>/tile<x>x<y>.png
+  icons/<kind>/<game_build>/...     later: trait icons and similar
+```
+
+- **One setting:** `staticBase` in the site config holds that address. Pages build every tile and icon URL from it, so changing host is a one-line change.
+- **A folder per game build** keeps old links working after a map update.
+- **Map tiles:** the lab's full pyramid, five levels, 256 px tiles, level 0 at 1 px per game tile (19,968 × 16,128 px); about 6,577 tiles, roughly 56 MB as PNG (estimate).
+- The v2 build never fetches or copies the static repo. If images fail to load, pages fall back to data-only views.
+- Any page showing game images carries The Indie Stone's credit sentence and link on the page itself (D7).
+
+## Styling
+
+- `styles/tokens.css`: colors, fonts and spacing as custom properties, light and dark (system, plus manual override), same values as v1.
+- **View counter:** `app/views.ts`. GoatCounter's script loads only when the page is served from `config.liveHost`, so tests and local builds never count; page changes count as `/#<page>` (craft paths as `#path`). The footer shows the public total and hides the line if it can't be read.
+- **Deploy:** `.github/workflows/deploy.yml` runs `npm run check`, `npm test` and `npm run build` on every push to `main` and publishes `dist/` to GitHub Pages (D8).
+- Fonts are served from the site itself (`public/fonts/`, D18): Latin, Latin Extended and Cyrillic subsets. Barlow Condensed has no Cyrillic, and none of the three covers Thai, Chinese, Japanese or Korean; those fall back to system fonts, as in v1.
+- One stylesheet per widget/page, imported in order by `styles/main.css` and bundled to `dist/main.css`. No inline styles in TS except computed positions.
+- Breakpoints: 620, 820, 980 px (v1's), defined once as constants.
+
+## Build outputs
+
+- `dist/` static site for hosting.
+- `dist/feed.xml` and `dist/changes.json`: changelog feed generated from `data/changes/`.
+- `dist-single/index.html`: everything inlined into one file, for the claude.ai artifact preview and offline use. Same source, different esbuild settings.
+
+## Dependencies
+
+Dev only: `typescript`, `esbuild`, `@playwright/test`. Runtime: none. Adding any dependency needs a DECISIONS.md entry.

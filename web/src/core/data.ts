@@ -1,0 +1,92 @@
+// Loading the generated data (ARCHITECTURE.md, Boot). The only place JSON crosses into typed code.
+import { SCHEMA_VERSION, type Core, type MapData, type Meta, type Traps } from "../types/data";
+import type { Strings } from "./i18n";
+
+type NameMap = Record<string, string>;
+
+/** data/lang/<code>.json: game names per language (DATA.md, Outputs). */
+export type LangPack = {
+  /** The language's own name. */
+  name: string;
+  rn: NameMap; // recipes
+  it: NameMap; // items
+  sk: NameMap; // skills
+  pf: NameMap; // professions
+  /** Traits: [name, description]. */
+  tr: Record<string, [string, string]>;
+  cr: NameMap; // crops
+  st: NameMap; // stations
+  cat: NameMap; // categories
+  fl: NameMap; // flags
+  tg: NameMap; // tags
+  fd: NameMap; // fluids
+  fc: NameMap; // fluid categories
+};
+
+const SECTIONS = ["rn", "it", "sk", "pf", "tr", "cr", "st", "cat", "fl", "tg", "fd", "fc"] as const;
+
+/**
+ * A language's pack holds only what the game translates; English is complete. The result has every English
+ * entry, replaced by the language's own where it has one.
+ */
+export function withEnglish(english: LangPack, own: LangPack): LangPack {
+  const merged = { ...english, name: own.name } as LangPack;
+  for (const section of SECTIONS) {
+    (merged as Record<string, unknown>)[section] = { ...english[section], ...own[section] };
+  }
+  return merged;
+}
+
+export type Data = { core: Core; meta: Meta };
+
+export class LoadError extends Error {}
+export class SchemaError extends Error {}
+
+async function fetchJson<T>(url: string): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(url);
+  } catch (cause) {
+    throw new LoadError(`${url}: ${String(cause)}`);
+  }
+  if (!response.ok) throw new LoadError(`${url}: HTTP ${response.status}`);
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the JSON boundary (CONVENTIONS.md, Code)
+    return (await response.json()) as any as T;
+  } catch (cause) {
+    throw new LoadError(`${url}: ${String(cause)}`);
+  }
+}
+
+/** core.json and meta.json, fetched together. Throws SchemaError when the data is not the version this bundle was built for. */
+export async function loadData(): Promise<Data> {
+  const [core, meta] = await Promise.all([fetchJson<Core>("data/core.json"), fetchJson<Meta>("data/meta.json")]);
+  if (meta.schema !== SCHEMA_VERSION || core.schema !== SCHEMA_VERSION) {
+    throw new SchemaError(`data schema ${meta.schema}/${core.schema}, page expects ${SCHEMA_VERSION}`);
+  }
+  return { core, meta };
+}
+
+/** The trap map's data, fetched when that page is first opened. */
+let traps: Promise<Traps> | null = null;
+export function loadTraps(): Promise<Traps> {
+  traps ??= fetchJson<Traps>("data/traps.json").catch((error: unknown) => {
+    traps = null;
+    throw error;
+  });
+  return traps;
+}
+
+/** The map's labels and tile index (data/map.json), fetched with the trap map. */
+let map: Promise<MapData> | null = null;
+export function loadMap(): Promise<MapData> {
+  map ??= fetchJson<MapData>("data/map.json").catch((error: unknown) => {
+    map = null;
+    throw error;
+  });
+  return map;
+}
+
+export const loadLangPack = (code: string): Promise<LangPack> => fetchJson<LangPack>(`data/lang/${code}.json`);
+
+export const loadStrings = (code: string): Promise<Strings> => fetchJson<Strings>(`i18n/${code}.json`);

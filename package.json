@@ -1,0 +1,23 @@
+{
+  "name": "bonzy-almanac-v2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "data:check": "python parser/schema.py --check",
+    "test:data": "python -m unittest discover -s tests/parser && python -m unittest discover -s tests/lab",
+    "i18n:check": "node tools/i18n-check.mjs",
+    "test:i18n": "node --test \"tests/i18n/*.test.mjs\"",
+    "test:rules": "node --test \"tests/rules/*.test.mjs\"",
+    "check": "npm run typecheck && npm run data:check && npm run i18n:check && npm run test:data && npm run test:i18n && npm run test:rules",
+    "test": "playwright test",
+    "shots": "npm run build && node tools/screenshots.mjs",
+    "serve": "npm run build && node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,32 @@
+/* Growing-season table (widgets/season-table.ts) and the seasons page's filter bar. */
+.seasons-controls { grid-template-columns: 1.5fr 1.3fr 1fr; }
+
+.seasons { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.seasons table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13px; }
+.seasons th, .seasons td { padding: 5px 6px; text-align: left; border-bottom: 1px solid var(--line); font-weight: 400; }
+.seasons thead th { font: 600 11px var(--body); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.seasons th.m, .seasons td.m { text-align: center; width: 34px; padding: 3px 2px; }
+.seasons tbody tr:last-child > * { border-bottom: 0; }
+
+.mc { display: block; height: 18px; border-radius: 3px; background: var(--chip); }
+.mc.sow { background: var(--season-sow); }
+.mc.best { background: var(--season-best); }
+.mc.risk { background: var(--season-risk); }
+.mc.bad { background: var(--season-bad); }
+.mc.now { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+.pill.mpill.best { background: var(--season-best); color: var(--season-best-ink); }
+.pill.mpill.sow { background: var(--season-sow); color: var(--season-sow-ink); }
+.pill.mpill.risk { background: var(--season-risk); color: var(--season-risk-ink); }
+.pill.mpill.bad { background: var(--season-bad); color: var(--season-bad-ink); }
+
+.cropname { font-weight: 600; }
+.cropsub { font-size: 11.5px; color: var(--muted); }
+
+.lg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); align-items: center; }
+.lg span { display: inline-flex; align-items: center; gap: 5px; }
+.lg .mc { width: 16px; height: 12px; display: inline-block; }
+
+@media (max-width: 620px) {
+  .seasons-controls { grid-template-columns: 1fr 1fr; }
+}

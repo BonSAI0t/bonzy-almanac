@@ -1,0 +1,87 @@
+/* Build a character: the character panel (name, occupation, points, traits) and the results under it. */
+.builder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--gap-3); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+.out { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+.build-controls { grid-template-columns: 2fr 1fr; position: static; }
+.side .lbl { display: grid; gap: 3px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); align-content: start; min-width: 0; }
+
+.sidetop {
+  position: sticky; top: 0; z-index: 6; background: var(--panel); margin: -12px -12px 0; padding: var(--gap-3); border-bottom: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0; display: grid; gap: 10px 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; align-items: end;
+}
+.points { display: flex; flex-direction: column; align-items: flex-end; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); min-width: 110px; }
+.points b { font: 600 24px/1.1 var(--mono); color: var(--ink); }
+.points b.bad { color: var(--warn); }
+.sharebtns { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; position: relative; padding-bottom: 2px; }
+.btn { font: 600 12.5px var(--body); background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+
+.info { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); font: 700 12px var(--mono); color: var(--accent); cursor: help; flex: none; }
+.info .tip {
+  display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 7; box-sizing: border-box; background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; font: 400 12.5px/1.45 var(--body); box-shadow: 0 6px 20px var(--shadow);
+  text-transform: none; letter-spacing: 0; text-align: left; cursor: auto;
+}
+.sidetop .info .tip { left: auto; right: 0; width: min(440px, calc(100vw - 32px)); }
+.info:hover .tip, .info:focus .tip, .info:focus-within .tip { display: block; }
+.info code { font-size: 11.5px; word-break: break-all; }
+
+.cgrid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.share { display: grid; gap: 6px; position: relative; min-width: 0; }
+.share input[readonly] { font: 11.5px var(--mono); color: var(--muted); }
+.imp summary { font-size: 12.5px; display: flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; }
+.imp summary::-webkit-details-marker { display: none; }
+.imp summary::before { content: "▸"; font-size: 11px; }
+.imp[open] summary::before { content: "▾"; }
+.imp summary .info { width: 18px; height: 18px; font-size: 11px; }
+.imp input { margin: 6px 0; }
+.chosen, .skillgrid { display: flex; flex-wrap: wrap; gap: var(--gap-1); text-transform: none; letter-spacing: 0; color: var(--ink); }
+.skillgrid { gap: 6px; }
+.chip { font: 12px var(--body); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; background: var(--bg); color: var(--ink); cursor: pointer; }
+.chip.pos { color: var(--ok); }
+.chip.neg { color: var(--neg); }
+.chip.job { cursor: default; color: var(--accent); }
+.chip:hover:not(.job) { text-decoration: line-through; }
+
+.tcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-4); }
+.tsec { display: grid; gap: var(--gap-1); min-width: 0; }
+.tsh { font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .03em; }
+.tsh small { font: 500 11px var(--body); text-transform: none; letter-spacing: 0; color: var(--muted); margin-left: var(--gap-1); }
+.tsh.pos { color: var(--ok); }
+.tsh.neg { color: var(--neg); }
+.traits { display: grid; gap: 2px; max-height: 440px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; padding: 2px; }
+.trait { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--gap-2); align-items: center; padding: 4px 6px; border-radius: 4px; font-size: 13px; cursor: pointer; }
+.trait:hover { background: var(--chip); }
+.trait input { width: auto; margin: 0; }
+.trait > span:nth-child(2) { display: flex; flex-wrap: wrap; min-width: 0; align-items: baseline; }
+.trait .tnm { flex: none; max-width: 100%; overflow-wrap: anywhere; }
+.trait .tdesc { display: none; flex: 1 1 0; font-size: 11.5px; color: var(--muted); margin-left: var(--gap-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.trait .cost { font: 12px var(--mono); }
+.trait.pos .tnm, .trait.pos .cost { color: var(--ok); }
+.trait.neg .tnm, .trait.neg .cost { color: var(--neg); }
+/* A blocked trait is greyed, but the reason stays readable. */
+.trait.dis { cursor: not-allowed; }
+.trait.dis .tnm, .trait.dis .tdesc, .trait.dis .cost, .trait.dis input { opacity: .45; }
+.trait .tclash { flex: none; max-width: 100%; margin-left: var(--gap-2); font-size: 11.5px; font-weight: 600; color: var(--warn); overflow-wrap: anywhere; }
+
+.row { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-1); }
+.rowtop { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.rowtop .name { color: inherit; }
+.why { font-size: 12px; color: var(--muted); }
+.sk.unmet { background: var(--negbg); color: var(--neg); }
+
+@media (min-width: 981px) {
+  .trait .tdesc { display: block; }
+}
+@media (max-width: 980px) {
+  .sidetop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cgrid .share { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  .sidetop { position: static; grid-template-columns: minmax(0, 1fr); }
+  .points { flex-direction: row; justify-content: space-between; align-items: baseline; }
+  .cgrid, .tcols { grid-template-columns: minmax(0, 1fr); }
+  .traits { max-height: 300px; }
+  .build-controls { grid-template-columns: minmax(0, 1fr); }
+}
