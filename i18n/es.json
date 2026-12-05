@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} de sus usos",
   "xp.noPick": "Aún no hay receta: primero sube de nivel de otra forma.",
   "xp.planNote": "Mejor opción: la mayor cantidad de XP por objeto consumido entre las recetas disponibles en ese nivel. Las fabricaciones se redondean hacia arriba, con el multiplicador de arriba, sin libros ni ajustes del servidor.",
-  "xp.free": "No cuesta nada: solo herramientas",
-  "xp.renew": "Renovable: todo lo que se consume se puede recolectar, cultivar, pescar u obtener de animales, o es agua"
+  "xp.renew": "Renovable: todo lo que se consume se puede recolectar, cultivar, pescar u obtener de animales, o es agua",
+  "xp.repairs": "Solo cuando un objeto lo necesita: reparaciones y afilado. No se pueden repetir a voluntad."
 }

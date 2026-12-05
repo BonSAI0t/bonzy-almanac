@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} jeho použití",
   "xp.noPick": "Zatím žádný recept: nejdřív postupte o úroveň jinak.",
   "xp.planNote": "Nejlepší volba: nejvíc XP na spotřebovaný předmět mezi recepty dostupnými na dané úrovni. Počet výrob je zaokrouhlen nahoru, s násobitelem výše, bez knih a nastavení serveru.",
-  "xp.free": "Nic nestojí: jen nástroje",
-  "xp.renew": "Obnovitelné: vše spotřebované lze nasbírat, vypěstovat, chytit na udici nebo získat ze zvířat, nebo je to voda"
+  "xp.renew": "Obnovitelné: vše spotřebované lze nasbírat, vypěstovat, chytit na udici nebo získat ze zvířat, nebo je to voda",
+  "xp.repairs": "Jen když to předmět potřebuje: opravy a broušení. Nedají se opakovat libovolně."
 }

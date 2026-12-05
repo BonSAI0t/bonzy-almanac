@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} dari pemakaiannya",
   "xp.noPick": "Belum ada resep: naikkan tingkat dengan cara lain dulu.",
   "xp.planNote": "Pilihan terbaik: XP terbanyak per item yang dihabiskan di antara resep yang terbuka pada tingkat itu. Jumlah pembuatan dibulatkan ke atas, dengan pengali di atas, tanpa buku atau pengaturan server.",
-  "xp.free": "Tanpa biaya: hanya alat",
-  "xp.renew": "Terbarukan: semua yang dihabiskan bisa dicari, ditanam, dipancing, atau diambil dari hewan, atau berupa air"
+  "xp.renew": "Terbarukan: semua yang dihabiskan bisa dicari, ditanam, dipancing, atau diambil dari hewan, atau berupa air",
+  "xp.repairs": "Hanya saat item membutuhkannya: perbaikan dan pengasahan. Tidak bisa diulang sesuka hati."
 }

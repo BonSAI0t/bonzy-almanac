@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: kullanımlarından {n}",
   "xp.noPick": "Henüz tarif yok: önce başka bir yolla seviye atla.",
   "xp.planNote": "En iyi seçim: o seviyede açık tarifler arasında tüketilen eşya başına en çok XP veren. Üretim sayısı yukarı yuvarlanır; yukarıdaki çarpanla, kitaplar ve sunucu ayarları olmadan hesaplanır.",
-  "xp.free": "Hiçbir şey harcamaz: yalnızca aletler",
-  "xp.renew": "Yenilenebilir: tüketilen her şey toplayarak, tarımla, balık tutarak ya da hayvanlardan elde edilebilir veya sudur"
+  "xp.renew": "Yenilenebilir: tüketilen her şey toplayarak, tarımla, balık tutarak ya da hayvanlardan elde edilebilir veya sudur",
+  "xp.repairs": "Yalnızca bir eşya ihtiyaç duyduğunda: onarım ve bileme. İstenildiği kadar tekrarlanamaz."
 }

@@ -46,7 +46,12 @@ export function groupOf(skill: SkillId): string | null {
 /** `drain` marks an item the game uses up a use at a time (Thread, Glue): `qty` counts uses, not whole items. */
 export type Use = { kind: "item" | "tag" | "fluid"; id: string; qty: number; renewable: boolean; drain: boolean };
 /** A recipe as a training pick: XP per craft, the level it needs, and what each craft uses up. */
-export type Pick = { id: string; amount: number; need: number; uses: Use[]; perItem: number };
+/** `repair` marks a recipe that works on a damaged or dull item (a repair or a sharpening): it can only be made
+ *  when something needs it, so it is no way to train at will. */
+export type Pick = { id: string; amount: number; need: number; uses: Use[]; perItem: number; repair: boolean };
+
+/** Input flags of an item a recipe repairs or sharpens (RecipeCodeOnCreate: genericFixer, sharpenBladeGeneric). */
+const REPAIR_FLAGS = ["IsDamaged", "IsSharpenable"];
 
 /** Obtain flags that never run out: foraged, farmed, from animals, fished. */
 const RENEWABLE = new Set(["F", "G", "A", "S"]);
@@ -85,7 +90,8 @@ export function picks(core: Core, skill: SkillId): Pick[] {
     const uses = usedUp(core, recipe);
     const count = uses.reduce((n, u) => n + (u.kind === "fluid" ? 1 : u.qty), 0);
     const need = recipe.skills.find(([s]) => s === skill)?.[1] ?? 0;
-    return { id, amount, need, uses, perItem: count > 0 ? amount / count : Infinity };
+    const repair = recipe.inputs.some((i) => i.flags.some((f) => REPAIR_FLAGS.includes(f)));
+    return { id, amount, need, uses, perItem: count > 0 ? amount / count : Infinity, repair };
   });
 }
 
@@ -93,13 +99,13 @@ export function picks(core: Core, skill: SkillId): Pick[] {
 export const byEfficiency = (a: Pick, b: Pick): number =>
   b.perItem - a.perItem || b.amount - a.amount || a.id.localeCompare(b.id);
 
-/** Picks that use up nothing (tools only), most XP first. */
-export const freePicks = (list: readonly Pick[]): Pick[] =>
-  list.filter((p) => p.uses.length === 0).sort((a, b) => b.amount - a.amount || a.id.localeCompare(b.id));
-
 /** Picks that use up something, all of it renewable. */
 export const renewablePicks = (list: readonly Pick[]): Pick[] =>
-  list.filter((p) => p.uses.length > 0 && p.uses.every((u) => u.renewable)).sort(byEfficiency);
+  list.filter((p) => !p.repair && p.uses.length > 0 && p.uses.every((u) => u.renewable)).sort(byEfficiency);
+
+/** Repairs and sharpenings, most XP first. */
+export const repairPicks = (list: readonly Pick[]): Pick[] =>
+  list.filter((p) => p.repair).sort((a, b) => b.amount - a.amount || a.id.localeCompare(b.id));
 
 /** The XP multiplier from the starting skill bonus (0 to 3) and traits (IsoGameCharacter.XP.AddXP; recipe
  *  skills are never Fitness, Strength or Running, so their exceptions don't apply). */
@@ -116,7 +122,7 @@ export function multiplier(skill: SkillId, bonus: number, learner: "" | "fast" |
 export function climb(skill: SkillId, list: readonly Pick[], mult: number): { from: number; pick: Pick | null; crafts: number }[] {
   const per = levelXp(skill);
   return per.map((needed, from) => {
-    const pick = list.filter((p) => p.need <= from).sort(byEfficiency)[0] ?? null;
+    const pick = list.filter((p) => !p.repair && p.need <= from).sort(byEfficiency)[0] ?? null;
     return { from, pick, crafts: pick ? Math.ceil(needed / (pick.amount * mult)) : 0 };
   });
 }

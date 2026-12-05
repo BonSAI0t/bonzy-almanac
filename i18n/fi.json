@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} sen käyttökerroista",
   "xp.noPick": "Ei vielä reseptiä: nosta tasoa ensin muulla tavalla.",
   "xp.planNote": "Paras valinta: eniten XP:tä kulutettua esinettä kohden niistä resepteistä, jotka ovat auki sillä tasolla. Valmistuskerrat on pyöristetty ylöspäin, yllä olevalla kertoimella, ilman kirjoja tai palvelinasetuksia.",
-  "xp.free": "Ei maksa mitään: vain työkaluja",
-  "xp.renew": "Uusiutuva: kaiken kulutetun voi kerätä, kasvattaa, kalastaa tai saada eläimistä, tai se on vettä"
+  "xp.renew": "Uusiutuva: kaiken kulutetun voi kerätä, kasvattaa, kalastaa tai saada eläimistä, tai se on vettä",
+  "xp.repairs": "Vain kun esine sitä tarvitsee: korjaukset ja teroitus. Niitä ei voi toistaa mielin määrin."
 }

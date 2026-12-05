@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} of its uses",
   "xp.noPick": "No recipe yet: level up another way first.",
   "xp.planNote": "Best pick: the most XP per item used up among the recipes open at that level. Crafts are rounded up, at the multiplier above, without books or server settings.",
-  "xp.free": "Costs nothing: only tools",
-  "xp.renew": "Renewable: everything used up can be foraged, farmed, fished or taken from animals, or is water"
+  "xp.renew": "Renewable: everything used up can be foraged, farmed, fished or taken from animals, or is water",
+  "xp.repairs": "Only when an item needs it: repairs and sharpening. They can't be repeated at will."
 }

@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} seiner Anwendungen",
   "xp.noPick": "Noch kein Rezept: Steige zuerst auf anderem Weg auf.",
   "xp.planNote": "Beste Wahl: die meisten XP pro verbrauchtem Gegenstand unter den Rezepten, die auf dieser Stufe offen sind. Herstellungen sind aufgerundet, mit dem Multiplikator oben, ohne Bücher oder Servereinstellungen.",
-  "xp.free": "Kostet nichts: nur Werkzeuge",
-  "xp.renew": "Erneuerbar: alles Verbrauchte lässt sich sammeln, anbauen, angeln oder von Tieren gewinnen, oder ist Wasser"
+  "xp.renew": "Erneuerbar: alles Verbrauchte lässt sich sammeln, anbauen, angeln oder von Tieren gewinnen, oder ist Wasser",
+  "xp.repairs": "Nur wenn ein Gegenstand es braucht: Reparieren und Schärfen. Lässt sich nicht beliebig wiederholen."
 }

@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} af dens anvendelser",
   "xp.noPick": "Ingen opskrift endnu: stig først et niveau på en anden måde.",
   "xp.planNote": "Bedste valg: mest XP pr. brugt genstand blandt de opskrifter, der er åbne på det niveau. Fremstillinger rundes op, med multiplikatoren ovenfor, uden bøger eller serverindstillinger.",
-  "xp.free": "Koster intet: kun værktøj",
-  "xp.renew": "Fornyelig: alt, der bruges op, kan sankes, dyrkes, fiskes eller fås fra dyr, eller er vand"
+  "xp.renew": "Fornyelig: alt, der bruges op, kan sankes, dyrkes, fiskes eller fås fra dyr, eller er vand",
+  "xp.repairs": "Kun når en genstand har brug for det: reparationer og slibning. De kan ikke gentages efter behag."
 }

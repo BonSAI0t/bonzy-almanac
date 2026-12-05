@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} dei suoi usi",
   "xp.noPick": "Ancora nessuna ricetta: prima sali di livello in un altro modo.",
   "xp.planNote": "Scelta migliore: il maggior numero di PE per oggetto consumato tra le ricette disponibili a quel livello. Le creazioni sono arrotondate per eccesso, con il moltiplicatore sopra, senza libri né impostazioni del server.",
-  "xp.free": "Non costa nulla: solo attrezzi",
-  "xp.renew": "Rinnovabile: tutto ciò che si consuma si può raccogliere, coltivare, pescare o ricavare dagli animali, oppure è acqua"
+  "xp.renew": "Rinnovabile: tutto ciò che si consuma si può raccogliere, coltivare, pescare o ricavare dagli animali, oppure è acqua",
+  "xp.repairs": "Solo quando un oggetto ne ha bisogno: riparazioni e affilatura. Non si possono ripetere a piacere."
 }

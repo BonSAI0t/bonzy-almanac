@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} dos seus usos",
   "xp.noPick": "Ainda sem receita: suba de nível de outra forma primeiro.",
   "xp.planNote": "Melhor escolha: o máximo de XP por item gasto entre as receitas disponíveis nesse nível. Os fabricos são arredondados para cima, com o multiplicador acima, sem livros nem definições do servidor.",
-  "xp.free": "Não custa nada: só ferramentas",
-  "xp.renew": "Renovável: tudo o que é gasto pode ser recolhido, cultivado, pescado ou obtido de animais, ou é água"
+  "xp.renew": "Renovável: tudo o que é gasto pode ser recolhido, cultivado, pescado ou obtido de animais, ou é água",
+  "xp.repairs": "Só quando um objeto precisa: reparações e afiação. Não se podem repetir à vontade."
 }

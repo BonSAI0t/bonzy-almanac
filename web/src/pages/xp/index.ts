@@ -11,7 +11,7 @@ import { recipeHref } from "../../core/links";
 import { fluidCategoryName, fluidName, itemName, recipeName, skillName, tagName } from "../../core/names";
 import type { SkillId } from "../../types/data";
 import { itemIcon } from "../../widgets/item-icon";
-import { climb, freePicks, groupOf, levelXp, multiplier, picks, renewablePicks, skillBooks, xpRecipes, GROUPS, type Pick, type Use } from "./model";
+import { climb, groupOf, levelXp, multiplier, picks, renewablePicks, repairPicks, skillBooks, xpRecipes, GROUPS, type Pick, type Use } from "./model";
 
 type Way = { text: Localized; amount: Localized; source: string };
 const WAYS = content.ways as Record<string, Way[]>;
@@ -106,12 +106,12 @@ export function xpPage(): Page {
       const usesHtml = (p: Pick): Raw => html`${p.uses.length ? p.uses.map(useText).join(", ") : t("xp.nothing")}`;
       const pickLink = (p: Pick): Raw => html`<a href="${recipeHref(core, p.id)}">${recipeName(names, p.id)}</a>`;
 
-      const pickList = (cls: string, title: string, list: Pick[]): Raw | null =>
+      const pickList = (cls: string, title: string, list: Pick[], shown = PICKS_SHOWN): Raw | null =>
         list.length
           ? html`<h4 class="ptitle">${title}</h4>
               <table class="xprec ${cls}">
                 <thead><tr><th>${t("xp.recipe")}</th><th class="amt">${t("xp.perCraft")}</th><th class="amt">${t("xp.needs")}</th></tr></thead>
-                <tbody>${list.slice(0, PICKS_SHOWN).map((p) => html`<tr><td>${pickLink(p)}<div class="uses">${t("xp.uses")}: ${usesHtml(p)}</div></td><td class="amt">${num(p.amount)}</td><td class="amt">${p.need}</td></tr>`)}</tbody>
+                <tbody>${list.slice(0, shown).map((p) => html`<tr><td>${pickLink(p)}<div class="uses">${t("xp.uses")}: ${usesHtml(p)}</div></td><td class="amt">${num(p.amount)}</td><td class="amt">${p.need}</td></tr>`)}</tbody>
               </table>`
           : null;
 
@@ -145,8 +145,8 @@ export function xpPage(): Page {
             )}</tbody>
           </table></div>
           <p class="alt">${t("xp.planNote")}</p>
-          ${pickList("xpfree", t("xp.free"), freePicks(list))}
-          ${pickList("xprenew", t("xp.renew"), renewablePicks(list))}`;
+          ${pickList("xprenew", t("xp.renew"), renewablePicks(list))}
+          ${pickList("xprepair", t("xp.repairs"), repairPicks(list), Infinity)}`;
       };
       const planHtml = (skill: SkillId): Raw | null =>
         xpRecipes(core, skill).length ? html`<section class="sect xpplan" id="plan">${html`<h3 class="sub">${t("xp.plan")}</h3>`}<div id="planbody">${planBody(skill)}</div></section>` : null;

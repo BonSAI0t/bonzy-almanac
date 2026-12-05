@@ -311,6 +311,6 @@
   "xp.drainUse": "{item} : {n} de ses utilisations",
   "xp.noPick": "Pas encore de recette : montez d'abord de niveau autrement.",
   "xp.planNote": "Meilleur choix : le plus d'XP par objet consommé parmi les recettes accessibles à ce niveau. Les fabrications sont arrondies au supérieur, avec le multiplicateur ci-dessus, sans livres ni réglages du serveur.",
-  "xp.free": "Ne coûte rien : seulement des outils",
-  "xp.renew": "Renouvelable : tout ce qui est consommé peut être cueilli, cultivé, pêché ou tiré des animaux, ou c'est de l'eau"
+  "xp.renew": "Renouvelable : tout ce qui est consommé peut être cueilli, cultivé, pêché ou tiré des animaux, ou c'est de l'eau",
+  "xp.repairs": "Seulement quand un objet en a besoin : réparations et affûtage. Impossible de les répéter à volonté."
 }

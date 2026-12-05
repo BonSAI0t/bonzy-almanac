@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} jego użyć",
   "xp.noPick": "Brak receptury: najpierw awansuj w inny sposób.",
   "xp.planNote": "Najlepszy wybór: najwięcej PD na zużyty przedmiot spośród receptur dostępnych na tym poziomie. Wytworzenia są zaokrąglone w górę, z mnożnikiem powyżej, bez książek i ustawień serwera.",
-  "xp.free": "Nic nie kosztuje: tylko narzędzia",
-  "xp.renew": "Odnawialne: wszystko, co zużywane, można zebrać, wyhodować, złowić lub pozyskać od zwierząt, albo jest to woda"
+  "xp.renew": "Odnawialne: wszystko, co zużywane, można zebrać, wyhodować, złowić lub pozyskać od zwierząt, albo jest to woda",
+  "xp.repairs": "Tylko gdy przedmiot tego potrzebuje: naprawy i ostrzenie. Nie da się ich powtarzać dowolnie."
 }

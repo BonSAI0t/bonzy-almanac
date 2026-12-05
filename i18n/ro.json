@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} din utilizările sale",
   "xp.noPick": "Încă nicio rețetă: urcă mai întâi un nivel în alt mod.",
   "xp.planNote": "Cea mai bună alegere: cel mai mult XP per obiect consumat dintre rețetele disponibile la acel nivel. Fabricările sunt rotunjite în sus, cu multiplicatorul de mai sus, fără cărți sau setări de server.",
-  "xp.free": "Nu costă nimic: doar unelte",
-  "xp.renew": "Regenerabil: tot ce se consumă poate fi cules, cultivat, pescuit sau obținut de la animale, ori este apă"
+  "xp.renew": "Regenerabil: tot ce se consumă poate fi cules, cultivat, pescuit sau obținut de la animale, ori este apă",
+  "xp.repairs": "Doar când un obiect are nevoie: reparații și ascuțire. Nu se pot repeta după bunul plac."
 }

@@ -137,10 +137,14 @@ test("the training plan picks a recipe for each level and counts crafts at the c
   await expect(page.locator(".planctl .mult")).toHaveText(`×${(1.66 * 1.3).toFixed(2).replace(/0$/, "")}`);
 });
 
-test("the plan lists recipes that cost nothing, and counts per-use materials as uses", async ({ page }) => {
+test("repairs and sharpening stay out of the plan and are listed apart; per-use materials count as uses", async ({ page }) => {
   await open(page, { lang: "en", hash: "#xp:Maintenance" });
-  await expect(page.locator(".xpfree tbody tr").first()).toBeVisible();
-  for (const cell of await page.locator(".xpfree .uses").allTextContents()) expect(cell).toBe(`${strings("en")["xp.uses"]}: ${strings("en")["xp.nothing"]}`);
+  const repairs = await page.locator(".xprepair tbody a").evaluateAll((as) => as.map((a) => decodeURIComponent(a.getAttribute("href")!.replace(/^#recipe:/, ""))));
+  expect(repairs).toContain("SharpenBlade");
+  expect(repairs).toContain("FixSaw");
+  const picked = await page.locator(".xpclimb tbody a").evaluateAll((as) => as.map((a) => decodeURIComponent(a.getAttribute("href")!.replace(/^#(recipe|building):/, ""))));
+  expect(picked).toHaveLength(10);
+  for (const id of picked) expect(repairs).not.toContain(id);
   await page.goto("./#xp:Tailoring");
   await expect(page.locator(".xpclimb .uses").first()).toContainText("Thread: 1 of its uses");
   await expect(page.locator(".xprenew tbody tr").first()).toBeVisible();

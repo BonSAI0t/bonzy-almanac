@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} dels seus usos",
   "xp.noPick": "Encara no hi ha cap recepta: primer puja de nivell d'una altra manera.",
   "xp.planNote": "Millor opció: el màxim d'XP per objecte gastat entre les receptes disponibles en aquest nivell. Les fabricacions s'arrodoneixen a l'alça, amb el multiplicador de dalt, sense llibres ni opcions del servidor.",
-  "xp.free": "No costa res: només eines",
-  "xp.renew": "Renovable: tot el que es gasta es pot recol·lectar, conrear, pescar o obtenir d'animals, o és aigua"
+  "xp.renew": "Renovable: tot el que es gasta es pot recol·lectar, conrear, pescar o obtenir d'animals, o és aigua",
+  "xp.repairs": "Només quan un objecte ho necessita: reparacions i esmolada. No es poden repetir a voluntat."
 }

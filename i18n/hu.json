@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} használat belőle",
   "xp.noPick": "Még nincs recept: előbb lépj szintet más módon.",
   "xp.planNote": "Legjobb választás: az adott szinten elérhető receptek közül az, amelyik a legtöbb XP-t adja elhasznált tárgyanként. A készítések száma felfelé van kerekítve, a fenti szorzóval, könyvek és szerverbeállítások nélkül.",
-  "xp.free": "Semmibe sem kerül: csak szerszámok",
-  "xp.renew": "Megújuló: minden elhasznált dolog gyűjthető, termeszthető, kifogható vagy állatokból nyerhető, vagy víz"
+  "xp.renew": "Megújuló: minden elhasznált dolog gyűjthető, termeszthető, kifogható vagy állatokból nyerhető, vagy víz",
+  "xp.repairs": "Csak ha egy tárgynak szüksége van rá: javítás és élezés. Nem ismételhető tetszés szerint."
 }

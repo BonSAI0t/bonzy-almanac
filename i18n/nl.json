@@ -311,6 +311,6 @@
   "xp.drainUse": "{item}: {n} van de keren gebruik",
   "xp.noPick": "Nog geen recept: stijg eerst op een andere manier een niveau.",
   "xp.planNote": "Beste keuze: de meeste XP per verbruikt voorwerp onder de recepten die op dat niveau open zijn. Het aantal keer maken is naar boven afgerond, met de vermenigvuldiger hierboven, zonder boeken of serverinstellingen.",
-  "xp.free": "Kost niets: alleen gereedschap",
-  "xp.renew": "Hernieuwbaar: alles wat verbruikt wordt, kan verzameld, verbouwd, gevist of van dieren gehaald worden, of is water"
+  "xp.renew": "Hernieuwbaar: alles wat verbruikt wordt, kan verzameld, verbouwd, gevist of van dieren gehaald worden, of is water",
+  "xp.repairs": "Alleen als een voorwerp het nodig heeft: reparaties en slijpen. Niet naar believen te herhalen."
 }
