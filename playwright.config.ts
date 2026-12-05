@@ -4,6 +4,8 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "tests/web",
   fullyParallel: true,
+  // A quarter of the CPU cores (4 on Rob's PC): the default half made the machine unusable while tests ran.
+  workers: "25%",
   forbidOnly: !!process.env.CI,
   reporter: [["list"]],
   use: { baseURL: "http://127.0.0.1:4173/", browserName: "chromium" },
