@@ -263,6 +263,7 @@
   "category.Fishing": "낚시",
   "category.Barricades": "바리케이드",
   "xp.intro": "각 기술이 경험치를 얻는 방법으로, 게임 코드에서 읽어 왔습니다. 수치는 각 기술 아래쪽에 있는 배율을 적용하기 전의 값입니다.",
+  "xp.beta": "BETA",
   "xp.skills": "기술",
   "xp.ways": "경험치를 얻는 방법",
   "xp.way": "행동",

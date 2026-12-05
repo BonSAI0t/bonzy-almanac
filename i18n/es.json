@@ -263,6 +263,7 @@
   "category.Fishing": "Pesca",
   "category.Barricades": "Barricadas",
   "xp.intro": "Cómo gana experiencia cada habilidad, según el código del juego. Las cantidades son antes de los multiplicadores que aparecen al final de cada habilidad.",
+  "xp.beta": "BETA",
   "xp.skills": "Habilidades",
   "xp.ways": "Formas de ganar XP",
   "xp.way": "Qué haces",

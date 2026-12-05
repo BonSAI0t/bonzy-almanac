@@ -33,7 +33,7 @@ export function xpPage(): Page {
 
       setHtml(
         root,
-        html`<h1>${t("nav.xp")}</h1>
+        html`<div class="xptitle"><h1>${t("nav.xp")}</h1><span class="beta">${t("xp.beta")}</span></div>
           <p class="lede">${t("xp.intro")}</p>
           <div class="cols" id="cols">
             <nav class="listcol skills" aria-label="${t("xp.skills")}">

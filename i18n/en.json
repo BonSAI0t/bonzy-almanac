@@ -263,6 +263,7 @@
   "category.Fishing": "Fishing",
   "category.Barricades": "Barricades",
   "xp.intro": "How each skill earns experience, read from the game's code. Amounts are before the multipliers at the bottom of each skill.",
+  "xp.beta": "BETA",
   "xp.skills": "Skills",
   "xp.ways": "Ways to gain XP",
   "xp.way": "What you do",

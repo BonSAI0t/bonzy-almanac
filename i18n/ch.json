@@ -263,6 +263,7 @@
   "category.Fishing": "釣魚",
   "category.Barricades": "路障",
   "xp.intro": "每項技能如何獲得經驗，讀取自遊戲程式碼。數值為每項技能底部所列倍率生效之前的數值。",
+  "xp.beta": "BETA",
   "xp.skills": "技能",
   "xp.ways": "獲得經驗的方式",
   "xp.way": "行為",

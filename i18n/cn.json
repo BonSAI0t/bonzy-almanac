@@ -263,6 +263,7 @@
   "category.Fishing": "钓鱼",
   "category.Barricades": "路障",
   "xp.intro": "每项技能如何获得经验，读取自游戏代码。数值为每项技能底部所列倍率生效之前的数值。",
+  "xp.beta": "BETA",
   "xp.skills": "技能",
   "xp.ways": "获得经验的方式",
   "xp.way": "行为",
