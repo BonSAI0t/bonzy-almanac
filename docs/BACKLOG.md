@@ -7,7 +7,6 @@ Features for after parity (Phase 5), from `suggestions-to-add.txt` in v1. Cheape
 | Feature | From | Needs |
 |---|---|---|
 | "What's changed" page, inline "changed in" badges, feed | Bonzy | Changelog data from Phase 1 (D10) |
-| Building: a picture of each build, as placed in the world | Rob | Its sprites from `SpriteConfig` (parser), cut from `Tiles2x.pack` and assembled for multi-tile objects into the static repo (D16) |
 | "What's changed": show the 38 "result decided in Lua" corrections as one collapsed line, not 38 | Bonzy | Part of the page above; filter on `outputs` entries whose new value is `unknown` |
 | Per-recipe effect labels for those 38 recipes ("repairs the item", "opens the can") in place of the generic "the game decides" line | Bonzy | The lab's reading of the `RecipeCodeOnCreate` functions, then a hand-written file in `content/` keyed by recipe id |
 | Engine verification labels on the site | Bonzy | Lab datasets via ClaudeBridge (D11, D14); runs alongside the phases |
