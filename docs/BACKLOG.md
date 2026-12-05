@@ -7,6 +7,7 @@ Features for after parity (Phase 5), from `suggestions-to-add.txt` in v1. Cheape
 | Feature | From | Needs |
 |---|---|---|
 | "What's changed" page, inline "changed in" badges, feed | Bonzy | Changelog data from Phase 1 (D10) |
+| Building: a picture of each build, as placed in the world | Rob | Its sprites from `SpriteConfig` (parser), cut from `Tiles2x.pack` and assembled for multi-tile objects into the static repo (D16) |
 | "What's changed": show the 38 "result decided in Lua" corrections as one collapsed line, not 38 | Bonzy | Part of the page above; filter on `outputs` entries whose new value is `unknown` |
 | Per-recipe effect labels for those 38 recipes ("repairs the item", "opens the can") in place of the generic "the game decides" line | Bonzy | The lab's reading of the `RecipeCodeOnCreate` functions, then a hand-written file in `content/` keyed by recipe id |
 | Engine verification labels on the site | Bonzy | Lab datasets via ClaudeBridge (D11, D14); runs alongside the phases |
@@ -15,7 +16,6 @@ Features for after parity (Phase 5), from `suggestions-to-add.txt` in v1. Cheape
 | Book map links (each book links to its place on the almanac's own map) | bringr | The map page (it reads position from the URL) and book locations from a lab dataset |
 | Foraging tab: search an item, items per category | Bonzy | Parser stage for foraging categories, zones and chances. Run the game's foraging Lua with a stubbed `forageSystem.addForageDef` (e.g. via `lupa`), not regex, because the Lua builds defs in loops; `lupa` needs a DECISIONS.md entry since the parser is stdlib only. Hidden categories (DeadAnimals, FishBait, ForestGoods, ForestRarities, Junk) must be mapped to the visible focuses. |
 | Foraging: floor-item bonuses (wood finds sticks more often, etc.) | Bonzy | Research in decompiled source first, then parser stage |
-| Trait icons on builds | bringr | Image extraction into `bonzy-almanac-static/icons/` (D16); credit on the page (D7) |
 | Genes and propane spawns | bringr | Two parser stages (animal genetics, propane in loot tables) |
 | Guides: combat, how to play, with YouTube links | SoGoodBonzy | `content/guides/` Markdown + renderer, D6 decision |
 

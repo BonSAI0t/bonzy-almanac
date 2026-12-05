@@ -7,7 +7,7 @@ import { expectNoOverflow, open, watchErrors } from "./helpers";
 const CODES = readdirSync("i18n").map((f) => f.slice(0, -5)).sort();
 const WIDTHS = [420, 1200, 1650];
 const strings = (code: string): Record<string, string> => JSON.parse(readFileSync(`i18n/${code}.json`, "utf8"));
-const NAV = ["nav.items", "nav.build", "nav.seasons", "nav.metal", "nav.traps", "nav.credits"];
+const NAV = ["nav.items", "nav.buildings", "nav.build", "nav.seasons", "nav.metal", "nav.traps", "nav.credits"];
 
 test("there are 28 languages", () => {
   expect(CODES).toHaveLength(28);

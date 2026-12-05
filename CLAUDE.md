@@ -77,7 +77,7 @@ python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Reci
 
 ## Next, in order
 
-1. **Phase 5: features** (PLAN.md, BACKLOG.md). Phase 4 is done: v2 went live on Dec 6, 2026 at https://bonsai0t.github.io/bonzy-almanac/, as commits on top of v1's history in `bonzy-almanac` (`C:\dev\bonzy-almanac`), published by its GitHub Actions workflow. `almanac-v2` still holds the full v2 history; which repo later work happens in is Rob's call (until then, mirror each change into `bonzy-almanac` as one commit with the same tree).
+1. **Phase 5: features** (PLAN.md, BACKLOG.md). Done so far: item and trait icons, The Indie Stone's credit in every footer, the Building page (`web/src/pages/buildings`, `tests/web/buildings.spec.ts`). Phase 4 is done: v2 went live on Dec 6, 2026 at https://bonsai0t.github.io/bonzy-almanac/, as commits on top of v1's history in `bonzy-almanac` (`C:\dev\bonzy-almanac`), published by its GitHub Actions workflow. `almanac-v2` still holds the full v2 history; which repo later work happens in is Rob's call (until then, mirror each change into `bonzy-almanac` as one commit with the same tree).
 
 Show Rob screenshots at 420 and 1200 px when a phase or a page is done; layout and wording are his call.
 Not yours to start:

@@ -38,8 +38,8 @@ export type Shell = {
   destroy(): void;
 };
 
-// v1's stored filters and build, cleared by the logo link.
-const RESET_KEYS = ["rf", "bf", "build"];
+// Stored filters (v1's and Building's) and the build, cleared by the logo link.
+const RESET_KEYS = ["rf", "bf", "bdf", "build"];
 
 const THEME_LABELS: Record<ThemeMode, Key> = { auto: "theme.auto", light: "theme.light", dark: "theme.dark" };
 

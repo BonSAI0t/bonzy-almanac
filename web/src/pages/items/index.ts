@@ -10,15 +10,12 @@ import type { Recipe } from "../../types/data";
 import { itemObtain, obtainLegend } from "../../widgets/obtain";
 import { itemIcon } from "../../widgets/item-icon";
 import { autoLearned, recipeBlockHtml, type RecipeBlockOptions } from "../../widgets/recipe-block";
-import { search, type Entry, type Filters, type Results, type Via } from "./search";
+import { search, VIAS, type Entry, type Filters, type Results, type Via } from "./search";
 
 const FIRST_SHOWN = 60;
 const MORE_STEP = 100;
 /** "Used in" and the teaches lists show this many before "show more". */
 const LIST_SHOWN = 10;
-const VIAS: [Via, "route.any" | "route.auto" | "route.research" | "route.book" | "route.grant" | "route.none"][] = [
-  ["", "route.any"], ["auto", "route.auto"], ["research", "route.research"], ["book", "route.book"], ["grant", "route.grant"], ["none", "route.none"],
-];
 
 export function itemsPage(): Page {
   let host: HTMLElement | null = null;

@@ -6,13 +6,17 @@ import type { IndexedRecipe } from "../../core/recipe-index";
 export type Via = "" | "auto" | "research" | "book" | "grant" | "none";
 export type Filters = { query: string; skill: string; level: string; via: Via; all: boolean };
 export const NO_FILTERS: Filters = { query: "", skill: "", level: "", via: "", all: false };
+/** The "unlock via" choices and their labels. */
+export const VIAS: [Via, "route.any" | "route.auto" | "route.research" | "route.book" | "route.grant" | "route.none"][] = [
+  ["", "route.any"], ["auto", "route.auto"], ["research", "route.research"], ["book", "route.book"], ["grant", "route.grant"], ["none", "route.none"],
+];
 
 /** One line of the list: an item, or a recipe that makes no item (a build, or a result the game decides). */
 export type Entry = { kind: "item" | "recipe"; id: string; name: string; score: number };
 export type Results = { recipes: string[]; entries: Entry[] };
 
 /** 0 exact name or output, 1 name contains the query, 2 an output contains it, 9 matched some other way. */
-function nameScore(r: IndexedRecipe, q: string): number {
+export function nameScore(r: IndexedRecipe, q: string): number {
   if (!q) return 9;
   const name = r.name.toLowerCase();
   const english = r.english.toLowerCase();
@@ -22,18 +26,23 @@ function nameScore(r: IndexedRecipe, q: string): number {
   return 9;
 }
 
-function passes(r: IndexedRecipe, f: Filters, q: string): boolean {
+/** The skill and "unlock via" filters, shared with Building. */
+export function skillAndViaPass(r: IndexedRecipe, skill: string, via: Via): boolean {
   const { recipe } = r;
   const auto = recipe.autoLearn.any.length + recipe.autoLearn.all.length > 0;
-  if (!f.all && !recipe.learn && !(q && nameScore(r, q) < 9)) return false;
-  if (q && !r.hay.includes(q)) return false;
-  if (f.skill && ![...recipe.skills, ...recipe.autoLearn.any, ...recipe.autoLearn.all].some(([skill]) => skill === f.skill)) return false;
-  if (f.via === "auto" && !auto) return false;
-  if (f.via === "research" && !(recipe.research.items.length || recipe.research.fromOutput.length)) return false;
-  if (f.via === "book" && !recipe.literature.length) return false;
-  if (f.via === "grant" && !r.granted) return false;
-  if (f.via === "none" && (!recipe.learn || auto || recipe.research.items.length || recipe.literature.length || r.granted)) return false;
+  if (skill && ![...recipe.skills, ...recipe.autoLearn.any, ...recipe.autoLearn.all].some(([s]) => s === skill)) return false;
+  if (via === "auto" && !auto) return false;
+  if (via === "research" && !(recipe.research.items.length || recipe.research.fromOutput.length)) return false;
+  if (via === "book" && !recipe.literature.length) return false;
+  if (via === "grant" && !r.granted) return false;
+  if (via === "none" && (!recipe.learn || auto || recipe.research.items.length || recipe.literature.length || r.granted)) return false;
   return true;
+}
+
+function passes(r: IndexedRecipe, f: Filters, q: string): boolean {
+  if (!f.all && !r.recipe.learn && !(q && nameScore(r, q) < 9)) return false;
+  if (q && !r.hay.includes(q)) return false;
+  return skillAndViaPass(r, f.skill, f.via);
 }
 
 export function search(ctx: Ctx, index: readonly IndexedRecipe[], f: Filters): Results {

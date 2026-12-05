@@ -41,10 +41,11 @@ export function recipeLine(core: Core, names: LangPack, id: string, recipe: Reci
   return `- ${recipeName(names, id)} (${id}): ${parts.join("; ")}`;
 }
 
-type Facts = { date: string; iso: string; build: string; learnable: number; items: number; crops: number; traps: number };
+type Facts = { date: string; iso: string; build: string; learnable: number; items: number; builds: number; crops: number; traps: number };
 
 const PAGES = (f: Facts): [string, string, string][] => [
   ["Items and recipes", "#items", `all ${f.items.toLocaleString("en-US")} items and every recipe, with what makes and uses each item; for a recipe that must be learned, its craft skill, auto-learn level, research level and research items, magazines, and the occupations and traits that grant it.`],
+  ["Building", "#buildings", `the ${f.builds} things the build menu places (walls, furniture, workstations, farm and outdoor objects), each with its materials, tools, skills, time and how to unlock it.`],
   ["Build a character", "#build", "occupation and traits, points, starting skills, recipes known or auto-learned at the start, and saved_builds.txt import and export."],
   ["Growing seasons", "#seasons", `planting, best, poor and bad months for ${f.crops} crops, cold hardiness, and who knows each season.`],
   ["Metalworking path", "#metal", "a gated tech tree from basic tools to the advanced forge and steel, based on Retanaru's Build 42.8.1 tech tree and video \"From Stone To Steel In B42.8.1\" (https://www.youtube.com/watch?v=MElOC7Krygc)."],
@@ -185,6 +186,7 @@ export function writeSeo(out: string): void {
     build: meta.game_build,
     learnable: Object.values(core.recipes).filter((r) => r.learn).length,
     items: Object.keys(core.items).length,
+    builds: Object.values(core.recipes).filter((r) => r.kind === "build").length,
     crops: Object.keys(core.crops).length,
     traps: traps.traps.length,
   };

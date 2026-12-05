@@ -1,6 +1,8 @@
 /* Items and recipes: filter bar, the list on the left, the chosen item or recipe on the right. */
 .items-controls { grid-template-columns: 2fr 1fr 90px 1fr; }
 .items-controls .wide { grid-column: 1 / -1; }
+.buildings-controls { grid-template-columns: 2fr 1fr 1fr 90px 1fr; }
+.entries .needs { font-size: 12px; color: var(--muted); }
 .stats { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 13px; }
 .stats b { color: var(--ink); font-family: var(--mono); font-weight: 500; }
 
@@ -44,4 +46,5 @@
 @media (max-width: 620px) {
   .items-controls { grid-template-columns: 1fr 70px; }
   .items-controls > :first-child { grid-column: 1 / -1; }
+  .buildings-controls > :nth-child(2), .buildings-controls > :nth-child(5) { grid-column: 1 / -1; }
 }

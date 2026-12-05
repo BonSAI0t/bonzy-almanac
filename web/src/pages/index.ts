@@ -3,6 +3,7 @@ import type { Page } from "../app/context";
 import type { PageId } from "../app/router";
 import type { Key } from "../core/i18n";
 import { buildPage } from "./build";
+import { buildingsPage } from "./buildings";
 import { creditsPage } from "./credits";
 import { itemsPage } from "./items";
 import { metalPage } from "./metal";
@@ -12,6 +13,7 @@ import { trapsPage } from "./traps";
 
 export const PAGE_LABELS: Record<PageId, Key> = {
   items: "nav.items",
+  buildings: "nav.buildings",
   build: "nav.build",
   seasons: "nav.seasons",
   metal: "nav.metal",
@@ -22,6 +24,7 @@ export const PAGE_LABELS: Record<PageId, Key> = {
 
 export const PAGES: Record<PageId, Page> = {
   items: itemsPage(),
+  buildings: buildingsPage(),
   build: buildPage(),
   seasons: seasonsPage(),
   metal: metalPage(),
