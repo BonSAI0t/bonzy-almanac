@@ -100,6 +100,22 @@ test("conflicting traits are disabled and say why; chips and Clear traits remove
   await expect(page.locator("label.trait", { has: cowardly })).toHaveAttribute("title", /conflicts with Brave/);
   await expect(page.locator("label.trait", { has: cowardly }).locator(".tclash")).toHaveText("conflicts with Brave");
   await expect(page.locator("label.trait", { has: cowardly }).locator(".tclash")).toBeVisible();
+  // conflicting traits come right after the picked ones, so they're seen without scrolling
+  await page.locator('input[data-t="fastlearner"]').check();
+  const pos = page.locator("#traits-pos label.trait input");
+  const neg = page.locator("#traits-neg label.trait input");
+  // in each list: picked, then greyed out (every one of them), then the rest
+  const order = (list: typeof pos) =>
+    list.evaluateAll((els) => els.map((e) => ((e as HTMLInputElement).checked ? 0 : (e as HTMLInputElement).disabled ? 1 : 2)));
+  for (const list of [pos, neg]) {
+    const ranks = await order(list);
+    expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+  }
+  expect((await order(pos)).slice(0, 2)).toEqual([0, 0]);
+  const negIds = await neg.evaluateAll((els) => els.filter((e) => (e as HTMLInputElement).disabled).map((e) => (e as HTMLInputElement).dataset["t"]));
+  expect(negIds).toContain("cowardly");
+  expect(negIds).toContain("slowlearner");
+  await page.locator('#chosen button[data-rm="fastlearner"]').click();
   await page.locator('#chosen button[data-rm="brave"]').click();
   await expect(cowardly).toBeEnabled();
   await expect(page.locator(".tclash")).toHaveCount(0);

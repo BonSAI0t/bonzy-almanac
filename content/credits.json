@@ -206,6 +206,78 @@
           }
         }
       ]
+    },
+    {
+      "name": "Regnum_Caelorum",
+      "reddit": "Regnum_Caelorum",
+      "ideas": [
+        {
+          "text": {
+            "en": "Traits that conflict with your picks listed right after them on Build a character, so it's clear why they're unavailable (",
+            "ar": "Los rasgos que chocan con los que elegiste aparecen justo después de ellos en Crear personaje, para que se vea por qué no están disponibles (",
+            "ca": "Els trets incompatibles amb els que has triat surten just després d'aquests a Crea un personatge, perquè quedi clar per què no estan disponibles (",
+            "ch": "在「建立角色」中，與已選特質衝突的特質會緊接在已選特質之後列出，讓人一看就知道為何無法選擇（",
+            "cn": "在“创建角色”中，与已选特质冲突的特质会紧接在已选特质之后列出，让人一看就知道为何无法选择（",
+            "cs": "Vlastnosti, které se vylučují s vybranými, jsou na stránce „Vytvořit postavu“ hned za nimi, aby bylo jasné, proč nejsou dostupné (",
+            "da": "Egenskaber, der er i konflikt med dine valg, står lige efter dem under Lav en karakter, så det er tydeligt, hvorfor de ikke kan vælges (",
+            "de": "Eigenschaften, die mit deiner Auswahl kollidieren, stehen in „Charakter planen“ direkt danach, damit klar ist, warum sie nicht wählbar sind (",
+            "es-cl": "Los rasgos que chocan con los que elegiste aparecen justo después de ellos en Crear personaje, para que se vea por qué no están disponibles (",
+            "es-mx": "Los rasgos que chocan con los que elegiste aparecen justo después de ellos en Crear personaje, para que se vea por qué no están disponibles (",
+            "es": "Los rasgos incompatibles con los que has elegido aparecen justo después de ellos en Crear personaje, para que se vea por qué no están disponibles (",
+            "fi": "Valintojesi kanssa ristiriidassa olevat piirteet näkyvät heti niiden jälkeen sivulla ”Luo hahmo”, jotta on selvää, miksi niitä ei voi valita (",
+            "fr": "Les traits incompatibles avec vos choix apparaissent juste après eux dans Créer un personnage, pour qu'on voie pourquoi ils sont indisponibles (",
+            "hu": "A választásaiddal ütköző tulajdonságok közvetlenül utánuk jelennek meg a „Karakter tervezése” oldalon, hogy látszódjon, miért nem választhatók (",
+            "id": "Sifat yang bertentangan dengan pilihanmu ditampilkan tepat setelahnya di Buat karakter, agar jelas mengapa tidak tersedia (",
+            "it": "I tratti in conflitto con quelli scelti compaiono subito dopo di essi in Crea un personaggio, così è chiaro perché non sono disponibili (",
+            "jp": "キャラ作成で、選んだ特性と両立しない特性をその直後に表示し、選べない理由がすぐ分かるように（",
+            "ko": "캐릭터 만들기에서 선택한 특성과 충돌하는 특성을 바로 뒤에 보여 주어 왜 선택할 수 없는지 알 수 있게 함 (",
+            "nl": "Eigenschappen die botsen met je keuzes staan bij Personage maken direct daarna, zodat duidelijk is waarom ze niet beschikbaar zijn (",
+            "no": "Egenskaper som er i konflikt med valgene dine vises rett etter dem under Lag en karakter, så det er tydelig hvorfor de ikke kan velges (",
+            "pl": "Cechy sprzeczne z wybranymi są na stronie „Stwórz postać” tuż za nimi, żeby było jasne, dlaczego są niedostępne (",
+            "pt": "Os traços em conflito com as tuas escolhas aparecem logo a seguir a elas em Criar personagem, para ficar claro porque não estão disponíveis (",
+            "ptbr": "Os traços em conflito com suas escolhas aparecem logo depois delas em Criar personagem, para ficar claro por que não estão disponíveis (",
+            "ro": "Trăsăturile incompatibile cu alegerile tale apar imediat după ele în Creează personaj, ca să fie clar de ce nu sunt disponibile (",
+            "ru": "Черты, несовместимые с выбранными, показываются сразу после них на странице «Создать персонажа», чтобы было видно, почему они недоступны (",
+            "th": "ในหน้าสร้างตัวละคร คุณลักษณะที่ขัดกับที่เลือกไว้จะแสดงต่อจากที่เลือกทันที เพื่อให้เห็นว่าทำไมเลือกไม่ได้ (",
+            "tr": "Karakter oluştur'da seçimlerinle çakışan özellikler hemen onlardan sonra listelenir, böylece neden seçilemedikleri anlaşılır (",
+            "ua": "Риси, несумісні з обраними, показано одразу після них на сторінці «Створити персонажа», щоб було видно, чому вони недоступні ("
+          },
+          "link": {
+            "href": "https://www.reddit.com/r/projectzomboid/s/dtyZovdEnB",
+            "label": "r/projectzomboid"
+          },
+          "after": {
+            "en": ")",
+            "ar": ")",
+            "ca": ")",
+            "ch": "）",
+            "cn": "）",
+            "cs": ")",
+            "da": ")",
+            "de": ")",
+            "es-cl": ")",
+            "es-mx": ")",
+            "es": ")",
+            "fi": ")",
+            "fr": ")",
+            "hu": ")",
+            "id": ")",
+            "it": ")",
+            "jp": "）",
+            "ko": ")",
+            "nl": ")",
+            "no": ")",
+            "pl": ")",
+            "pt": ")",
+            "ptbr": ")",
+            "ro": ")",
+            "ru": ")",
+            "th": ")",
+            "tr": ")",
+            "ua": ")"
+          }
+        }
+      ]
     }
   ]
 }

@@ -6,7 +6,7 @@ import { localized, type Localized } from "../../core/content";
 import { html, setHtml, type Raw } from "../../core/dom";
 
 type Idea = { text: Localized; link?: { href: string; label: string }; after?: Localized };
-type Credit = { name: string; twitch?: string; youtube?: string; ideas: Idea[] };
+type Credit = { name: string; twitch?: string; youtube?: string; reddit?: string; ideas: Idea[] };
 
 const CREDITS: Credit[] = content.credits;
 
@@ -29,6 +29,7 @@ function creditHtml(credit: Credit, ctx: Ctx): Raw {
             <span class="live-state" data-live="${login}"><i aria-hidden="true"></i><span></span></span>`
         : null}
       ${credit.youtube ? external(`https://www.youtube.com/${credit.youtube}`, `youtube.com/${credit.youtube}`) : null}
+      ${credit.reddit ? external(`https://www.reddit.com/user/${encodeURIComponent(credit.reddit)}/`, `reddit.com/u/${credit.reddit}`) : null}
     </div>
     <ul>
       ${credit.ideas.map((idea) => ideaHtml(idea, ctx.lang.code))}

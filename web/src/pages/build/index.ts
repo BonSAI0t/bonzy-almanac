@@ -117,12 +117,16 @@ export function buildPage(): Page {
         const granted = grantedTraits(core, build.prof);
         const active = [...granted, ...build.traits];
         const find = el.tq.value.trim().toLowerCase();
+        // Picked traits first, then those a pick or the occupation rules out (so players see why they are greyed
+        // out without scrolling), then the rest (Regnum_Caelorum's suggestion, credits).
+        const clashes = (id: string): boolean => !build.traits.includes(id) && !!excludedBy(core, id, active);
         const list = Object.keys(core.traits)
           .filter((id) => !core.traits[id]?.profOnly)
           .filter((id) => !find || traitName(id).toLowerCase().includes(find) || (names.tr[id]?.[1] ?? "").toLowerCase().includes(find))
           .sort(
             (a, b) =>
               Number(build.traits.includes(b)) - Number(build.traits.includes(a)) ||
+              Number(clashes(b)) - Number(clashes(a)) ||
               Math.abs(core.traits[a]?.cost ?? 0) - Math.abs(core.traits[b]?.cost ?? 0) ||
               collate(traitName(a), traitName(b)),
           );
