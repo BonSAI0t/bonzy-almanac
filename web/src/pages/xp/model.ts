@@ -12,8 +12,9 @@ export const GROUPS: readonly (readonly [string, readonly SkillId[]])[] = [
   ["FarmingCategory", ["Farming", "Husbandry", "Butchering"]],
 ];
 
-const NORMAL = [50, 100, 200, 500, 1000, 2000, 3000, 4000, 5000, 6000];
-const PASSIVE = [1000, 2000, 4000, 6000, 12000, 20000, 40000, 60000, 80000, 100000];
+// PerkFactory.init's values; AddPerk stores each times 1.5, which is what the game uses.
+const NORMAL = [50, 100, 200, 500, 1000, 2000, 3000, 4000, 5000, 6000].map((n) => Math.floor(n * 1.5));
+const PASSIVE = [1000, 2000, 4000, 6000, 12000, 20000, 40000, 60000, 80000, 100000].map((n) => Math.floor(n * 1.5));
 
 /** XP needed for each of levels 1 to 10 (PerkFactory.AddPerk): Fitness and Strength need far more. */
 export function levelXp(skill: SkillId): readonly number[] {

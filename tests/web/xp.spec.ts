@@ -55,15 +55,16 @@ test("a skill's address opens it with its ways, recipes by XP, books and levels"
   await page.locator(".xpbooks li a").first().click();
   await expect(page).toHaveURL(/#item:Base\.BookCarpentry1$/);
   await page.goBack();
-  // levels: 50 for level 1, 6,000 for level 10, 21,850 in all
-  await expect(page.locator(".xplevels tbody tr").first().locator("td").first()).toHaveText("50");
-  await expect(page.locator(".xplevels tbody tr").nth(1).locator("td").last()).toHaveText("21,850");
+  // levels: the game stores each value times 1.5: 75 for level 1, 9,000 for level 10, 32,775 in all
+  await expect(page.locator(".xplevels tbody tr").first().locator("td").first()).toHaveText("75");
+  await expect(page.locator(".xplevels tbody tr").nth(1).locator("td").last()).toHaveText("32,775");
   await expect(page.locator(".xpmult li")).toHaveCount(9);
 });
 
 test("Fitness and Strength need far more XP; skills with no recipe or book say so", async ({ page }) => {
   await open(page, { lang: "en", hash: "#xp:Strength" });
-  await expect(page.locator(".xplevels tbody tr").nth(1).locator("td").last()).toHaveText("325,000");
+  await expect(page.locator(".xplevels tbody tr").first().locator("td").first()).toHaveText("1,500");
+  await expect(page.locator(".xplevels tbody tr").nth(1).locator("td").last()).toHaveText("487,500");
   await expect(page.locator(".xprecipes .alt")).toHaveText(strings("en")["xp.noRecipes"] as string);
   await expect(page.locator(".xpbooks")).toHaveCount(0);
   await page.locator("[data-skill=Carving]").click();
