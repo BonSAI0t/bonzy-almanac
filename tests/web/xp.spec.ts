@@ -171,7 +171,7 @@ for (const code of ["en", "de", "jp", "th", "ru", "ar"]) {
     await open(page, { lang: code, hash: "#xp:Husbandry" });
     await expect(page.locator("h1")).toHaveText(strings(code)["nav.xp"] as string);
     await expect(page.locator(".xptitle .beta b")).toHaveText(strings(code)["xp.beta"] as string);
-    await expect(page.locator(".xptitle .beta small")).toHaveText(strings(code)["xp.betaNote"] as string);
+    await expect(page.locator(".xptitle .beta small")).toHaveText([strings(code)["xp.betaNote"] as string, strings(code)["xp.slop"] as string]);
     const first = content.ways["Husbandry"]![0]!;
     await expect(page.locator(".xpways tbody tr").first().locator("td").first()).toHaveText(first.text[code] ?? first.text["en"]!);
     await expectNoOverflow(page);

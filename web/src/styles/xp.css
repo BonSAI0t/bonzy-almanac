@@ -40,3 +40,4 @@
 .beta b { font: inherit; }
 .beta small { font: 700 12px/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; margin: 2px 0 3px; }
 @media (max-width: 620px) { .beta small { font-size: 10px; } }
+.beta small.slop { margin-top: -2px; }

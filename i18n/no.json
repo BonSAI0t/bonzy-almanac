@@ -265,6 +265,7 @@
   "xp.intro": "Hvordan hver ferdighet gir erfaring, lest fra spillets kode. Mengdene er før multiplikatorene nederst under hver ferdighet.",
   "xp.beta": "BETA",
   "xp.betaNote": "Kan inneholde feil",
+  "xp.slop": "(Advarsel: KI-søppel)",
   "xp.skills": "Ferdigheter",
   "xp.ways": "Måter å få XP på",
   "xp.way": "Hva du gjør",

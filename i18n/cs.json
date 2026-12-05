@@ -265,6 +265,7 @@
   "xp.intro": "Jak která dovednost získává zkušenosti, podle kódu hry. Hodnoty platí před násobiteli uvedenými dole u každé dovednosti.",
   "xp.beta": "BETA",
   "xp.betaNote": "Počítejte s nepřesnostmi",
+  "xp.slop": "(Varování: AI slop)",
   "xp.skills": "Dovednosti",
   "xp.ways": "Jak získat XP",
   "xp.way": "Co děláte",
