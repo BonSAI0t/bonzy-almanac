@@ -88,7 +88,7 @@ The map is a full tile pyramid, because it needs tile-level zoom. Every feature 
 
 ## D16: Static assets repo
 **Decision:** Game images live in their own public repo, `bonzy-almanac-static`, published by GitHub Pages at `https://bonsai0t.github.io/bonzy-almanac-static/` (a repo name can't contain a slash, so not `/bonzy-almanac/static/`). The site repo holds no game images. Layout: `map/tiles/<game_build>/<level>/tile<x>x<y>.png`, later `icons/<kind>/<game_build>/…`; its README carries the credit sentence and link. The site has one setting, `staticBase`, from which all image URLs are built. The v2 build never fetches or copies the static repo. The lab's offline map scan becomes `data/traps.json` through `parser/traps.py`. Map tiles and labels are copied from the lab dashboard by `tools/map-fetch.mjs`: the tiles into a checkout of the static repo at `C:\dev\bonzy-almanac-static` (Rob pushes it), the labels and tile index into `data/map.json`. The Trap map page draws the tiles under the traps and still works with none (D7). Seeded basement traps are excluded.
-Today it holds the map tiles (`map/tiles/`) and the item and trait icons (`icons/`, from `parser/icons.py`).
+Today it holds the map tiles (`map/tiles/`) and the item, trait and build icons (`icons/`, from `parser/icons.py`).
 **Why:** Keeps licensed game art physically outside the MIT-licensed site repo, keeps ~56 MB of tiles out of the site's history, and makes moving the images a one-line change.
 **Status:** accepted.
 

@@ -120,7 +120,7 @@ TYPES: dict[str, Any] = {
     "MapLabel": O(name=STR, kind=E("town", "place", "building", "forest", "water"), x=INT, y=INT),
     "MapData": O(schema=INT, game_build=STR, tile=INT, extent=O(x=INT, y=INT), labels=L(R("MapLabel")),
                  tiles=M(L(T(INT, INT)))),
-    "Icons": O(schema=INT, game_build=STR, icons=L(STR)),
+    "Icons": O(schema=INT, game_build=STR, icons=L(STR), builds=M(STR)),
     "VerifyFile": O(schema=INT, game_build=STR, sandbox_profile=STR, inputs=O(scripts=STR, lua=STR),
                     datasets=M(O(run_date=STR, bridge_version=STR, file_sha256=STR)), facts=M(R("VerifyRecord"))),
 }

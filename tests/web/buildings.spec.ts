@@ -82,3 +82,19 @@ for (const code of ["en", "de", "jp", "th", "ru", "ar"]) {
     });
   }
 }
+
+test("each build shows the build menu's icon in the list and before its name, and none when the icon list can't be read", async ({ page }) => {
+  await open(page, { lang: "en", hash: "#building:SandbagWall" });
+  const src = "https://bonsai0t.github.io/bonzy-almanac-static/icons/42.22.2/Build_SandbagWall.png";
+  await expect(page.locator('#list a[href="#building:SandbagWall"] img.bicon')).toHaveAttribute("src", src);
+  await expect(page.locator("#detail .r h3 img.bicon")).toHaveAttribute("src", src);
+  await expect(page.locator("#detail .r h3 img.bicon")).toHaveAttribute("alt", "");
+  await page.goto("./#recipe:Forge_Bar");
+  await expect(page.locator("#detail img.bicon")).toHaveCount(0);
+
+  const other = await page.context().newPage();
+  await other.route("**/data/icons.json", (route) => route.abort());
+  await other.goto("./#building:SandbagWall");
+  await expect(other.locator("#detail .r h3")).toBeVisible();
+  await expect(other.locator("img.bicon")).toHaveCount(0);
+});

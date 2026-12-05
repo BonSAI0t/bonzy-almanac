@@ -22,7 +22,7 @@ python parser/run.py --game-build 42.22.2 --force --parsed-at 2026-11-27   # re-
 python parser/traps.py --csv \\BON-PLAY-01\almanacexports\_found\map_traps.csv --game-build 42.22.2 --scanned-at 2026-12-05   # trap map data
 node tools/map-fetch.mjs http://127.0.0.1:8765 C:\dev\bonzy-almanac-static 42.22.2 C:\temp\map-42.22.2.json   # map tiles + labels from the lab dashboard
 python parser/map.py --map C:\temp\map-42.22.2.json --game-build 42.22.2   # -> data/map.json
-python parser/icons.py --game-build 42.22.2     # item and trait icons -> the static repo, and data/icons.json
+python parser/icons.py --game-build 42.22.2     # item, trait and build icons -> the static repo, and data/icons.json
 python parser/run.py --v1                     # v1's unchanged parser -> parser/out/v1/
 python tools/data-diff.py C:\temp\Recipies\build\almanac.json C:\temp\Recipies\build\sources.json
 python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Recipies\build\sources.json   # regenerate the first changelog

@@ -69,6 +69,52 @@ class Rule(unittest.TestCase):
         self.assertEqual(_trait_icon("cook2"), "trait_cook2")
 
 
+class BuildIcon(unittest.TestCase):
+    CORE = {"recipes": {"B": {"inputs": [{"kind": "item", "ids": ["Base.Log"]}]},
+                        "T": {"inputs": [{"kind": "tag", "tags": ["base:hammer"]}]}},
+            "items": {"Base.Log": {"icon": "Item_Log"}}}
+
+    def test_ui_style_icon_wins(self):
+        entity = """component UiConfig {
+            entityStyle = ES_B,
+        }
+        component CraftRecipe {
+            icon = WaterTank,
+        }"""
+        self.assertEqual(icons.build_icon(self.CORE, "B", entity, {"ES_B": "Build_B"}), "Build_B")
+
+    def test_then_the_recipes_own_icon_then_its_first_item(self):
+        own = """component UiConfig {
+            entityStyle = ES_X,
+        }
+        component CraftRecipe {
+            icon = Haytuft.png,
+        }"""
+        self.assertEqual(icons.build_icon(self.CORE, "B", own, {}), "Item_Haytuft")
+        self.assertEqual(icons.build_icon(self.CORE, "B", "component CraftRecipe { time = 1, }", {}), "Item_Log")
+        self.assertIsNone(icons.build_icon(self.CORE, "T", "component CraftRecipe { time = 1, }", {}))
+
+    def test_skin_styles_with_nested_blocks(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "a_xuiSkin.txt"), "w", encoding="utf-8") as f:
+                f.write("""module Base {
+                    xuiSkin default {
+                        entity ES_T {
+                            Icon = Build_T,
+                            components { CraftLogic {
+                                x = 1,
+                            } }
+                        }
+                    }
+                    xuiSkin other {
+                        entity ES_O {
+                            Icon = Build_O,
+                        }
+                    }
+                }""")
+            self.assertEqual(icons.skin_icons(d), {"ES_T": "Build_T"})
+
+
 class Committed(unittest.TestCase):
     def test_icons_json(self):
         data = json.load(open(os.path.join(ROOT, "data", "icons.json"), encoding="utf-8"))
@@ -77,7 +123,11 @@ class Committed(unittest.TestCase):
         core = json.load(open(os.path.join(ROOT, "data", "core.json"), encoding="utf-8"))
         named = {it["icon"] for it in core["items"].values() if it["icon"]}
         traits = {tr["icon"] for tr in core["traits"].values()}
-        self.assertTrue(set(data["icons"]) <= named | traits)
+        self.assertTrue(set(data["icons"]) <= named | traits | set(data["builds"].values()))
+        builds = {k for k, r in core["recipes"].items() if r["kind"] == "build"}
+        self.assertEqual(set(data["builds"]), builds)  # every build has the build menu's icon in 42.22.2
+        self.assertTrue(set(data["builds"].values()) <= set(data["icons"]))
+        self.assertEqual(data["builds"]["SandbagWall"], "Build_SandbagWall")
         self.assertIn("Item_Headband_Cat", data["icons"])  # Furry Ears
         self.assertTrue(traits <= set(data["icons"]))  # every trait has its own icon in 42.22.2
         self.assertEqual({tr["icon"] for tr in core["traits"].values()}, {"trait_" + t for t in core["traits"]})

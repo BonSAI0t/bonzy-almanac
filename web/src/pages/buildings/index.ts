@@ -6,6 +6,7 @@ import { html, qs, setHtml, type Raw } from "../../core/dom";
 import { categoryName, skillName } from "../../core/names";
 import { recipeIndex, type IndexedRecipe } from "../../core/recipe-index";
 import { highlight } from "../../core/text";
+import { buildIcon } from "../../widgets/item-icon";
 import { recipeBlockHtml, type RecipeBlockOptions } from "../../widgets/recipe-block";
 import { nameScore, skillAndViaPass, VIAS, type Via } from "../items/search";
 
@@ -93,7 +94,7 @@ export function buildingsPage(): Page {
         const skill = needs(r);
         return html`<li>
           <a href="${href(r.id)}" ${current ? html`aria-current="true"` : null}
-            ><span class="ename">${highlight(r.name, q)}</span>${cat ? html`<span class="pill">${cat}</span>` : null}${skill
+            ><span class="ename">${buildIcon(ctx, r.id)}${highlight(r.name, q)}</span>${cat ? html`<span class="pill">${cat}</span>` : null}${skill
               ? html`<span class="needs">${skill}</span>`
               : null}<span class="id">${highlight(r.id, q)}</span></a
           >

@@ -259,7 +259,8 @@ Written by `parser/icons.py` (DATA.md, Icons).
 interface Icons {
   schema: number;
   game_build: string;   // must equal meta.json's
-  icons: string[];      // icon textures in the static repo, sorted; each is some item's or trait's `icon`
+  icons: string[];      // icon textures in the static repo, sorted; each is some item's, trait's or build's icon
+  builds: Record<RecipeId, string>;   // build recipe -> the build menu's icon texture (DATA.md, Icons)
 }
 ```
 

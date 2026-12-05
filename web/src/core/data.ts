@@ -37,8 +37,9 @@ export function withEnglish(english: LangPack, own: LangPack): LangPack {
   return merged;
 }
 
-/** `icons`: the item icon textures the static repo has (data/icons.json); empty if that file can't be read. */
-export type Data = { core: Core; meta: Meta; icons: ReadonlySet<string> };
+/** From data/icons.json, both empty if that file can't be read: `icons`, the icon textures the static repo has;
+ *  `buildIcons`, each build recipe's icon texture. */
+export type Data = { core: Core; meta: Meta; icons: ReadonlySet<string>; buildIcons: ReadonlyMap<string, string> };
 
 export class LoadError extends Error {}
 export class SchemaError extends Error {}
@@ -69,8 +70,8 @@ export async function loadData(): Promise<Data> {
   if (meta.schema !== SCHEMA_VERSION || core.schema !== SCHEMA_VERSION) {
     throw new SchemaError(`data schema ${meta.schema}/${core.schema}, page expects ${SCHEMA_VERSION}`);
   }
-  const iconSet = icons && icons.game_build === meta.game_build ? new Set(icons.icons) : new Set<string>();
-  return { core, meta, icons: iconSet };
+  const usable = icons && icons.game_build === meta.game_build ? icons : null;
+  return { core, meta, icons: new Set(usable?.icons ?? []), buildIcons: new Map(Object.entries(usable?.builds ?? {})) };
 }
 
 /** The trap map's data, fetched when that page is first opened. */

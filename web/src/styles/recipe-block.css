@@ -63,3 +63,7 @@ a.pill.buildlink:hover { text-decoration: underline; }
    32 px pixel art, shown at 20 px; at 40 px on the item page heading. */
 .iicon { width: 20px; height: 20px; vertical-align: -5px; margin-right: 5px; image-rendering: auto; flex: none; }
 .itemhead h2 .iicon { width: 40px; height: 40px; vertical-align: -10px; margin-right: 8px; image-rendering: pixelated; }
+
+/* A build's own icon (the build menu's), before its name in the Building list and its recipe block. */
+.bicon { width: 32px; height: 32px; vertical-align: middle; margin-right: 6px; flex: none; }
+.entries .ename .bicon { margin: -4px 6px -4px 0; }

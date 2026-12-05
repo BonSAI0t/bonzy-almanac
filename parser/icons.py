@@ -1,12 +1,14 @@
-"""Icons stage: the game's item and trait icons, cut from its texture packs, for the static repo (D7, D16).
+"""Icons stage: the game's item, trait and build icons, cut from its texture packs, for the static repo (D7, D16).
 
-    python parser/icons.py --game-build 42.22.2 [--media <game media folder>] [--static <static repo>]
+    python parser/icons.py --game-build 42.22.2 [--media <game media folder>] [--static <static repo>] [--scripts <dump>]
 
-For every icon texture named in data/core.json (`items[*].icon` and `traits[*].icon`, DATA.md, Icons), finds
-it in the game's texture packs (media/texturepacks/*.pack, format read from TexturePackPage.java) or as a loose
-media/**/Item_*.png or trait_*.png (the packs win, as in Texture.getSharedTexture), and writes it to <static>/icons/<game_build>/<texture>.png at its full frame size
-(the game trims transparent edges in the pack and keeps the offset). Writes data/icons.json: the textures
-that now exist there, sorted. Images never enter this repo. Stdlib only: PNGs are decoded and encoded here.
+For every icon texture named in data/core.json (`items[*].icon` and `traits[*].icon`) and every build recipe's icon
+(build_icon: from the game's UI skins in media/scripts and the entity scripts of the dump; DATA.md, Icons), finds it
+in the game's texture packs (media/texturepacks/*.pack, format read from TexturePackPage.java) or as a loose
+media/**/Item_*.png or trait_*.png (the packs win, as in Texture.getSharedTexture), and writes it to
+<static>/icons/<game_build>/<texture>.png at its full frame size (the game trims transparent edges in the pack and
+keeps the offset). Writes data/icons.json: the textures that now exist there, sorted, and each build's icon.
+Images never enter this repo. Stdlib only: PNGs are decoded and encoded here.
 """
 from __future__ import annotations
 
@@ -14,6 +16,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import struct
 import sys
 import zlib
@@ -169,13 +172,84 @@ def loose_icons(media: str, wanted: set[str]) -> dict[str, tuple[int, int, bytes
     return found
 
 
-def run(media: str, static: str, game_build: str) -> dict[str, object]:
+def _blocks(text: str, head: str) -> list[tuple[str, str]]:
+    """Every `<head> <name> { ... }` block in a script text, as (name, body), braces matched."""
+    out = []
+    for m in re.finditer(r"\b" + head + r"\s+(\S+)\s*\{", text):
+        depth, i = 1, m.end()
+        while depth and i < len(text):
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        out.append((m.group(1), text[m.end():i - 1]))
+    return out
+
+
+def _value(body: str, key: str) -> str | None:
+    m = re.search(r"^\s*" + key + r"\s*=\s*([^,\s]+)", body, re.M | re.I)
+    return m.group(1) if m else None
+
+
+def skin_icons(game_scripts: str) -> dict[str, str]:
+    """Entity UI style -> its icon, from the game's `xuiSkin default` blocks (XuiSkin.EntityUiStyle)."""
+    icons: dict[str, str] = {}
+    for path in sorted(glob.glob(os.path.join(game_scripts, "**", "*.txt"), recursive=True)):
+        with open(path, encoding="utf-8", errors="replace") as f:
+            text = f.read()
+        if "xuiSkin" not in text:
+            continue
+        for skin, body in _blocks(text, "xuiSkin"):
+            if skin != "default":
+                continue
+            for style, inner in _blocks(body, "entity"):
+                icon = _value(inner, "Icon")
+                if icon:
+                    icons.setdefault(style, icon)
+    return icons
+
+
+def build_icon(core: dict, rid: str, entity: str, styles: dict[str, str]) -> str | None:
+    """The icon the build menu shows (CraftRecipeComponentScript.getIconTexture, CraftRecipe): the entity's UI style
+    icon; else the recipe's own `icon` ("Item_" added); else, as builds make no item, the first input's icon. A tag
+    input is skipped there: which of its items the game takes first is not in the files."""
+    style = _value(entity, "entityStyle")
+    if style and style in styles:
+        return styles[style]
+    recipe_part = dict(_blocks(entity, "component")).get("CraftRecipe", "")
+    own = _value(recipe_part, "icon")
+    if own:
+        own = own.replace(".png", "")
+        return own if own.startswith("Item_") else "Item_" + own
+    first = (core["recipes"][rid]["inputs"] or [None])[0]
+    if first and first["kind"] == "item" and first["ids"]:
+        return (core["items"].get(first["ids"][0]) or {}).get("icon")
+    return None
+
+
+def build_icons(core: dict, scripts: str, game_scripts: str) -> dict[str, str]:
+    """Build recipe id -> icon texture, for builds that have one."""
+    styles = skin_icons(game_scripts)
+    out: dict[str, str] = {}
+    for rid, recipe in sorted(core["recipes"].items()):
+        if recipe["kind"] != "build":
+            continue
+        with open(os.path.join(scripts, recipe["file"]), encoding="utf-8") as f:
+            text = f.read()
+        entity = dict(_blocks(text, "entity")).get(rid)
+        icon = build_icon(core, rid, entity, styles) if entity is not None else None
+        if icon:
+            out[rid] = icon
+    return out
+
+
+def run(media: str, static: str, game_build: str, scripts: str) -> dict[str, object]:
     core = json.load(open(os.path.join(ROOT, "data", "core.json"), encoding="utf-8"))
     meta = json.load(open(os.path.join(ROOT, "data", "meta.json"), encoding="utf-8"))
     if meta["game_build"] != game_build:
         raise SystemExit(f"--game-build {game_build} but data/ is {meta['game_build']}")
     wanted = {it["icon"] for it in core["items"].values() if it.get("icon")}
     wanted |= {tr["icon"] for tr in core["traits"].values()}
+    builds = build_icons(core, scripts, os.path.join(media, "scripts"))
+    wanted |= set(builds.values())
     found: dict[str, tuple[int, int, bytes]] = {}
     for pack in PACKS:
         path = os.path.join(media, "texturepacks", pack + ".pack")
@@ -192,14 +266,17 @@ def run(media: str, static: str, game_build: str) -> dict[str, object]:
         path = os.path.join(out, name + ".png")
         if not os.path.exists(path) or open(path, "rb").read() != data:
             open(path, "wb").write(data)
-    index = {"schema": 1, "game_build": game_build, "icons": sorted(found)}
+    index = {"schema": 1, "game_build": game_build, "icons": sorted(found),
+             "builds": {rid: icon for rid, icon in builds.items() if icon in found}}
     with open(os.path.join(ROOT, "data", "icons.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(index, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
     missing = sorted(wanted - set(found))
     items_without = sum(1 for it in core["items"].values() if not it.get("icon") or it["icon"] not in found)
     traits_without = sum(1 for tr in core["traits"].values() if tr["icon"] not in found)
-    return {"icons": len(found), "missing": missing, "items_without_icon": items_without, "traits_without_icon": traits_without}
+    builds_without = sum(1 for r in core["recipes"].values() if r["kind"] == "build") - len(index["builds"])
+    return {"icons": len(found), "missing": missing, "items_without_icon": items_without, "traits_without_icon": traits_without,
+            "builds_without_icon": builds_without}
 
 
 def main(argv: list[str]) -> int:
@@ -208,10 +285,11 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--game-build", required=True)
     ap.add_argument("--media", default=os.path.dirname(cfg.get("lua", cfg.get("game_lua", ""))))
     ap.add_argument("--static", default=r"C:\dev\bonzy-almanac-static")
+    ap.add_argument("--scripts", default=cfg.get("scripts", ""))
     a = ap.parse_args(argv)
-    res = run(a.media, a.static, a.game_build)
+    res = run(a.media, a.static, a.game_build, a.scripts)
     print(f"icons: {res['icons']} written to {a.static}; without an icon: {res['items_without_icon']} items, "
-          f"{res['traits_without_icon']} traits")
+          f"{res['traits_without_icon']} traits, {res['builds_without_icon']} builds")
     if res["missing"]:
         print(f"{len(res['missing'])} icon textures not found, e.g. {', '.join(res['missing'][:8])}")
     return 0

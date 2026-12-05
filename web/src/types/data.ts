@@ -44,5 +44,5 @@ export type Trap = { x: number; y: number; z: number; item: ItemId; };
 export type Traps = { schema: number; game_build: string; scanned_at: string; scan: string; left_out: { basement: number; decoration: number; }; traps: Trap[]; };
 export type MapLabel = { name: string; kind: "town" | "place" | "building" | "forest" | "water"; x: number; y: number; };
 export type MapData = { schema: number; game_build: string; tile: number; extent: { x: number; y: number; }; labels: MapLabel[]; tiles: Record<string, [number, number][]>; };
-export type Icons = { schema: number; game_build: string; icons: string[]; };
+export type Icons = { schema: number; game_build: string; icons: string[]; builds: Record<string, string>; };
 export type VerifyFile = { schema: number; game_build: string; sandbox_profile: string; inputs: { scripts: string; lua: string; }; datasets: Record<string, { run_date: string; bridge_version: string; file_sha256: string; }>; facts: Record<string, VerifyRecord>; };

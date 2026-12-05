@@ -9,7 +9,7 @@ import { highlight } from "../core/text";
 import type { Input, Output, Qty, Recipe, SkillLevel } from "../types/data";
 import { itemObtain } from "./obtain";
 import { researchRows } from "./research-block";
-import { itemIcon } from "./item-icon";
+import { buildIcon, itemIcon } from "./item-icon";
 
 export type RecipeBlockOptions = {
   /** Lower-case search text to mark in the name and id, or "". */
@@ -123,7 +123,7 @@ export function recipeBlockHtml(ctx: Ctx, id: string, options: RecipeBlockOption
   const stations = recipe.station.map((station) => names.st[station]).filter((name): name is string => !!name);
   return html`<article class="r ${have ? "have" : ""}" data-recipe="${id}">
     <div class="top">
-      <h3 class="name">${highlight(name, query)}${itemObtain(ctx, recipeOutputItems(recipe))}</h3>
+      <h3 class="name">${recipe.kind === "build" ? buildIcon(ctx, id) : null}${highlight(name, query)}${itemObtain(ctx, recipeOutputItems(recipe))}</h3>
       <span class="id">${highlight(id, query)}</span>
       ${english !== name ? html`<span class="alt">${english}</span>` : null}
       ${recipe.kind === "build"
