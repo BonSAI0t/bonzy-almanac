@@ -1,4 +1,4 @@
-"""Icons stage (parser/icons.py) and the icon rule in the derive stage (DATA.md, Item icons)."""
+"""Icons stage (parser/icons.py) and the icon rules in the derive stage (DATA.md, Icons)."""
 import json
 import os
 import struct
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(ROOT, "parser"))
 sys.path.insert(0, os.path.join(ROOT, "parser", "stages"))
 import icons  # noqa: E402
 import schema  # noqa: E402
-from derive import _icon  # noqa: E402
+from derive import _icon, _trait_icon  # noqa: E402
 
 
 def pack(pages):
@@ -64,6 +64,10 @@ class Rule(unittest.TestCase):
         self.assertEqual(_icon({"IconsForTexture": "Shirt_White;Shirt_Blue"}), "Item_Shirt_White")
         self.assertIsNone(_icon({}))
 
+    def test_trait_icon_is_trait_and_the_lowercased_id(self):
+        self.assertEqual(_trait_icon("FastLearner"), "trait_fastlearner")
+        self.assertEqual(_trait_icon("cook2"), "trait_cook2")
+
 
 class Committed(unittest.TestCase):
     def test_icons_json(self):
@@ -72,8 +76,11 @@ class Committed(unittest.TestCase):
         self.assertEqual(data["icons"], sorted(set(data["icons"])))
         core = json.load(open(os.path.join(ROOT, "data", "core.json"), encoding="utf-8"))
         named = {it["icon"] for it in core["items"].values() if it["icon"]}
-        self.assertTrue(set(data["icons"]) <= named)
+        traits = {tr["icon"] for tr in core["traits"].values()}
+        self.assertTrue(set(data["icons"]) <= named | traits)
         self.assertIn("Item_Headband_Cat", data["icons"])  # Furry Ears
+        self.assertTrue(traits <= set(data["icons"]))  # every trait has its own icon in 42.22.2
+        self.assertEqual({tr["icon"] for tr in core["traits"].values()}, {"trait_" + t for t in core["traits"]})
         self.assertGreater(len(data["icons"]), 3000)
 
 

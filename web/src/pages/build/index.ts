@@ -4,6 +4,7 @@ import { html, qs, setHtml, type Raw } from "../../core/dom";
 import { personName, skillName } from "../../core/names";
 import { recipeIndex, type IndexedRecipe } from "../../core/recipe-index";
 import { highlight } from "../../core/text";
+import { traitIcon } from "../../widgets/item-icon";
 import { seasonSectionHtml, seasonSources } from "../../widgets/season-table";
 import { buildLine, evaluate, excludedBy, grantedTraits, NO_BUILD, parseLine, type Build } from "./model";
 
@@ -135,7 +136,7 @@ const blocked = clash ? t("build.traits.conflicts", { x: traitName(clash) }) : "
           const tip = description + (blocked ? ` (${blocked})` : "") + (xp ? ` · ${xp}` : "");
           return html`<label class="trait ${cost > 0 ? "pos" : "neg"} ${clash ? "dis" : ""}" title="${tip}"
             ><input type="checkbox" data-t="${id}" ${on ? html`checked` : null} ${clash ? html`disabled` : null} /><span
-              ><span class="tnm">${traitName(id)}</span>${blocked ? html`<small class="tclash">${blocked}</small>` : null}<small class="tdesc">${description}</small></span
+              >${traitIcon(ctx, id)}<span class="tnm">${traitName(id)}</span>${blocked ? html`<small class="tclash">${blocked}</small>` : null}<small class="tdesc">${description}</small></span
             ><span class="cost">${signed(cost)}</span></label
           >`;
         };
@@ -146,9 +147,9 @@ const blocked = clash ? t("build.traits.conflicts", { x: traitName(clash) }) : "
         setHtml(el.neg, negative.length ? html`${negative.map(row)}` : none);
         const mine = [...build.traits].sort((a, b) => (core.traits[a]?.cost ?? 0) - (core.traits[b]?.cost ?? 0) || collate(traitName(a), traitName(b)));
         const chips = [
-          ...granted.filter((id) => core.traits[id]).map((id) => html`<span class="chip job" title="${t("build.traits.fromOccupation")}">${traitName(id)}</span>`),
+          ...granted.filter((id) => core.traits[id]).map((id) => html`<span class="chip job" title="${t("build.traits.fromOccupation")}">${traitIcon(ctx, id)}${traitName(id)}</span>`),
           ...mine.map(
-            (id) => html`<button type="button" class="chip ${(core.traits[id]?.cost ?? 0) > 0 ? "pos" : "neg"}" data-rm="${id}" title="${t("build.traits.remove")}">${traitName(id)} ${signed(core.traits[id]?.cost ?? 0)}</button>`,
+            (id) => html`<button type="button" class="chip ${(core.traits[id]?.cost ?? 0) > 0 ? "pos" : "neg"}" data-rm="${id}" title="${t("build.traits.remove")}">${traitIcon(ctx, id)}${traitName(id)} ${signed(core.traits[id]?.cost ?? 0)}</button>`,
           ),
         ];
         setHtml(el.chosen, chips.length ? html`${chips}` : html`<span class="alt">${t("build.traits.noneYet")}</span>`);

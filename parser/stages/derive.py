@@ -12,6 +12,12 @@ from common import Report, split_list
 OBTAIN_ORDER = "CLFGAS"
 
 
+def _trait_icon(trait_id: str) -> str:
+    """The icon texture the game draws for a trait (CharacterTraitDefinition.java): media/ui/Traits/trait_<id>.png,
+    the id lowercased, found in the texture packs by its bare name first. The game falls back to trait_generic."""
+    return "trait_" + trait_id.lower()
+
+
 def _icon(kv: dict[str, Any]) -> str | None:
     """The icon texture the game draws for the item (Item.java): "Item_" + Icon, or with no Icon the first of
     IconsForTexture. Whether the texture exists is the icons stage's business (parser/icons.py)."""
@@ -160,7 +166,7 @@ def run(scripts: dict[str, Any], farming: dict[str, Any], sources: dict[str, Any
 
     core_recipes = {rid: {k: v for k, v in r.items() if not k.startswith("_")} for rid, r in recipes.items()}
     profs = {k: {f: v[f] for f in ("cost", "xp", "traits", "recipes")} for k, v in scripts["profs"].items()}
-    traits = {k: {f: v[f] for f in ("cost", "profOnly", "mpDisabled", "xp", "recipes", "excludes")}
+    traits = {k: {**{f: v[f] for f in ("cost", "profOnly", "mpDisabled", "xp", "recipes", "excludes")}, "icon": _trait_icon(k)}
               for k, v in scripts["traits"].items()}
 
     # Counts for the report.

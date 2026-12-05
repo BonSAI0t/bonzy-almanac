@@ -171,3 +171,21 @@ for (const code of ["en", "de", "jp", "th", "ru", "ar"]) {
     });
   }
 }
+
+test("traits show their own icon in both lists and in the chosen chips, and none when the icon list can't be read", async ({ page }) => {
+  await open(page, { lang: "en", hash: "#build" });
+  const strong = page.locator('.trait:has(input[data-t="strong"])');
+  await expect(strong.locator("img.ticon")).toHaveAttribute("src", "https://bonsai0t.github.io/bonzy-almanac-static/icons/42.22.2/trait_strong.png");
+  await expect(strong.locator("img.ticon")).toHaveAttribute("alt", "");
+  await expect(page.locator('.trait:has(input[data-t="smoker"]) img.ticon')).toBeVisible();
+  await strong.locator("input").check();
+  await expect(page.locator('#chosen [data-rm="strong"] img.ticon')).toBeVisible();
+  await page.locator("#prof").selectOption("burglar");
+  await expect(page.locator("#chosen .chip.job img.ticon")).toBeVisible();
+
+  const other = await page.context().newPage();
+  await other.route("**/data/icons.json", (route) => route.abort());
+  await other.goto("./#build");
+  await expect(other.locator('.trait:has(input[data-t="strong"]) .tnm')).toBeVisible();
+  await expect(other.locator("img.ticon")).toHaveCount(0);
+});

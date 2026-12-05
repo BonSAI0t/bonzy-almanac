@@ -137,7 +137,8 @@ v1 stored up to 40 member display names (with repeats). v2 stores every member i
 
 ```ts
 interface Prof  { cost: number; xp: SkillLevel[]; traits: TraitId[]; recipes: RecipeId[] }
-interface Trait { cost: number; profOnly: boolean; mpDisabled: boolean; xp: SkillLevel[]; recipes: RecipeId[]; excludes: TraitId[] }
+interface Trait { cost: number; profOnly: boolean; mpDisabled: boolean; xp: SkillLevel[]; recipes: RecipeId[]; excludes: TraitId[];
+                  icon: string }   // the icon texture the game draws: "trait_" + the id, lowercased
 interface Crop  { recipe: string; produce: ItemId; seeds: ItemId[]; literature: ItemId[];
                   sow: number[]; best: number[]; risk: number[]; bad: number[];   // months 1-12
                   hours: number; cold: boolean; file: string }
@@ -252,13 +253,13 @@ interface Trap { x: number; y: number; z: number; item: ItemId; }   // world squ
 
 ## data/icons.json
 
-Written by `parser/icons.py` (DATA.md, Item icons).
+Written by `parser/icons.py` (DATA.md, Icons).
 
 ```ts
 interface Icons {
   schema: number;
   game_build: string;   // must equal meta.json's
-  icons: string[];      // icon textures in the static repo, sorted; each is some item's `icon`
+  icons: string[];      // icon textures in the static repo, sorted; each is some item's or trait's `icon`
 }
 ```
 

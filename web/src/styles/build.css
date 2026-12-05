@@ -42,6 +42,9 @@
 .chip.neg { color: var(--neg); }
 .chip.job { cursor: default; color: var(--accent); }
 .chip:hover:not(.job) { text-decoration: line-through; }
+.chip .ticon { margin-right: 4px; }
+.ticon { width: 18px; height: 18px; vertical-align: -4px; image-rendering: pixelated; flex: none; }
+.trait .ticon { align-self: center; margin-right: 6px; }
 
 .tcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-4); }
 .tsec { display: grid; gap: var(--gap-1); min-width: 0; }

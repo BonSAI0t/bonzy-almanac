@@ -1,10 +1,10 @@
-"""Icons stage: the game's item icons, cut from its texture packs, for the static repo (D7, D16).
+"""Icons stage: the game's item and trait icons, cut from its texture packs, for the static repo (D7, D16).
 
     python parser/icons.py --game-build 42.22.2 [--media <game media folder>] [--static <static repo>]
 
-For every icon texture named in data/core.json (`items[*].icon`, DATA.md, Item icons), finds it in the
-game's texture packs (media/texturepacks/*.pack, format read from TexturePackPage.java) or as a loose
-media/**/Item_*.png, and writes it to <static>/icons/<game_build>/<texture>.png at its full frame size
+For every icon texture named in data/core.json (`items[*].icon` and `traits[*].icon`, DATA.md, Icons), finds
+it in the game's texture packs (media/texturepacks/*.pack, format read from TexturePackPage.java) or as a loose
+media/**/Item_*.png or trait_*.png (the packs win, as in Texture.getSharedTexture), and writes it to <static>/icons/<game_build>/<texture>.png at its full frame size
 (the game trims transparent edges in the pack and keeps the offset). Writes data/icons.json: the textures
 that now exist there, sorted. Images never enter this repo. Stdlib only: PNGs are decoded and encoded here.
 """
@@ -155,9 +155,13 @@ def read_pack(path: str, wanted: set[str]) -> dict[str, tuple[int, int, bytes]]:
     return found
 
 
+LOOSE = ["Item_*.png", "trait_*.png"]
+
+
 def loose_icons(media: str, wanted: set[str]) -> dict[str, tuple[int, int, bytes]]:
     found = {}
-    for path in sorted(glob.glob(os.path.join(media, "**", "Item_*.png"), recursive=True)):
+    paths = [p for pat in LOOSE for p in glob.glob(os.path.join(media, "**", pat), recursive=True)]
+    for path in sorted(paths):
         name = os.path.splitext(os.path.basename(path))[0]
         if name in wanted and name not in found:
             w, h, rgba = png_decode(open(path, "rb").read())
@@ -171,6 +175,7 @@ def run(media: str, static: str, game_build: str) -> dict[str, object]:
     if meta["game_build"] != game_build:
         raise SystemExit(f"--game-build {game_build} but data/ is {meta['game_build']}")
     wanted = {it["icon"] for it in core["items"].values() if it.get("icon")}
+    wanted |= {tr["icon"] for tr in core["traits"].values()}
     found: dict[str, tuple[int, int, bytes]] = {}
     for pack in PACKS:
         path = os.path.join(media, "texturepacks", pack + ".pack")
@@ -193,7 +198,8 @@ def run(media: str, static: str, game_build: str) -> dict[str, object]:
         f.write("\n")
     missing = sorted(wanted - set(found))
     items_without = sum(1 for it in core["items"].values() if not it.get("icon") or it["icon"] not in found)
-    return {"icons": len(found), "missing": missing, "items_without_icon": items_without}
+    traits_without = sum(1 for tr in core["traits"].values() if tr["icon"] not in found)
+    return {"icons": len(found), "missing": missing, "items_without_icon": items_without, "traits_without_icon": traits_without}
 
 
 def main(argv: list[str]) -> int:
@@ -204,7 +210,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--static", default=r"C:\dev\bonzy-almanac-static")
     a = ap.parse_args(argv)
     res = run(a.media, a.static, a.game_build)
-    print(f"icons: {res['icons']} written to {a.static}; items without an icon: {res['items_without_icon']}")
+    print(f"icons: {res['icons']} written to {a.static}; without an icon: {res['items_without_icon']} items, "
+          f"{res['traits_without_icon']} traits")
     if res["missing"]:
         print(f"{len(res['missing'])} icon textures not found, e.g. {', '.join(res['missing'][:8])}")
     return 0

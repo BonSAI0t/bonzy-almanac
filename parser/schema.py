@@ -88,7 +88,7 @@ TYPES: dict[str, Any] = {
     "Tag": O(items=L(R("ItemId"))),
     "Prof": O(cost=INT, xp=L(R("SkillLevel")), traits=L(STR), recipes=L(R("RecipeId"))),
     "Trait": O(cost=INT, profOnly=BOOL, mpDisabled=BOOL, xp=L(R("SkillLevel")), recipes=L(R("RecipeId")),
-               excludes=L(STR)),
+               excludes=L(STR), icon=STR),
     "Crop": O(recipe=STR, produce=R("ItemId"), seeds=L(R("ItemId")), literature=L(R("ItemId")), sow=L(INT),
               best=L(INT), risk=L(INT), bad=L(INT), hours=INT, cold=BOOL, file=STR),
     "Core": O(schema=INT, items=M(R("Item")), recipes=M(R("Recipe")), tags=M(R("Tag")), skills=L(R("SkillId")),
