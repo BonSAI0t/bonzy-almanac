@@ -2,6 +2,7 @@
   "shell.tagline": "Rețete din Project Zomboid Build 42, citite din fișierele jocului la data de {date}. Caută rețete, plănuiește un personaj, verifică sezoanele de plantare și urmează drumul prelucrării metalelor.",
   "shell.home.title": "Înapoi la început (resetează filtrele)",
   "shell.home.alt": "Pagina principală The Bonzy Almanac",
+  "shell.stamp": "Nou și îmbunătățit!",
   "shell.error.load": "Datele Bonzy Almanac nu au putut fi încărcate. Verifică conexiunea și reîncarcă pagina.",
   "shell.error.schema": "Această pagină și datele ei au versiuni diferite. Reîncarcă pagina pentru a obține versiunea potrivită.",
   "twitch.live": "LIVE",

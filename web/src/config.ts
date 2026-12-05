@@ -1,6 +1,8 @@
 // Site-wide settings. Names and addresses, no behavior.
 export const config = {
   siteName: "The Bonzy Almanac",
+  /** The site's version, shown on the header stamp. */
+  siteVersion: "v2",
   /** The live address (D8). Used only where an absolute URL is required: SEO files, canonical link, share tags. */
   siteUrl: "https://bonsai0t.github.io/bonzy-almanac/",
   /** Host of the live site; the view counter counts visits only there, never in tests or local builds. */

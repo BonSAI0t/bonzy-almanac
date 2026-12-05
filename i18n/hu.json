@@ -2,6 +2,7 @@
   "shell.tagline": "Project Zomboid Build 42 receptek, a játékfájlokból kiolvasva ({date} állapot). Keress recepteket, tervezz karaktert, nézd meg a vetési időszakokat, és kövesd a fémmegmunkálás útját.",
   "shell.home.title": "Vissza az elejére (szűrők törlése)",
   "shell.home.alt": "The Bonzy Almanac kezdőlap",
+  "shell.stamp": "Új és jobb!",
   "shell.error.load": "A Bonzy Almanac adatait nem sikerült betölteni. Ellenőrizd a kapcsolatot, és töltsd újra az oldalt.",
   "shell.error.schema": "Az oldal és az adatai eltérő verziójúak. Töltsd újra az oldalt a megfelelő verzióért.",
   "twitch.live": "ÉLŐ",

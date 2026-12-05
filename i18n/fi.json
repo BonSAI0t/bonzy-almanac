@@ -2,6 +2,7 @@
   "shell.tagline": "Project Zomboid Build 42 -reseptit pelitiedostoista luettuna ({date}). Hae reseptejä, suunnittele hahmo, tarkista kasvukaudet ja seuraa metallintyöstön polkua.",
   "shell.home.title": "Takaisin alkuun (nollaa suodattimet)",
   "shell.home.alt": "The Bonzy Almanac -etusivu",
+  "shell.stamp": "Uusi ja parempi!",
   "shell.error.load": "Bonzy Almanacin tietoja ei voitu ladata. Tarkista yhteytesi ja lataa sivu uudelleen.",
   "shell.error.schema": "Tämä sivu ja sen tiedot ovat eri versioita. Lataa sivu uudelleen saadaksesi oikean version.",
   "twitch.live": "LIVE",

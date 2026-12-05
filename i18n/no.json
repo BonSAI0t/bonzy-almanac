@@ -2,6 +2,7 @@
   "shell.tagline": "Oppskrifter fra Project Zomboid Build 42, lest fra spillfilene per {date}. Søk i oppskrifter, planlegg en karakter, sjekk dyrkingssesonger og følg metallbearbeidingsveien.",
   "shell.home.title": "Tilbake til start (nullstiller filtre)",
   "shell.home.alt": "The Bonzy Almanac forside",
+  "shell.stamp": "Ny og forbedret!",
   "shell.error.load": "Dataene til Bonzy Almanac kunne ikke lastes inn. Sjekk tilkoblingen og last siden på nytt.",
   "shell.error.schema": "Denne siden og dataene har ulike versjoner. Last siden på nytt for å få riktig versjon.",
   "twitch.live": "LIVE",

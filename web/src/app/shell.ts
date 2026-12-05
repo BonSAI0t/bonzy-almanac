@@ -1,6 +1,7 @@
 // The frame around every page: header (logo, name, game build and data date, Twitch, language, theme),
 // page links, an error banner, the page root and the footer. Re-mounted whole when the language changes.
 import { config } from "../config";
+import { stampHtml } from "./stamp";
 import { html, qs, raw, setHtml, type Raw } from "../core/dom";
 import { formatDate } from "../core/format";
 import type { I18n, Key } from "../core/i18n";
@@ -58,8 +59,11 @@ export function mountShell(app: HTMLElement, options: ShellOptions): Shell {
           <a class="home" href="#items" title="${t("shell.home.title")}"
             ><img src="logo/bonzy-book-140.png" alt="${t("shell.home.alt")}" width="40" height="40"
           /></a>
-          <p class="site-name">${config.siteName}</p>
-          ${meta && date ? html`<p class="databuild"><span class="id">${meta.game_build}</span> · ${date}</p>` : null}
+          <div class="brand">
+            <p class="site-name">${config.siteName}</p>
+            ${meta && date ? html`<p class="databuild"><span class="id">${meta.game_build}</span> · ${date}</p>` : null}
+          </div>
+          ${stampHtml(t("shell.stamp"))}
           <div class="hdr-tools">
             <a class="twitch" href="${config.twitchUrl}" target="_blank" rel="noopener">
               <span class="dot" aria-hidden="true"></span><span class="twitch-name">${config.twitchLabel}</span

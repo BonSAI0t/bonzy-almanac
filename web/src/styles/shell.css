@@ -6,6 +6,7 @@
 .home img { width: 40px; height: 40px; image-rendering: pixelated; transition: transform .15s; }
 .home:hover img { transform: translateY(-2px) rotate(-3deg); }
 
+.brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--gap-3); min-width: 0; }
 .site-name { font: 700 1.6rem/1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
 .databuild { color: var(--muted); font-size: 12px; white-space: nowrap; }
 .databuild .id { color: var(--ink); }
@@ -66,3 +67,31 @@
 
 /* The text shown when JavaScript is off (tools/seo.ts). */
 .nojs { max-width: 70ch; margin: var(--s-5, 24px) auto; padding: 0 16px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+
+/* The "v2 · New & improved!" stamp (app/stamp.ts): tilted like a rubber stamp, a little worn, and kept out
+   of the header's height with negative margins. On phones the date stacks under the name and the stamp ends the first row. */
+.stamp {
+  /* The box is wider than the ring so the banner can stick out past it and still sit inside the mask. */
+  position: relative; flex: none; width: 92px; height: 92px; margin: -18px -8px -20px 0;
+  display: grid; place-content: center; justify-items: center; text-align: center;
+  color: var(--stamp); transform: rotate(-12deg); user-select: none; pointer-events: none;
+  -webkit-mask: radial-gradient(circle at 30% 70%, #000 0 60%, rgba(0,0,0,.82) 61% 100%) center / cover,
+    repeating-linear-gradient(115deg, #000 0 7px, rgba(0,0,0,.72) 7px 8px);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.stamp-ring { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+.stamp-v { position: relative; font: 700 19px/1 var(--display); letter-spacing: .02em; margin-bottom: 1px; }
+.stamp-t {
+  position: relative; width: 88px; padding: 2px 3px;
+  background: var(--stamp); color: var(--bg);
+  font: 700 9px/1.05 var(--display); text-transform: uppercase; letter-spacing: .04em;
+  border-top: 1.5px solid var(--bg); border-bottom: 1.5px solid var(--bg); box-shadow: 0 0 0 1.5px var(--stamp);
+}
+.stamp-v + .stamp-t { margin-bottom: 12px; }
+@media (max-width: 620px) {
+  .brand { flex-direction: column; align-items: flex-start; }
+  .stamp { width: 78px; height: 78px; margin: -20px -8px -20px auto; }
+  .stamp-v { font-size: 15px; }
+  .stamp-t { width: 72px; font-size: 7.5px; padding: 1px 2px; }
+  .stamp-v + .stamp-t { margin-bottom: 9px; }
+}

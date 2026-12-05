@@ -54,7 +54,7 @@ python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Reci
   - `tools/data-diff.py`;
   - `parser/diff.py`, the changelog, with its schema type;
   - tests in `tests/parser` and `tests/lab`;
-  - UI strings in `i18n/<code>.json` (28 languages, 254 keys), imported once from v1 with `tools/i18n-import.mjs` and the mapping table `tools/i18n-map.json`;
+  - UI strings in `i18n/<code>.json` (28 languages, 255 keys), imported once from v1 with `tools/i18n-import.mjs` and the mapping table `tools/i18n-map.json`;
   - `tools/i18n-check.mjs`, with tests in `tests/i18n`.
 - **Hand-written content:** `content/credits.json` (6 texts) and `content/metal.json` (118 texts: gates, steps, blockers), each in 28 languages, imported from v1 by `tools/content-import.mjs`. Nothing is left in v1's language packs.
 - **Phase 2, done:** the shell (`web/src/app`), the shared modules (`web/src/core`), and browser tests in `tests/web` covering all 28 languages at 420, 1200 and 1650 px.

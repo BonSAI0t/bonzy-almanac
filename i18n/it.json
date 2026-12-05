@@ -2,6 +2,7 @@
   "shell.tagline": "Ricette di Project Zomboid Build 42, lette dai file di gioco al {date}. Cerca ricette, pianifica un personaggio, controlla le stagioni di coltivazione e segui il percorso della lavorazione dei metalli.",
   "shell.home.title": "Torna all'inizio (azzera i filtri)",
   "shell.home.alt": "Home di The Bonzy Almanac",
+  "shell.stamp": "Nuovo e migliorato!",
   "shell.error.load": "Impossibile caricare i dati del Bonzy Almanac. Controlla la connessione e ricarica la pagina.",
   "shell.error.schema": "Questa pagina e i suoi dati sono di versioni diverse. Ricarica la pagina per ottenere la versione corretta.",
   "twitch.live": "LIVE",

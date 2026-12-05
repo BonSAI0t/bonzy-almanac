@@ -2,6 +2,7 @@
   "shell.tagline": "Project Zomboid Build 42 recipes, read from the game files as of {date}. Search recipes, plan a character, check growing seasons, and follow the metalworking path.",
   "shell.home.title": "Back to the start (resets filters)",
   "shell.home.alt": "The Bonzy Almanac home",
+  "shell.stamp": "New & improved!",
   "shell.error.load": "The Bonzy Almanac's data could not be loaded. Check your connection and reload the page.",
   "shell.error.schema": "This page and its data are different versions. Reload the page to get the matching one.",
   "twitch.live": "LIVE",

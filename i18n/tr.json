@@ -2,6 +2,7 @@
   "shell.tagline": "Project Zomboid Build 42 tarifleri, {date} itibarıyla oyun dosyalarından okundu. Tarif ara, karakter planla, ekim mevsimlerine bak ve metal işleme yolunu izle.",
   "shell.home.title": "Başa dön (filtreleri sıfırlar)",
   "shell.home.alt": "The Bonzy Almanac ana sayfa",
+  "shell.stamp": "Yeni ve daha iyi!",
   "shell.error.load": "Bonzy Almanac verileri yüklenemedi. Bağlantını kontrol et ve sayfayı yeniden yükle.",
   "shell.error.schema": "Bu sayfa ile verileri farklı sürümlerde. Doğru sürümü almak için sayfayı yeniden yükle.",
   "twitch.live": "CANLI",

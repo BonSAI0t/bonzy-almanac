@@ -1,8 +1,9 @@
-/* Colors, fonts and spacing. v1's values; --new (the logo's purple) is the one added color (D13).
+/* Colors, fonts and spacing. v1's values; --new (the logo's purple, D13) and --stamp (the header stamp's red) are the added colors.
    Breakpoints, for reference (media queries cannot read custom properties): 620px, 820px, 980px. */
 :root {
   --bg: #ECEEE8; --panel: #F7F8F4; --ink: #1D221E; --muted: #5E665C; --line: #CDD2C6;
   --accent: #4E6A2E; --accent-ink: #F3F6EE; --warn: #9A3B22; --chip: #E1E5DA;
+  --stamp: #C62D2A; /* the header stamp (app/stamp.ts) */
   --ok: #2F6B45; --okbg: #DCEBDF; --hit: #F2E3B8; --neg: #8A3A2A; --negbg: #F1DDD6;
   --new: #7B3FE4;
   --twitch: #9146FF; --live: #2EC25B; --live-ink: #FFFFFF; --live-glow: rgba(46, 194, 91, .6); --live-glow-end: rgba(46, 194, 91, 0);
@@ -33,6 +34,7 @@
     color-scheme: dark;
     --bg: #151916; --panel: #1D221E; --ink: #E4E8E0; --muted: #98A194; --line: #333B33;
     --accent: #9DBE6A; --accent-ink: #141813; --warn: #E08A6A; --chip: #2A312A;
+    --stamp: #E8534B;
     --ok: #8FD0A5; --okbg: #1F3326; --hit: #4A4023; --neg: #E49A86; --negbg: #3A2420;
     --new: #B79CF5; --obtain-loot: #D9A441;
   }
@@ -42,6 +44,7 @@
   color-scheme: dark;
   --bg: #151916; --panel: #1D221E; --ink: #E4E8E0; --muted: #98A194; --line: #333B33;
   --accent: #9DBE6A; --accent-ink: #141813; --warn: #E08A6A; --chip: #2A312A;
+  --stamp: #E8534B;
   --ok: #8FD0A5; --okbg: #1F3326; --hit: #4A4023; --neg: #E49A86; --negbg: #3A2420;
   --new: #B79CF5; --obtain-loot: #D9A441;
 }

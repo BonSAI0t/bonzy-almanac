@@ -2,6 +2,7 @@
   "shell.tagline": "Project Zomboid Build 42 配方，读取自 {date} 的游戏文件。搜索配方、规划角色、查看种植季节，并跟着金属加工路线走。",
   "shell.home.title": "回到开头（重置筛选）",
   "shell.home.alt": "The Bonzy Almanac 首页",
+  "shell.stamp": "全新改进！",
   "shell.error.load": "无法加载 Bonzy Almanac 的数据。请检查网络连接并重新加载页面。",
   "shell.error.schema": "此页面与数据的版本不一致。请重新加载页面以获取匹配的版本。",
   "twitch.live": "直播中",

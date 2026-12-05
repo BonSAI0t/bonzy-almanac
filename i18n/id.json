@@ -2,6 +2,7 @@
   "shell.tagline": "Resep Project Zomboid Build 42, dibaca dari file game per {date}. Cari resep, rencanakan karakter, cek musim tanam, dan ikuti jalur pengerjaan logam.",
   "shell.home.title": "Kembali ke awal (mengatur ulang filter)",
   "shell.home.alt": "Beranda The Bonzy Almanac",
+  "shell.stamp": "Baru & lebih baik!",
   "shell.error.load": "Data Bonzy Almanac tidak dapat dimuat. Periksa koneksi Anda dan muat ulang halaman.",
   "shell.error.schema": "Halaman ini dan datanya berbeda versi. Muat ulang halaman untuk mendapatkan versi yang sesuai.",
   "twitch.live": "LIVE",

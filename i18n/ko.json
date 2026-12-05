@@ -2,6 +2,7 @@
   "shell.tagline": "{date} 기준 게임 파일에서 읽어 온 Project Zomboid Build 42 제작법입니다. 제작법을 검색하고, 캐릭터를 계획하고, 재배 시기를 확인하고, 금속 가공 경로를 따라가 보세요.",
   "shell.home.title": "처음으로 (필터 초기화)",
   "shell.home.alt": "The Bonzy Almanac 홈",
+  "shell.stamp": "새롭게 개선!",
   "shell.error.load": "Bonzy Almanac 데이터를 불러오지 못했습니다. 연결을 확인하고 페이지를 새로 고치세요.",
   "shell.error.schema": "이 페이지와 데이터의 버전이 다릅니다. 페이지를 새로 고쳐 맞는 버전을 받으세요.",
   "twitch.live": "방송 중",

@@ -159,3 +159,16 @@ test("a language that fails to load falls back to English", async ({ page }) => 
   await expect(page.locator("html")).toHaveAttribute("lang", "en-US");
   await expect(page.locator("#page h1")).toHaveText(strings("en")["nav.items"] as string);
 });
+
+test("the header stamp says v2 and the words in the page's language, tilted, and covers nothing clickable", async ({ browser }) => {
+  for (const [lang, words] of [["en", "New & improved!"], ["de", "Neu & verbessert!"]] as const) {
+    const page = await browser.newPage();
+    await open(page, { lang, hash: "#items" });
+    const stamp = page.locator(".hdr .stamp");
+    await expect(stamp).toHaveAttribute("aria-label", `v2: ${words}`);
+    await expect(stamp.locator(".stamp-t")).toHaveText(words);
+    expect(await stamp.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
+    expect(await stamp.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none");
+    await page.close();
+  }
+});

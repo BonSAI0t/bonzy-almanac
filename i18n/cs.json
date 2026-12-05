@@ -2,6 +2,7 @@
   "shell.tagline": "Recepty z Project Zomboid Build 42, načtené z herních souborů ke dni {date}. Hledejte recepty, plánujte postavu, kontrolujte období výsadby a sledujte cestu zpracování kovu.",
   "shell.home.title": "Zpět na začátek (zruší filtry)",
   "shell.home.alt": "Domů – The Bonzy Almanac",
+  "shell.stamp": "Nový a vylepšený!",
   "shell.error.load": "Data Bonzy Almanac se nepodařilo načíst. Zkontrolujte připojení a načtěte stránku znovu.",
   "shell.error.schema": "Tato stránka a její data mají různé verze. Načtěte stránku znovu, abyste získali odpovídající verzi.",
   "twitch.live": "ŽIVĚ",

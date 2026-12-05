@@ -2,6 +2,7 @@
   "shell.tagline": "Receptes de Project Zomboid Build 42, llegides dels fitxers del joc a {date}. Cerca receptes, planifica un personatge, consulta les temporades de cultiu i segueix la ruta de la metal·lúrgia.",
   "shell.home.title": "Tornar a l'inici (reinicia els filtres)",
   "shell.home.alt": "Inici de The Bonzy Almanac",
+  "shell.stamp": "Nou i millorat!",
   "shell.error.load": "No s'han pogut carregar les dades del Bonzy Almanac. Comprova la connexió i torna a carregar la pàgina.",
   "shell.error.schema": "Aquesta pàgina i les seves dades són de versions diferents. Torna a carregar la pàgina per obtenir la versió correcta.",
   "twitch.live": "EN DIRECTE",

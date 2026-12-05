@@ -2,6 +2,7 @@
   "shell.tagline": "Project Zomboid Build 42 のレシピ。{date} 時点のゲームファイルから読み取りました。レシピ検索、キャラクター計画、栽培シーズンの確認、金属加工ルートの確認ができます。",
   "shell.home.title": "最初に戻る（フィルターをリセット）",
   "shell.home.alt": "The Bonzy Almanac ホーム",
+  "shell.stamp": "新しく改良！",
   "shell.error.load": "Bonzy Almanac のデータを読み込めませんでした。接続を確認してページを再読み込みしてください。",
   "shell.error.schema": "このページとデータのバージョンが一致しません。ページを再読み込みして正しいバージョンを取得してください。",
   "twitch.live": "配信中",

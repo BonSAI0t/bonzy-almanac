@@ -2,6 +2,7 @@
   "shell.tagline": "Receptury z Project Zomboid Build 42, odczytane z plików gry na dzień {date}. Szukaj receptur, zaplanuj postać, sprawdź sezony upraw i podążaj ścieżką obróbki metalu.",
   "shell.home.title": "Wróć na początek (czyści filtry)",
   "shell.home.alt": "Strona główna The Bonzy Almanac",
+  "shell.stamp": "Nowy i ulepszony!",
   "shell.error.load": "Nie udało się wczytać danych Bonzy Almanac. Sprawdź połączenie i odśwież stronę.",
   "shell.error.schema": "Ta strona i jej dane są w różnych wersjach. Odśwież stronę, aby pobrać właściwą wersję.",
   "twitch.live": "NA ŻYWO",
