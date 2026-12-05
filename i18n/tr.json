@@ -23,6 +23,7 @@
   "nav.path": "Üretim yolu",
   "nav.traps": "Tuzak haritası",
   "nav.credits": "Teşekkürler",
+  "nav.suggest": "Öneriler",
   "footer.aiHtml": "<b>Yapay zekâ bildirimi:</b> bu sayfa Claude (Anthropic) ile yapıldı. Oyunun betik ve çeviri dosyalarından tarif verilerini çıkaran ayrıştırıcıyı ve sayfa kodunu BonSAI0t'un istekleri ve düzeltmeleriyle Claude yazdı. Veriler doğrudan oyun dosyalarından geliyor. Araştırma kuralları oyunun kendi kodundan geliyor, ama kod yanlış okunabilir ve güncellemeler arasında değişir; başlangıç beceri seviyeleri de bizim hesabımız, bu yüzden güvenmeden önce oyunda kontrol et.",
   "footer.translate": "Oyun içi adlar oyunun resmi çevirilerinden gelir. Sayfanın geri kalanı Claude tarafından makine çevirisiyle çevrildi, bu yüzden bazı ifadeler tuhaf olabilir.",
   "footer.made": "BonSAI0t tarafından yapıldı. Yayınlar {link} adresinde.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Henüz tarif yok: önce başka bir yolla seviye atla.",
   "xp.planNote": "En iyi seçim: o seviyede açık tarifler arasında tüketilen eşya başına en çok XP veren. Üretim sayısı yukarı yuvarlanır; yukarıdaki çarpanla, kitaplar ve sunucu ayarları olmadan hesaplanır.",
   "xp.renew": "Yenilenebilir: tüketilen her şey toplayarak, tarımla, balık tutarak ya da hayvanlardan elde edilebilir veya sudur",
-  "xp.repairs": "Yalnızca bir eşya ihtiyaç duyduğunda: onarım ve bileme. İstenildiği kadar tekrarlanamaz."
+  "xp.repairs": "Yalnızca bir eşya ihtiyaç duyduğunda: onarım ve bileme. İstenildiği kadar tekrarlanamaz.",
+  "suggest.intro": "Site için bir fikrin mi var, yoksa yanlış bir şey mi gördün? Bunu doldur, düğme onu GitHub'da paylaşılmaya hazır şekilde açsın. Ücretsiz bir GitHub hesabına ihtiyacın var ve orada paylaştıkların herkese açıktır.",
+  "suggest.page": "Hangi sayfa",
+  "suggest.general": "Sitenin tamamı",
+  "suggest.kind": "Ne hakkında",
+  "suggest.idea": "Bir fikir",
+  "suggest.wrong": "Bir şey yanlış",
+  "suggest.title": "Birkaç kelimeyle",
+  "suggest.details": "Ayrıntılar",
+  "suggest.detailsHint": "Ne değişmeli ve neden. Bir hata için: sitede ne yazıyor ve oyun ne yapıyor.",
+  "suggest.send": "GitHub'da aç",
+  "suggest.existing": "Başkalarının önerilerini gör",
+  "suggest.note": "Bu sayfadan hiçbir şey gönderilmez: GitHub önce metnini gösterir ve ancak orada \"Submit\"e bastığında paylaşılır."
 }

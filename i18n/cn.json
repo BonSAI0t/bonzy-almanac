@@ -23,6 +23,7 @@
   "nav.path": "制作路线",
   "nav.traps": "陷阱地图",
   "nav.credits": "鸣谢",
+  "nav.suggest": "建议",
   "footer.aiHtml": "<b>AI 说明：</b>本页面由 Claude（Anthropic）协助制作。Claude 编写了从游戏脚本和翻译文件中提取配方数据的解析器以及页面代码，依据的是 BonSAI0t 的提示和修正。数据直接来自游戏文件。研究规则来自游戏本身的代码，但代码可能被误读，也会随更新变化，初始技能等级是我们自己的计算，所以依赖前请在游戏中确认。",
   "footer.translate": "游戏名称来自游戏官方翻译。页面其余部分由 Claude 机器翻译，部分措辞可能不准确。",
   "footer.made": "由 BonSAI0t 制作。直播请看 {link}。",
@@ -313,5 +314,17 @@
   "xp.noPick": "还没有配方：先用其他方式升级。",
   "xp.planNote": "最佳选择：在该等级可用的配方中，每消耗一个物品获得最多经验的那个。制作次数向上取整，按上方的倍率计算，不含书籍和服务器设置。",
   "xp.renew": "可再生：消耗的东西都能采集、种植、钓到或从动物身上获得，或者是水",
-  "xp.repairs": "只在物品需要时：修理和磨利。无法随意重复。"
+  "xp.repairs": "只在物品需要时：修理和磨利。无法随意重复。",
+  "suggest.intro": "对网站有想法，或发现哪里有误？填好这张表，按钮会在 GitHub 上打开，随时可以发布。你需要一个免费的 GitHub 账号，你在那里发布的内容是公开的。",
+  "suggest.page": "哪个页面",
+  "suggest.general": "整个网站",
+  "suggest.kind": "类型",
+  "suggest.idea": "一个想法",
+  "suggest.wrong": "有地方错了",
+  "suggest.title": "简短描述",
+  "suggest.details": "详细内容",
+  "suggest.detailsHint": "应该改什么、为什么。如果是错误：网站上写的是什么，游戏里实际是怎样。",
+  "suggest.send": "在 GitHub 上打开",
+  "suggest.existing": "查看其他人的建议",
+  "suggest.note": "本页面不会发送任何内容：GitHub 会先显示你的文字，只有在那里点击“Submit”后才会发布。"
 }

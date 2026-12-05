@@ -23,6 +23,7 @@
   "nav.path": "Fremstillingsvej",
   "nav.traps": "Fældekort",
   "nav.credits": "Tak til",
+  "nav.suggest": "Forslag",
   "footer.aiHtml": "<b>AI-oplysning:</b> denne side er lavet med Claude (Anthropic). Claude skrev parseren, der trækker opskriftsdata ud af spillets script- og oversættelsesfiler, og sidens kode, ud fra BonSAI0ts instrukser og rettelser. Dataene kommer direkte fra spilfilerne. Forskningsreglerne kommer fra spillets egen kode, men kode kan læses forkert og ændrer sig mellem opdateringer, og startfærdighederne er vores egen beregning, så tjek det i spillet, før du stoler på det.",
   "footer.translate": "Spilnavne kommer fra spillets egne oversættelser. Resten af siden er maskinoversat af Claude, så nogle formuleringer kan være lidt skæve.",
   "footer.made": "Lavet af BonSAI0t. Se streams på {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Ingen opskrift endnu: stig først et niveau på en anden måde.",
   "xp.planNote": "Bedste valg: mest XP pr. brugt genstand blandt de opskrifter, der er åbne på det niveau. Fremstillinger rundes op, med multiplikatoren ovenfor, uden bøger eller serverindstillinger.",
   "xp.renew": "Fornyelig: alt, der bruges op, kan sankes, dyrkes, fiskes eller fås fra dyr, eller er vand",
-  "xp.repairs": "Kun når en genstand har brug for det: reparationer og slibning. De kan ikke gentages efter behag."
+  "xp.repairs": "Kun når en genstand har brug for det: reparationer og slibning. De kan ikke gentages efter behag.",
+  "suggest.intro": "En idé til siden, eller er noget forkert? Udfyld dette, så åbner knappen det på GitHub, klar til at blive slået op. Du skal have en gratis GitHub-konto, og det, du slår op der, er offentligt.",
+  "suggest.page": "Hvilken side",
+  "suggest.general": "Hele siden",
+  "suggest.kind": "Hvad er det",
+  "suggest.idea": "En idé",
+  "suggest.wrong": "Noget er forkert",
+  "suggest.title": "Med få ord",
+  "suggest.details": "Detaljer",
+  "suggest.detailsHint": "Hvad bør ændres, og hvorfor. Ved en fejl: hvad siden siger, og hvad spillet gør.",
+  "suggest.send": "Åbn på GitHub",
+  "suggest.existing": "Se hvad andre har foreslået",
+  "suggest.note": "Intet sendes fra denne side: GitHub viser din tekst først, og den slås først op, når du trykker på \"Submit\" der."
 }

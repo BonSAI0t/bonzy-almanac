@@ -1,0 +1,11 @@
+/* Suggestions page (pages/suggest). */
+.suggest { display: grid; gap: var(--gap-3); max-width: 640px; }
+.suggest label { display: grid; gap: 4px; font-size: 13.5px; }
+.suggest label > span { font-weight: 600; }
+.suggest fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; }
+.suggest legend { font-weight: 600; padding: 0; margin-bottom: 4px; width: 100%; }
+.suggest label.chk { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.suggest input[type=radio] { width: auto; margin: 0; }
+.suggest input[type=text], .suggest textarea, .suggest select { width: 100%; box-sizing: border-box; font: inherit; }
+.suggest textarea { resize: vertical; min-height: 120px; }
+.sactions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }

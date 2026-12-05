@@ -23,6 +23,7 @@
   "nav.path": "Készítési út",
   "nav.traps": "Csapdatérkép",
   "nav.credits": "Köszönet",
+  "nav.suggest": "Javaslatok",
   "footer.aiHtml": "<b>MI-közlemény:</b> ez az oldal a Claude (Anthropic) segítségével készült. A Claude írta a parsert, amely a receptadatokat kinyeri a játék szkript- és fordítási fájljaiból, valamint az oldal kódját, BonSAI0t utasításai és javításai alapján. Az adatok közvetlenül a játékfájlokból származnak. A kutatási szabályok a játék saját kódjából erednek, de a kód félreolvasható és frissítésenként változik, a kezdő képességszintek pedig saját számításaink, ezért mielőtt hagyatkoznál rá, ellenőrizd a játékban.",
   "footer.translate": "A játékbeli nevek a játék hivatalos fordításaiból származnak. Az oldal többi részét a Claude gépi fordítással fordította, ezért egyes megfogalmazások pontatlanok lehetnek.",
   "footer.made": "Készítette: BonSAI0t. A streamek itt: {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Még nincs recept: előbb lépj szintet más módon.",
   "xp.planNote": "Legjobb választás: az adott szinten elérhető receptek közül az, amelyik a legtöbb XP-t adja elhasznált tárgyanként. A készítések száma felfelé van kerekítve, a fenti szorzóval, könyvek és szerverbeállítások nélkül.",
   "xp.renew": "Megújuló: minden elhasznált dolog gyűjthető, termeszthető, kifogható vagy állatokból nyerhető, vagy víz",
-  "xp.repairs": "Csak ha egy tárgynak szüksége van rá: javítás és élezés. Nem ismételhető tetszés szerint."
+  "xp.repairs": "Csak ha egy tárgynak szüksége van rá: javítás és élezés. Nem ismételhető tetszés szerint.",
+  "suggest.intro": "Van egy ötleted az oldalhoz, vagy valami hibás? Töltsd ki ezt, és a gomb megnyitja a GitHubon, küldésre készen. Ingyenes GitHub-fiók kell hozzá, és amit ott közzéteszel, az nyilvános.",
+  "suggest.page": "Melyik oldal",
+  "suggest.general": "Az egész oldal",
+  "suggest.kind": "Mi ez",
+  "suggest.idea": "Ötlet",
+  "suggest.wrong": "Valami hibás",
+  "suggest.title": "Pár szóban",
+  "suggest.details": "Részletek",
+  "suggest.detailsHint": "Mit kellene megváltoztatni, és miért. Hiba esetén: mit ír az oldal, és mit csinál a játék.",
+  "suggest.send": "Megnyitás a GitHubon",
+  "suggest.existing": "Mások javaslatai",
+  "suggest.note": "Erről az oldalról semmi nem kerül elküldésre: a GitHub először megmutatja a szövegedet, és csak akkor teszi közzé, ha ott megnyomod a „Submit” gombot."
 }

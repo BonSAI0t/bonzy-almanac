@@ -23,6 +23,7 @@
   "nav.path": "Chemin de fabrication",
   "nav.traps": "Carte des pièges",
   "nav.credits": "Remerciements",
+  "nav.suggest": "Suggestions",
   "footer.aiHtml": "<b>Mention IA :</b> cette page a été créée avec Claude (Anthropic). Claude a écrit l'analyseur qui extrait les données de recettes des fichiers de script et de traduction du jeu, ainsi que le code de la page, à partir des consignes et corrections de BonSAI0t. Les données viennent directement des fichiers du jeu. Les règles de recherche viennent du code du jeu lui-même, mais le code peut être mal lu et change entre les mises à jour, et les niveaux de compétence de départ sont notre propre calcul : vérifiez en jeu avant de vous y fier.",
   "footer.translate": "Les noms du jeu viennent des traductions officielles du jeu. Le reste de la page a été traduit automatiquement par Claude, certaines formulations peuvent donc être approximatives.",
   "footer.made": "Fait par BonSAI0t. Retrouvez les streams sur {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Pas encore de recette : montez d'abord de niveau autrement.",
   "xp.planNote": "Meilleur choix : le plus d'XP par objet consommé parmi les recettes accessibles à ce niveau. Les fabrications sont arrondies au supérieur, avec le multiplicateur ci-dessus, sans livres ni réglages du serveur.",
   "xp.renew": "Renouvelable : tout ce qui est consommé peut être cueilli, cultivé, pêché ou tiré des animaux, ou c'est de l'eau",
-  "xp.repairs": "Seulement quand un objet en a besoin : réparations et affûtage. Impossible de les répéter à volonté."
+  "xp.repairs": "Seulement quand un objet en a besoin : réparations et affûtage. Impossible de les répéter à volonté.",
+  "suggest.intro": "Une idée pour le site, ou quelque chose qui ne va pas ? Remplissez ceci et le bouton l'ouvre sur GitHub, prêt à publier. Il vous faut un compte GitHub gratuit, et ce que vous y publiez est public.",
+  "suggest.page": "Quelle page",
+  "suggest.general": "Tout le site",
+  "suggest.kind": "De quoi s'agit-il",
+  "suggest.idea": "Une idée",
+  "suggest.wrong": "Quelque chose ne va pas",
+  "suggest.title": "En quelques mots",
+  "suggest.details": "Détails",
+  "suggest.detailsHint": "Ce qui devrait changer, et pourquoi. Pour une erreur : ce que dit le site et ce que fait le jeu.",
+  "suggest.send": "Ouvrir sur GitHub",
+  "suggest.existing": "Voir les suggestions des autres",
+  "suggest.note": "Rien n'est envoyé depuis cette page : GitHub affiche d'abord votre texte, et il n'est publié que lorsque vous y cliquez sur « Submit »."
 }

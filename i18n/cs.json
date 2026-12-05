@@ -23,6 +23,7 @@
   "nav.path": "Výrobní cesta",
   "nav.traps": "Mapa pastí",
   "nav.credits": "Poděkování",
+  "nav.suggest": "Návrhy",
   "footer.aiHtml": "<b>Upozornění na AI:</b> tato stránka vznikla s Claude (Anthropic). Claude napsal parser, který vytahuje data receptů ze skriptů a překladových souborů hry, a kód stránky, podle zadání a oprav od BonSAI0t. Data pocházejí přímo z herních souborů. Pravidla výzkumu pocházejí z kódu samotné hry, ale kód lze špatně přečíst a mění se mezi aktualizacemi, a počáteční úrovně dovedností jsou náš vlastní výpočet, takže si to před spolehnutím ověřte ve hře.",
   "footer.translate": "Herní názvy pocházejí z oficiálních překladů hry. Zbytek stránky přeložil strojově Claude, takže některé formulace mohou být nepřesné.",
   "footer.made": "Vytvořil BonSAI0t. Streamy najdete na {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Zatím žádný recept: nejdřív postupte o úroveň jinak.",
   "xp.planNote": "Nejlepší volba: nejvíc XP na spotřebovaný předmět mezi recepty dostupnými na dané úrovni. Počet výrob je zaokrouhlen nahoru, s násobitelem výše, bez knih a nastavení serveru.",
   "xp.renew": "Obnovitelné: vše spotřebované lze nasbírat, vypěstovat, chytit na udici nebo získat ze zvířat, nebo je to voda",
-  "xp.repairs": "Jen když to předmět potřebuje: opravy a broušení. Nedají se opakovat libovolně."
+  "xp.repairs": "Jen když to předmět potřebuje: opravy a broušení. Nedají se opakovat libovolně.",
+  "suggest.intro": "Máte nápad pro web, nebo je něco špatně? Vyplňte tohle a tlačítko to otevře na GitHubu, připravené k odeslání. Potřebujete bezplatný účet na GitHubu a to, co tam zveřejníte, je veřejné.",
+  "suggest.page": "Která stránka",
+  "suggest.general": "Celý web",
+  "suggest.kind": "Co to je",
+  "suggest.idea": "Nápad",
+  "suggest.wrong": "Něco je špatně",
+  "suggest.title": "Několika slovy",
+  "suggest.details": "Podrobnosti",
+  "suggest.detailsHint": "Co by se mělo změnit a proč. U chyby: co uvádí web a co dělá hra.",
+  "suggest.send": "Otevřít na GitHubu",
+  "suggest.existing": "Podívat se, co navrhli ostatní",
+  "suggest.note": "Z této stránky se nic neodesílá: GitHub vám nejdřív ukáže váš text a zveřejní se, až tam stisknete „Submit“."
 }

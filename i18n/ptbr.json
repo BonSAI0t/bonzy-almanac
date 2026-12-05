@@ -23,6 +23,7 @@
   "nav.path": "Caminho de criação",
   "nav.traps": "Mapa de armadilhas",
   "nav.credits": "Créditos",
+  "nav.suggest": "Sugestões",
   "footer.aiHtml": "<b>Aviso sobre IA:</b> esta página foi feita com o Claude (Anthropic). O Claude escreveu o parser que extrai os dados de receitas dos arquivos de script e de tradução do jogo e o código da página, a partir dos pedidos e correções do BonSAI0t. Os dados vêm direto dos arquivos do jogo. As regras de pesquisa vêm do próprio código do jogo, mas código pode ser mal interpretado e muda entre atualizações, e os níveis iniciais de habilidade são cálculo nosso, então confira no jogo antes de confiar.",
   "footer.translate": "Os nomes do jogo vêm das traduções oficiais do jogo. O resto da página foi traduzido automaticamente pelo Claude, então algumas frases podem soar estranhas.",
   "footer.made": "Feito por BonSAI0t. Acompanhe as lives em {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Ainda sem receita: suba de nível de outro jeito primeiro.",
   "xp.planNote": "Melhor escolha: o máximo de XP por item consumido entre as receitas disponíveis nesse nível. As fabricações são arredondadas para cima, com o multiplicador acima, sem livros nem configurações do servidor.",
   "xp.renew": "Renovável: tudo o que é consumido pode ser coletado, cultivado, pescado ou obtido de animais, ou é água",
-  "xp.repairs": "Só quando um item precisa: reparos e afiação. Não dá para repetir à vontade."
+  "xp.repairs": "Só quando um item precisa: reparos e afiação. Não dá para repetir à vontade.",
+  "suggest.intro": "Uma ideia para o site, ou algo que está errado? Preencha isto e o botão abre no GitHub, pronto para publicar. Você precisa de uma conta gratuita no GitHub, e o que publicar lá é público.",
+  "suggest.page": "Qual página",
+  "suggest.general": "O site inteiro",
+  "suggest.kind": "O que é",
+  "suggest.idea": "Uma ideia",
+  "suggest.wrong": "Algo está errado",
+  "suggest.title": "Em poucas palavras",
+  "suggest.details": "Detalhes",
+  "suggest.detailsHint": "O que deveria mudar, e por quê. Para um erro: o que o site diz e o que o jogo faz.",
+  "suggest.send": "Abrir no GitHub",
+  "suggest.existing": "Ver o que outros sugeriram",
+  "suggest.note": "Nada é enviado desta página: o GitHub mostra seu texto primeiro, e ele só é publicado quando você clica em \"Submit\" lá."
 }

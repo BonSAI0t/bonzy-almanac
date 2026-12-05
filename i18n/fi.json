@@ -23,6 +23,7 @@
   "nav.path": "Valmistuspolku",
   "nav.traps": "Ansakartta",
   "nav.credits": "Kiitokset",
+  "nav.suggest": "Ehdotukset",
   "footer.aiHtml": "<b>Tekoälyilmoitus:</b> tämä sivu tehtiin Clauden (Anthropic) avulla. Claude kirjoitti jäsentimen, joka poimii reseptitiedot pelin skripti- ja käännöstiedostoista, sekä sivun koodin BonSAI0t:n ohjeiden ja korjausten pohjalta. Tiedot tulevat suoraan pelitiedostoista. Tutkimussäännöt tulevat pelin omasta koodista, mutta koodin voi lukea väärin ja se muuttuu päivitysten välillä, ja aloitustaitotasot ovat omaa laskentaamme, joten tarkista pelissä ennen kuin luotat niihin.",
   "footer.translate": "Pelin nimet tulevat pelin omista käännöksistä. Muu sivu on Clauden konekääntämä, joten osa sanamuodoista voi olla kömpelöitä.",
   "footer.made": "Tehnyt BonSAI0t. Striimit osoitteessa {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Ei vielä reseptiä: nosta tasoa ensin muulla tavalla.",
   "xp.planNote": "Paras valinta: eniten XP:tä kulutettua esinettä kohden niistä resepteistä, jotka ovat auki sillä tasolla. Valmistuskerrat on pyöristetty ylöspäin, yllä olevalla kertoimella, ilman kirjoja tai palvelinasetuksia.",
   "xp.renew": "Uusiutuva: kaiken kulutetun voi kerätä, kasvattaa, kalastaa tai saada eläimistä, tai se on vettä",
-  "xp.repairs": "Vain kun esine sitä tarvitsee: korjaukset ja teroitus. Niitä ei voi toistaa mielin määrin."
+  "xp.repairs": "Vain kun esine sitä tarvitsee: korjaukset ja teroitus. Niitä ei voi toistaa mielin määrin.",
+  "suggest.intro": "Onko sinulla idea sivustolle, tai onko jokin pielessä? Täytä tämä, niin painike avaa sen GitHubissa valmiina julkaistavaksi. Tarvitset ilmaisen GitHub-tilin, ja siellä julkaisemasi teksti on julkinen.",
+  "suggest.page": "Mikä sivu",
+  "suggest.general": "Koko sivusto",
+  "suggest.kind": "Mikä se on",
+  "suggest.idea": "Idea",
+  "suggest.wrong": "Jokin on pielessä",
+  "suggest.title": "Muutamalla sanalla",
+  "suggest.details": "Tiedot",
+  "suggest.detailsHint": "Mitä pitäisi muuttaa ja miksi. Virheen kohdalla: mitä sivusto sanoo ja mitä peli tekee.",
+  "suggest.send": "Avaa GitHubissa",
+  "suggest.existing": "Katso muiden ehdotukset",
+  "suggest.note": "Tältä sivulta ei lähetetä mitään: GitHub näyttää tekstisi ensin, ja se julkaistaan vasta, kun painat siellä \"Submit\"."
 }

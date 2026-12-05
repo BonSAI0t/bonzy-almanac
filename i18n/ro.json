@@ -23,6 +23,7 @@
   "nav.path": "Drum de fabricare",
   "nav.traps": "Harta capcanelor",
   "nav.credits": "Mulțumiri",
+  "nav.suggest": "Sugestii",
   "footer.aiHtml": "<b>Mențiune despre IA:</b> pagina a fost făcută cu Claude (Anthropic). Claude a scris parserul care extrage datele rețetelor din fișierele de script și de traducere ale jocului, precum și codul paginii, după instrucțiunile și corecturile lui BonSAI0t. Datele vin direct din fișierele jocului. Regulile de cercetare vin din codul jocului, dar codul poate fi citit greșit și se schimbă între actualizări, iar nivelurile de start sunt calculul nostru, așa că verifică în joc înainte să te bazezi pe ele.",
   "footer.translate": "Numele din joc provin din traducerile oficiale ale jocului. Restul paginii a fost tradus automat de Claude, așa că unele formulări pot suna ciudat.",
   "footer.made": "Făcut de BonSAI0t. Stream-urile sunt pe {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Încă nicio rețetă: urcă mai întâi un nivel în alt mod.",
   "xp.planNote": "Cea mai bună alegere: cel mai mult XP per obiect consumat dintre rețetele disponibile la acel nivel. Fabricările sunt rotunjite în sus, cu multiplicatorul de mai sus, fără cărți sau setări de server.",
   "xp.renew": "Regenerabil: tot ce se consumă poate fi cules, cultivat, pescuit sau obținut de la animale, ori este apă",
-  "xp.repairs": "Doar când un obiect are nevoie: reparații și ascuțire. Nu se pot repeta după bunul plac."
+  "xp.repairs": "Doar când un obiect are nevoie: reparații și ascuțire. Nu se pot repeta după bunul plac.",
+  "suggest.intro": "O idee pentru site sau ceva greșit? Completează aici și butonul o deschide pe GitHub, gata de postat. Ai nevoie de un cont GitHub gratuit, iar ce postezi acolo este public.",
+  "suggest.page": "Ce pagină",
+  "suggest.general": "Tot site-ul",
+  "suggest.kind": "Ce este",
+  "suggest.idea": "O idee",
+  "suggest.wrong": "Ceva e greșit",
+  "suggest.title": "În câteva cuvinte",
+  "suggest.details": "Detalii",
+  "suggest.detailsHint": "Ce ar trebui schimbat și de ce. Pentru o eroare: ce spune site-ul și ce face jocul.",
+  "suggest.send": "Deschide pe GitHub",
+  "suggest.existing": "Vezi ce au sugerat alții",
+  "suggest.note": "Nu se trimite nimic de pe această pagină: GitHub îți arată mai întâi textul, care este postat doar când apeși acolo „Submit”."
 }

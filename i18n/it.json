@@ -23,6 +23,7 @@
   "nav.path": "Percorso di creazione",
   "nav.traps": "Mappa delle trappole",
   "nav.credits": "Riconoscimenti",
+  "nav.suggest": "Suggerimenti",
   "footer.aiHtml": "<b>Nota sull'IA:</b> questa pagina è stata fatta con Claude (Anthropic). Claude ha scritto il parser che estrae i dati delle ricette dai file di script e di traduzione del gioco e il codice della pagina, seguendo le indicazioni e le correzioni di BonSAI0t. I dati vengono direttamente dai file di gioco. Le regole di ricerca vengono dal codice del gioco stesso, ma il codice si può leggere male e cambia tra un aggiornamento e l'altro, e i livelli iniziali delle abilità sono un nostro calcolo, quindi controlla nel gioco prima di fidarti.",
   "footer.translate": "I nomi di gioco vengono dalle traduzioni ufficiali del gioco. Il resto della pagina è stato tradotto automaticamente da Claude, quindi qualche frase potrebbe suonare strana.",
   "footer.made": "Fatto da BonSAI0t. Le live sono su {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Ancora nessuna ricetta: prima sali di livello in un altro modo.",
   "xp.planNote": "Scelta migliore: il maggior numero di PE per oggetto consumato tra le ricette disponibili a quel livello. Le creazioni sono arrotondate per eccesso, con il moltiplicatore sopra, senza libri né impostazioni del server.",
   "xp.renew": "Rinnovabile: tutto ciò che si consuma si può raccogliere, coltivare, pescare o ricavare dagli animali, oppure è acqua",
-  "xp.repairs": "Solo quando un oggetto ne ha bisogno: riparazioni e affilatura. Non si possono ripetere a piacere."
+  "xp.repairs": "Solo quando un oggetto ne ha bisogno: riparazioni e affilatura. Non si possono ripetere a piacere.",
+  "suggest.intro": "Un'idea per il sito, o qualcosa che non va? Compila qui e il pulsante lo apre su GitHub, pronto da pubblicare. Ti serve un account GitHub gratuito, e ciò che pubblichi lì è pubblico.",
+  "suggest.page": "Quale pagina",
+  "suggest.general": "Tutto il sito",
+  "suggest.kind": "Cos'è",
+  "suggest.idea": "Un'idea",
+  "suggest.wrong": "Qualcosa non va",
+  "suggest.title": "In poche parole",
+  "suggest.details": "Dettagli",
+  "suggest.detailsHint": "Cosa dovrebbe cambiare e perché. Per un errore: cosa dice il sito e cosa fa il gioco.",
+  "suggest.send": "Apri su GitHub",
+  "suggest.existing": "Vedi cosa hanno suggerito gli altri",
+  "suggest.note": "Da questa pagina non viene inviato nulla: GitHub ti mostra prima il testo, che viene pubblicato solo quando premi \"Submit\" lì."
 }

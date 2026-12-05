@@ -22,6 +22,8 @@ export const config = {
     termsLabel: "Indie Stone Terms",
     termsUrl: "https://projectzomboid.com/blog/support/terms-conditions/",
   },
+  /** The site's code repo; the Suggestions page opens new issues there. */
+  repoUrl: "https://github.com/BonSAI0t/bonzy-almanac",
   twitchLogin: "sogoodbonzy",
   twitchUrl: "https://www.twitch.tv/sogoodbonzy",
   twitchLabel: "twitch.tv/sogoodbonzy",

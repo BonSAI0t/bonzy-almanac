@@ -23,6 +23,7 @@
   "nav.path": "Craft path",
   "nav.traps": "Trap map",
   "nav.credits": "Credits",
+  "nav.suggest": "Suggestions",
   "footer.aiHtml": "<b>AI disclosure:</b> this page was built with Claude (Anthropic). Claude wrote the parser that pulls the recipe data out of the game's script and translation files and wrote the page code, working from BonSAI0t's prompts and corrections. The data comes straight from the game files. The research rules come from the game's own code, but code can be misread and things change between updates, and starting skill levels are our own calculation, so check in game before relying on them.",
   "footer.translate": "Game names come from the game's own translations. The rest of the page was machine-translated by Claude, so some wording may be off.",
   "footer.made": "Made by BonSAI0t. Catch the streams at {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "No recipe yet: level up another way first.",
   "xp.planNote": "Best pick: the most XP per item used up among the recipes open at that level. Crafts are rounded up, at the multiplier above, without books or server settings.",
   "xp.renew": "Renewable: everything used up can be foraged, farmed, fished or taken from animals, or is water",
-  "xp.repairs": "Only when an item needs it: repairs and sharpening. They can't be repeated at will."
+  "xp.repairs": "Only when an item needs it: repairs and sharpening. They can't be repeated at will.",
+  "suggest.intro": "An idea for the site, or something that's wrong? Fill this in and the button opens it on GitHub, ready to post. You need a free GitHub account, and what you post there is public.",
+  "suggest.page": "Which page",
+  "suggest.general": "The whole site",
+  "suggest.kind": "What is it",
+  "suggest.idea": "An idea",
+  "suggest.wrong": "Something is wrong",
+  "suggest.title": "In a few words",
+  "suggest.details": "Details",
+  "suggest.detailsHint": "What should change, and why. For an error: what the site says and what the game does.",
+  "suggest.send": "Open on GitHub",
+  "suggest.existing": "See what others suggested",
+  "suggest.note": "Nothing is sent from this page: GitHub shows your text first, and it is posted only when you press Submit there."
 }

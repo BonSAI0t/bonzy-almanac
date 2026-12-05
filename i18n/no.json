@@ -23,6 +23,7 @@
   "nav.path": "Lagevei",
   "nav.traps": "Fellekart",
   "nav.credits": "Takk til",
+  "nav.suggest": "Forslag",
   "footer.aiHtml": "<b>KI-merknad:</b> denne siden er laget med Claude (Anthropic). Claude skrev parseren som henter oppskriftsdata fra spillets skript- og oversettelsesfiler, og sidekoden, ut fra BonSAI0t sine instrukser og rettelser. Dataene kommer rett fra spillfilene. Forskningsreglene kommer fra spillets egen kode, men kode kan leses feil og endres mellom oppdateringer, og startferdighetene er vår egen beregning, så sjekk i spillet før du stoler på det.",
   "footer.translate": "Spillnavn kommer fra spillets egne oversettelser. Resten av siden er maskinoversatt av Claude, så noen formuleringer kan være litt rare.",
   "footer.made": "Laget av BonSAI0t. Se strømmene på {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Ingen oppskrift ennå: gå opp et nivå på en annen måte først.",
   "xp.planNote": "Beste valg: mest XP per gjenstand brukt opp blant oppskriftene som er åpne på det nivået. Laginger rundes opp, med multiplikatoren over, uten bøker eller serverinnstillinger.",
   "xp.renew": "Fornybar: alt som brukes opp kan sankes, dyrkes, fiskes eller fås fra dyr, eller er vann",
-  "xp.repairs": "Bare når en gjenstand trenger det: reparasjoner og sliping. De kan ikke gjentas etter ønske."
+  "xp.repairs": "Bare når en gjenstand trenger det: reparasjoner og sliping. De kan ikke gjentas etter ønske.",
+  "suggest.intro": "En idé til siden, eller er noe feil? Fyll ut dette, så åpner knappen det på GitHub, klart til å publiseres. Du trenger en gratis GitHub-konto, og det du legger ut der, er offentlig.",
+  "suggest.page": "Hvilken side",
+  "suggest.general": "Hele siden",
+  "suggest.kind": "Hva er det",
+  "suggest.idea": "En idé",
+  "suggest.wrong": "Noe er feil",
+  "suggest.title": "Med få ord",
+  "suggest.details": "Detaljer",
+  "suggest.detailsHint": "Hva bør endres, og hvorfor. Ved en feil: hva siden sier og hva spillet gjør.",
+  "suggest.send": "Åpne på GitHub",
+  "suggest.existing": "Se hva andre har foreslått",
+  "suggest.note": "Ingenting sendes fra denne siden: GitHub viser teksten din først, og den publiseres bare når du trykker \"Submit\" der."
 }

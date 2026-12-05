@@ -23,6 +23,7 @@
   "nav.path": "Jalur pembuatan",
   "nav.traps": "Peta perangkap",
   "nav.credits": "Kredit",
+  "nav.suggest": "Saran",
   "footer.aiHtml": "<b>Pengungkapan AI:</b> halaman ini dibuat dengan Claude (Anthropic). Claude menulis parser yang mengambil data resep dari file skrip dan terjemahan game, serta kode halamannya, berdasarkan arahan dan koreksi dari BonSAI0t. Datanya langsung dari file game. Aturan penelitian berasal dari kode game itu sendiri, tetapi kode bisa salah dibaca dan berubah antar pembaruan, dan tingkat skill awal adalah hitungan kami sendiri, jadi cek di game sebelum mengandalkannya.",
   "footer.translate": "Nama dalam game diambil dari terjemahan resmi game. Bagian lain halaman diterjemahkan mesin oleh Claude, jadi beberapa kalimat mungkin terasa janggal.",
   "footer.made": "Dibuat oleh BonSAI0t. Tonton stream-nya di {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Belum ada resep: naikkan tingkat dengan cara lain dulu.",
   "xp.planNote": "Pilihan terbaik: XP terbanyak per item yang dihabiskan di antara resep yang terbuka pada tingkat itu. Jumlah pembuatan dibulatkan ke atas, dengan pengali di atas, tanpa buku atau pengaturan server.",
   "xp.renew": "Terbarukan: semua yang dihabiskan bisa dicari, ditanam, dipancing, atau diambil dari hewan, atau berupa air",
-  "xp.repairs": "Hanya saat item membutuhkannya: perbaikan dan pengasahan. Tidak bisa diulang sesuka hati."
+  "xp.repairs": "Hanya saat item membutuhkannya: perbaikan dan pengasahan. Tidak bisa diulang sesuka hati.",
+  "suggest.intro": "Punya ide untuk situs ini, atau ada yang salah? Isi ini dan tombolnya akan membukanya di GitHub, siap dikirim. Kamu perlu akun GitHub gratis, dan yang kamu kirim di sana bersifat publik.",
+  "suggest.page": "Halaman mana",
+  "suggest.general": "Seluruh situs",
+  "suggest.kind": "Jenisnya",
+  "suggest.idea": "Ide",
+  "suggest.wrong": "Ada yang salah",
+  "suggest.title": "Singkatnya",
+  "suggest.details": "Detail",
+  "suggest.detailsHint": "Apa yang perlu diubah, dan mengapa. Untuk kesalahan: apa yang tertulis di situs dan apa yang terjadi di game.",
+  "suggest.send": "Buka di GitHub",
+  "suggest.existing": "Lihat saran orang lain",
+  "suggest.note": "Tidak ada yang dikirim dari halaman ini: GitHub menampilkan teksmu dulu, dan baru dikirim saat kamu menekan \"Submit\" di sana."
 }

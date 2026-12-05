@@ -23,6 +23,7 @@
   "nav.path": "Ruta de fabricació",
   "nav.traps": "Mapa de trampes",
   "nav.credits": "Crèdits",
+  "nav.suggest": "Suggeriments",
   "footer.aiHtml": "<b>Avís d'IA:</b> aquesta pàgina s'ha fet amb Claude (Anthropic). Claude va escriure l'analitzador que extreu les dades de receptes dels fitxers de script i traducció del joc, i el codi de la pàgina, seguint les indicacions i correccions de BonSAI0t. Les dades vénen directament dels fitxers del joc. Les regles d'investigació surten del codi del joc mateix, però el codi es pot llegir malament i canvia entre actualitzacions, i els nivells inicials d'habilitat són càlcul nostre, així que comprova-ho al joc abans de refiar-te'n.",
   "footer.translate": "Els noms del joc vénen de les traduccions oficials del joc. La resta de la pàgina l'ha traduït automàticament Claude, així que alguna frase pot sonar estranya.",
   "footer.made": "Fet per BonSAI0t. Mira els directes a {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Encara no hi ha cap recepta: primer puja de nivell d'una altra manera.",
   "xp.planNote": "Millor opció: el màxim d'XP per objecte gastat entre les receptes disponibles en aquest nivell. Les fabricacions s'arrodoneixen a l'alça, amb el multiplicador de dalt, sense llibres ni opcions del servidor.",
   "xp.renew": "Renovable: tot el que es gasta es pot recol·lectar, conrear, pescar o obtenir d'animals, o és aigua",
-  "xp.repairs": "Només quan un objecte ho necessita: reparacions i esmolada. No es poden repetir a voluntat."
+  "xp.repairs": "Només quan un objecte ho necessita: reparacions i esmolada. No es poden repetir a voluntat.",
+  "suggest.intro": "Una idea per al lloc, o alguna cosa que no està bé? Omple això i el botó ho obre a GitHub, a punt per publicar. Necessites un compte gratuït de GitHub, i el que hi publiquis és públic.",
+  "suggest.page": "Quina pàgina",
+  "suggest.general": "Tot el lloc",
+  "suggest.kind": "Què és",
+  "suggest.idea": "Una idea",
+  "suggest.wrong": "Alguna cosa no està bé",
+  "suggest.title": "En poques paraules",
+  "suggest.details": "Detalls",
+  "suggest.detailsHint": "Què hauria de canviar i per què. Per a un error: què diu el lloc i què fa el joc.",
+  "suggest.send": "Obrir a GitHub",
+  "suggest.existing": "Veure què han suggerit altres",
+  "suggest.note": "Des d'aquesta pàgina no s'envia res: GitHub et mostra primer el text, i només es publica quan hi prems \"Submit\"."
 }

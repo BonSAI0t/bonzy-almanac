@@ -9,6 +9,7 @@ import { itemsPage } from "./items";
 import { metalPage } from "./metal";
 import { pathPage } from "./path";
 import { seasonsPage } from "./seasons";
+import { suggestPage } from "./suggest";
 import { trapsPage } from "./traps";
 import { xpPage } from "./xp";
 
@@ -22,6 +23,7 @@ export const PAGE_LABELS: Record<PageId, Key> = {
   path: "nav.path",
   traps: "nav.traps",
   credits: "nav.credits",
+  suggest: "nav.suggest",
 };
 
 export const PAGES: Record<PageId, Page> = {
@@ -34,4 +36,5 @@ export const PAGES: Record<PageId, Page> = {
   path: pathPage(),
   traps: trapsPage(),
   credits: creditsPage(),
+  suggest: suggestPage(),
 };

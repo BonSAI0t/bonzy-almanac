@@ -23,6 +23,7 @@
   "nav.path": "Maakpad",
   "nav.traps": "Vallenkaart",
   "nav.credits": "Credits",
+  "nav.suggest": "Suggesties",
   "footer.aiHtml": "<b>AI-melding:</b> deze pagina is gemaakt met Claude (Anthropic). Claude schreef de parser die de receptgegevens uit de script- en vertaalbestanden van het spel haalt en de paginacode, op basis van de opdrachten en correcties van BonSAI0t. De gegevens komen rechtstreeks uit de spelbestanden. De onderzoeksregels komen uit de spelcode zelf, maar code kan verkeerd gelezen worden en verandert tussen updates, en de startniveaus zijn onze eigen berekening, dus controleer het in het spel voordat je erop vertrouwt.",
   "footer.translate": "Spelnamen komen uit de eigen vertalingen van het spel. De rest van de pagina is automatisch vertaald door Claude, dus sommige formuleringen kunnen wat vreemd zijn.",
   "footer.made": "Gemaakt door BonSAI0t. Bekijk de streams op {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Nog geen recept: stijg eerst op een andere manier een niveau.",
   "xp.planNote": "Beste keuze: de meeste XP per verbruikt voorwerp onder de recepten die op dat niveau open zijn. Het aantal keer maken is naar boven afgerond, met de vermenigvuldiger hierboven, zonder boeken of serverinstellingen.",
   "xp.renew": "Hernieuwbaar: alles wat verbruikt wordt, kan verzameld, verbouwd, gevist of van dieren gehaald worden, of is water",
-  "xp.repairs": "Alleen als een voorwerp het nodig heeft: reparaties en slijpen. Niet naar believen te herhalen."
+  "xp.repairs": "Alleen als een voorwerp het nodig heeft: reparaties en slijpen. Niet naar believen te herhalen.",
+  "suggest.intro": "Een idee voor de site, of klopt er iets niet? Vul dit in en de knop opent het op GitHub, klaar om te plaatsen. Je hebt een gratis GitHub-account nodig, en wat je daar plaatst is openbaar.",
+  "suggest.page": "Welke pagina",
+  "suggest.general": "De hele site",
+  "suggest.kind": "Wat is het",
+  "suggest.idea": "Een idee",
+  "suggest.wrong": "Er klopt iets niet",
+  "suggest.title": "In een paar woorden",
+  "suggest.details": "Details",
+  "suggest.detailsHint": "Wat er moet veranderen, en waarom. Bij een fout: wat de site zegt en wat het spel doet.",
+  "suggest.send": "Openen op GitHub",
+  "suggest.existing": "Bekijk wat anderen voorstelden",
+  "suggest.note": "Er wordt niets verstuurd vanaf deze pagina: GitHub toont eerst je tekst, en die wordt pas geplaatst als je daar op \"Submit\" drukt."
 }

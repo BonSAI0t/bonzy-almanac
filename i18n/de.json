@@ -23,6 +23,7 @@
   "nav.path": "Herstellungspfad",
   "nav.traps": "Fallenkarte",
   "nav.credits": "Danksagungen",
+  "nav.suggest": "Vorschläge",
   "footer.aiHtml": "<b>KI-Hinweis:</b> Diese Seite wurde mit Claude (Anthropic) erstellt. Claude hat den Parser geschrieben, der die Rezeptdaten aus den Skript- und Übersetzungsdateien des Spiels liest, und den Seitencode, nach den Vorgaben und Korrekturen von BonSAI0t. Die Daten kommen direkt aus den Spieldateien. Die Forschungsregeln stammen aus dem Spielcode selbst, aber Code kann falsch gelesen werden und sich mit Updates ändern, und die Startfertigkeiten sind unsere eigene Berechnung, also prüfe es im Spiel, bevor du dich darauf verlässt.",
   "footer.translate": "Spielnamen stammen aus den spieleigenen Übersetzungen. Der Rest der Seite wurde von Claude maschinell übersetzt, daher kann manche Formulierung danebenliegen.",
   "footer.made": "Gemacht von BonSAI0t. Die Streams gibt es auf {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Noch kein Rezept: Steige zuerst auf anderem Weg auf.",
   "xp.planNote": "Beste Wahl: die meisten XP pro verbrauchtem Gegenstand unter den Rezepten, die auf dieser Stufe offen sind. Herstellungen sind aufgerundet, mit dem Multiplikator oben, ohne Bücher oder Servereinstellungen.",
   "xp.renew": "Erneuerbar: alles Verbrauchte lässt sich sammeln, anbauen, angeln oder von Tieren gewinnen, oder ist Wasser",
-  "xp.repairs": "Nur wenn ein Gegenstand es braucht: Reparieren und Schärfen. Lässt sich nicht beliebig wiederholen."
+  "xp.repairs": "Nur wenn ein Gegenstand es braucht: Reparieren und Schärfen. Lässt sich nicht beliebig wiederholen.",
+  "suggest.intro": "Eine Idee für die Seite oder etwas stimmt nicht? Füll das hier aus, und der Button öffnet es auf GitHub, fertig zum Absenden. Du brauchst ein kostenloses GitHub-Konto, und was du dort postest, ist öffentlich.",
+  "suggest.page": "Welche Seite",
+  "suggest.general": "Die ganze Seite",
+  "suggest.kind": "Was ist es",
+  "suggest.idea": "Eine Idee",
+  "suggest.wrong": "Etwas stimmt nicht",
+  "suggest.title": "In wenigen Worten",
+  "suggest.details": "Details",
+  "suggest.detailsHint": "Was sich ändern sollte und warum. Bei einem Fehler: was die Seite sagt und was das Spiel macht.",
+  "suggest.send": "Auf GitHub öffnen",
+  "suggest.existing": "Vorschläge anderer ansehen",
+  "suggest.note": "Von dieser Seite wird nichts gesendet: GitHub zeigt dir deinen Text zuerst, und er wird erst veröffentlicht, wenn du dort auf „Submit“ klickst."
 }

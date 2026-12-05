@@ -1,7 +1,7 @@
 // Hash routes (ARCHITECTURE.md, Router): #items, #item:<id>, #recipe:<id>, #buildings, #building:<id>, #path:<id>, #build, #xp, #xp:<skill>, #seasons, #metal,
-// #traps (or #traps:<x>,<y>,<width>), #credits.
+// #traps (or #traps:<x>,<y>,<width>), #credits, #suggest.
 
-export const PAGE_IDS = ["items", "buildings", "build", "xp", "seasons", "metal", "path", "traps", "credits"] as const;
+export const PAGE_IDS = ["items", "buildings", "build", "xp", "seasons", "metal", "path", "traps", "credits", "suggest"] as const;
 export type PageId = (typeof PAGE_IDS)[number];
 
 export type Route = {

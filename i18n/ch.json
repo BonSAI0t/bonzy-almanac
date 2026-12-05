@@ -23,6 +23,7 @@
   "nav.path": "製作路線",
   "nav.traps": "陷阱地圖",
   "nav.credits": "鳴謝",
+  "nav.suggest": "建議",
   "footer.aiHtml": "<b>AI 說明：</b>本頁面由 Claude（Anthropic）協助製作。Claude 編寫了從遊戲指令碼和翻譯檔案中提取配方資料的解析器以及頁面程式碼，依據的是 BonSAI0t 的提示和修正。資料直接來自遊戲檔案。研究規則來自遊戲本身的程式碼，但程式碼可能被誤讀，也會隨更新變化，初始技能等級是我們自己的計算，所以依賴前請在遊戲中確認。",
   "footer.translate": "遊戲名稱來自遊戲官方翻譯。頁面其餘部分由 Claude 機器翻譯，部分措辭可能不準確。",
   "footer.made": "由 BonSAI0t 製作。直播請看 {link}。",
@@ -313,5 +314,17 @@
   "xp.noPick": "還沒有配方：先用其他方式升級。",
   "xp.planNote": "最佳選擇：在該等級可用的配方中，每消耗一個物品獲得最多經驗的那個。製作次數無條件進位，按上方的倍率計算，不含書籍和伺服器設定。",
   "xp.renew": "可再生：消耗的東西都能採集、種植、釣到或從動物身上取得，或者是水",
-  "xp.repairs": "只在物品需要時：修理和磨利。無法隨意重複。"
+  "xp.repairs": "只在物品需要時：修理和磨利。無法隨意重複。",
+  "suggest.intro": "對網站有想法，或發現哪裡有誤？填好這份表單，按鈕會在 GitHub 上開啟，隨時可以發布。你需要一個免費的 GitHub 帳號，而你在那裡發布的內容是公開的。",
+  "suggest.page": "哪個頁面",
+  "suggest.general": "整個網站",
+  "suggest.kind": "類型",
+  "suggest.idea": "一個想法",
+  "suggest.wrong": "有地方錯了",
+  "suggest.title": "簡短描述",
+  "suggest.details": "詳細內容",
+  "suggest.detailsHint": "應該改什麼、為什麼。如果是錯誤：網站上寫的是什麼，遊戲裡實際是怎樣。",
+  "suggest.send": "在 GitHub 上開啟",
+  "suggest.existing": "查看其他人的建議",
+  "suggest.note": "這個頁面不會傳送任何內容：GitHub 會先顯示你的文字，只有在那裡按下「Submit」後才會發布。"
 }

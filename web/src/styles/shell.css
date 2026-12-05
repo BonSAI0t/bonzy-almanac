@@ -51,6 +51,9 @@
   display: grid; gap: 6px; max-width: 80ch;
 }
 
+/* Nine tabs: a little tighter below 1300 px so English still fits on one row at 1200. */
+@media (max-width: 1300px) { .tabs a { padding: 6px 9px; letter-spacing: .02em; } }
+
 @media (max-width: 620px) {
   .site-name { font-size: 1.35rem; }
   .twitch-name { display: none; }

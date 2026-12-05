@@ -23,6 +23,7 @@
   "nav.path": "Ścieżka wytwarzania",
   "nav.traps": "Mapa pułapek",
   "nav.credits": "Podziękowania",
+  "nav.suggest": "Sugestie",
   "footer.aiHtml": "<b>Informacja o AI:</b> ta strona powstała z pomocą Claude (Anthropic). Claude napisał parser, który wyciąga dane receptur z plików skryptów i tłumaczeń gry, oraz kod strony, według poleceń i poprawek BonSAI0t. Dane pochodzą wprost z plików gry. Zasady badań pochodzą z samego kodu gry, ale kod można źle odczytać i zmienia się między aktualizacjami, a startowe poziomy umiejętności to nasze własne wyliczenia, więc sprawdź w grze, zanim na tym polegasz.",
   "footer.translate": "Nazwy z gry pochodzą z oficjalnych tłumaczeń gry. Reszta strony została przetłumaczona maszynowo przez Claude, więc niektóre sformułowania mogą być nietrafione.",
   "footer.made": "Autor: BonSAI0t. Streamy na {link}.",
@@ -313,5 +314,17 @@
   "xp.noPick": "Brak receptury: najpierw awansuj w inny sposób.",
   "xp.planNote": "Najlepszy wybór: najwięcej PD na zużyty przedmiot spośród receptur dostępnych na tym poziomie. Wytworzenia są zaokrąglone w górę, z mnożnikiem powyżej, bez książek i ustawień serwera.",
   "xp.renew": "Odnawialne: wszystko, co zużywane, można zebrać, wyhodować, złowić lub pozyskać od zwierząt, albo jest to woda",
-  "xp.repairs": "Tylko gdy przedmiot tego potrzebuje: naprawy i ostrzenie. Nie da się ich powtarzać dowolnie."
+  "xp.repairs": "Tylko gdy przedmiot tego potrzebuje: naprawy i ostrzenie. Nie da się ich powtarzać dowolnie.",
+  "suggest.intro": "Masz pomysł na stronę albo coś się nie zgadza? Wypełnij to, a przycisk otworzy zgłoszenie na GitHubie, gotowe do wysłania. Potrzebujesz darmowego konta GitHub, a to, co tam opublikujesz, jest publiczne.",
+  "suggest.page": "Która strona",
+  "suggest.general": "Cała strona",
+  "suggest.kind": "Co to jest",
+  "suggest.idea": "Pomysł",
+  "suggest.wrong": "Coś się nie zgadza",
+  "suggest.title": "W kilku słowach",
+  "suggest.details": "Szczegóły",
+  "suggest.detailsHint": "Co powinno się zmienić i dlaczego. Przy błędzie: co podaje strona, a co robi gra.",
+  "suggest.send": "Otwórz na GitHubie",
+  "suggest.existing": "Zobacz, co zasugerowali inni",
+  "suggest.note": "Z tej strony nic nie jest wysyłane: GitHub najpierw pokazuje twój tekst, a publikuje go dopiero, gdy klikniesz tam „Submit”."
 }
