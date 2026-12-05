@@ -12,7 +12,7 @@ export type Qty =
   | { min: number; max: number; };
 export type Mode = "use" | "keep" | "destroy";
 export type Obtain = "C" | "L" | "F" | "G" | "A" | "S";
-export type Item = { cat: string; type: string; tags: TagId[]; obtain: Obtain[]; researches: RecipeId[]; teaches: RecipeId[]; file: string; icon: string | null; };
+export type Item = { cat: string; type: string; tags: TagId[]; obtain: Obtain[]; researches: RecipeId[]; teaches: RecipeId[]; file: string; icon: string | null; trains: { skill: SkillId; from: number; to: number; multiplier: number; } | null; };
 export type Input = 
   | { kind: "item"; qty: Qty; ids: ItemId[]; mode: Mode; flags: string[]; mappers: string[]; }
   | { kind: "tag"; qty: Qty; tags: TagId[]; mode: Mode; flags: string[]; mappers: string[]; }
@@ -23,7 +23,7 @@ export type Output =
   | { kind: "mapped"; qty: number; mapper: string; pairs: { input: ItemId; output: ItemId; }[]; default: ItemId | null; flags: string[]; }
   | { kind: "build"; object: RecipeId; qty: 1; }
   | { kind: "unknown"; reason: Reason; detail: string; };
-export type Recipe = { kind: "craft" | "build"; cat: string; file: string; time: number | null; station: string[]; learn: boolean; skills: SkillLevel[]; autoLearn: { all: SkillLevel[]; any: SkillLevel[]; }; research: { mode: "normal" | "cannot" | "always"; level: number | null; any: SkillId[]; all: SkillId[]; items: ItemId[]; fromOutput: ItemId[]; }; literature: ItemId[]; meta: string | null; inputs: Input[]; outputs: Output[]; };
+export type Recipe = { kind: "craft" | "build"; cat: string; file: string; time: number | null; station: string[]; learn: boolean; skills: SkillLevel[]; xp: SkillLevel[]; autoLearn: { all: SkillLevel[]; any: SkillLevel[]; }; research: { mode: "normal" | "cannot" | "always"; level: number | null; any: SkillId[]; all: SkillId[]; items: ItemId[]; fromOutput: ItemId[]; }; literature: ItemId[]; meta: string | null; inputs: Input[]; outputs: Output[]; };
 export type Tag = { items: ItemId[]; };
 export type Prof = { cost: number; xp: SkillLevel[]; traits: string[]; recipes: RecipeId[]; };
 export type Trait = { cost: number; profOnly: boolean; mpDisabled: boolean; xp: SkillLevel[]; recipes: RecipeId[]; excludes: string[]; icon: string; };

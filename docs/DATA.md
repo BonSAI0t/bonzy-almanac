@@ -7,7 +7,7 @@
 | Script dump | `C:\temp\Recipies\generated` | Recipes, items, entities, characters (profs/traits) |
 | Game media | `C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media` | Texture packs and UI skins, read only by the icons stage |
 | Translations | `C:\temp\Recipies\Translate\<LANG>` | Game names in 28 languages |
-| Game Lua | `C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media\lua` | Farming, loot distributions, foraging, animals, fishing |
+| Game Lua | `C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media\lua` | Farming, loot distributions, foraging, animals, fishing, the skill book table |
 | Decompiled source | `C:\dev\ZomboidDecompiler\bin\output\source` | Reference only (research rules). Not parsed. |
 
 Paths are CLI arguments to `parser/run.py`; defaults live in `parser/config.json` (JSON, so the parser stays stdlib-only on Python 3.10).
@@ -35,7 +35,7 @@ It must never contain raw script dumps, Lua files, translation files or decompil
 Exact shapes, ids and fact ids are in SCHEMA.md.
 
 - `data/core.json`: recipes, items, tags, skills, profs, traits, crops, sources (obtain flags).
-- `data/lang/<code>.json`: per-language game names (`rn` recipes, `it` items, `sk` skills, `pf` profs, `tr` traits, `cr` crops, `st` stations, `cat` categories, `fl` flags, `tg` tags, `fd` fluids, `fc` fluid categories), v1's keys plus the two fluid keys, minus `ui` (UI strings move to `i18n/`). `en.json` is complete (missing translations fall back to readable ids, as v1 did); other languages hold only what the game translates, and the site falls back to English.
+- `data/lang/<code>.json`: per-language game names (`rn` recipes, `it` items, `sk` skills and the skills panel's six groups, `pf` profs, `tr` traits, `cr` crops, `st` stations, `cat` categories, `fl` flags, `tg` tags, `fd` fluids, `fc` fluid categories), v1's keys plus the two fluid keys, minus `ui` (UI strings move to `i18n/`). `en.json` is complete (missing translations fall back to readable ids, as v1 did); other languages hold only what the game translates, and the site falls back to English.
 - `data/meta.json`: schema version, game build, parse date and input hashes (see below).
 - `data/changes/<game_build>.json`: what changed since the previous parse (see Changelog).
 - `data/verify/<game_build>.json`: engine verification records from the lab for that build (see Engine verification).
@@ -45,6 +45,9 @@ Exact shapes, ids and fact ids are in SCHEMA.md.
 
 ### Icons
 Each item's `icon` in core.json is the texture the game draws for it (`Item.java`): `"Item_" + Icon` (a trailing `.png` dropped), or with no `Icon` the first of `IconsForTexture`. Each trait's `icon` is `"trait_"` + its id, lowercased (`CharacterTraitDefinition.java`, which loads `media/ui/Traits/trait_<id>.png` and falls back to `trait_generic`). A build's icon is the one the build menu shows (`CraftRecipeComponentScript.getIconTexture`): the `Icon` of the entity's UI style (`entityStyle` in its `UiConfig`) in the game's `xuiSkin default` blocks (`media/scripts/**`, not in the script dump); else the recipe's own `icon` (`Item_` added); else, since builds make no item, the first input's icon when that input is a single item (for a tag, which item the game takes first isn't in the files). `python parser/icons.py --game-build <build>` cuts those textures out of the game's texture packs (`media/texturepacks/*.pack`; the format is in `TexturePackPage.java`: pages of named sub-images, each trimmed of transparent edges, with the offset and full frame size kept) or takes a loose `media/**/Item_*.png` or `trait_*.png` (the packs win, as in `Texture.getSharedTexture`), and writes each at its full frame size to the static repo as `icons/<game_build>/<texture>.png` (D16). It writes `data/icons.json` with the textures it found and each build's icon; the site shows an icon only when it is listed there. 42.22.2: 3,388 icons; all 201 builds have one (from their UI styles; 151 textures, nearly all 48 px), all 97 traits (83 from `UI2.pack`, 14 loose), and 4,561 of 5,092 items. The other items name no icon, or name `Item_default`, which the game lacks too (it shows a question mark). Stdlib only: the stage decodes and encodes PNG itself.
+
+### Experience
+Each recipe's `xp` is its `xpAward` (`Skill:amount`, the amount given per craft, before the multipliers; `CraftRecipe.addXP`). 42.22.2: 714 awards over 14 skills. Each skill book's `trains` comes from the item's `SkillTrained`, `LvlSkillTrained` and `NumLevelsTrained` and the game's table in `server/XpSystem/XPSystem_SkillBook.lua` (books stage, `parser/stages/books.py`), which maps the book's skill name to the skill id (`Carpentry` to `Woodwork`) and gives five multipliers, one per volume; `ISReadABook` picks the volume's by its first level (1, 3, 5, 7, 9). 42.22.2: 120 books, 5 for each of 24 skills.
 
 ## meta.json
 

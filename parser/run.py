@@ -19,7 +19,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 from common import Report, hash_inputs, write_json_lines  # noqa: E402
-from stages import derive, farming, lab, packs, scripts, sources  # noqa: E402
+from stages import books, derive, farming, lab, packs, scripts, sources  # noqa: E402
 import diff  # noqa: E402
 import schema  # noqa: E402
 
@@ -85,11 +85,12 @@ def main(argv: list[str] | None = None) -> int:
     sc = scripts.run(a.scripts, a.exclude_dirs, report)
     fa = farming.run(a.lua, report)
     so = sources.run(a.lua)
+    bk = books.run(a.lua)
 
     inputs = {
         "scripts": hash_inputs(a.scripts, sc["files"]),
         "translate": hash_inputs(a.translate, packs.translation_files(a.translate)),
-        "lua": hash_inputs(a.lua, sorted(set(fa["files"]) | set(so["files"]))),
+        "lua": hash_inputs(a.lua, sorted(set(fa["files"]) | set(so["files"]) | set(bk["files"]))),
     }
     meta_path = os.path.join(a.out, "meta.json")
     old_meta = json.load(open(meta_path, encoding="utf-8")) if os.path.exists(meta_path) else None
@@ -102,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
         report.write(a.report)
         return 0
 
-    core = derive.run(sc, fa, so, report)
+    core = derive.run(sc, fa, so, bk, report)
     profs_raw = core.pop("_profs_raw")
     traits_raw = core.pop("_traits_raw")
     core = {"schema": schema.SCHEMA_VERSION, **core}

@@ -15,6 +15,8 @@ from common import humanize
 SKILL_ALIAS = {"Sneak": "Sneaking", "Lightfoot": "Lightfooted", "PlantScavenging": "Foraging"}
 FILES = ("Recipes.json", "ItemName.json", "UI.json", "IG_UI.json", "Entity.json", "Fluids.json", "language.json")
 SKIP_LANGS = {"STREW"}
+# The skill groups of the skills panel (PerkFactory.java), named by `IGUI_perks_<group>` like the skills.
+SKILL_GROUPS = ("Combat", "Firearm", "Crafting", "Survivalist", "PhysicalCategory", "FarmingCategory")
 
 
 def lang_dirs(translate: str) -> list[str]:
@@ -110,7 +112,7 @@ def run(translate: str, core: dict[str, Any], out_dir: str) -> dict[str, dict[st
                 sec["it"][iid] = v
             elif en:
                 sec["it"][iid] = humanize(iid.split(".", 1)[-1])
-        for s in core["skills"]:
+        for s in [*core["skills"], *SKILL_GROUPS]:
             v = IG.get("IGUI_perks_" + SKILL_ALIAS.get(s, s)) or IG.get("IGUI_perks_" + s)
             if _ok(v) or en:
                 sec["sk"][s] = v if _ok(v) else s

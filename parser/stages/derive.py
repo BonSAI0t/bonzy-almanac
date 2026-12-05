@@ -8,6 +8,7 @@ from __future__ import annotations
 from typing import Any
 
 from common import Report, split_list
+from stages.books import trains as book_trains
 
 OBTAIN_ORDER = "CLFGAS"
 
@@ -58,7 +59,8 @@ def _mapper_checks(rid: str, r: dict[str, Any], tag_members: dict[str, list[str]
             report.add("mapper_pair_not_accepted", {"recipe": rid, "mapper": name, "inputs": stray})
 
 
-def run(scripts: dict[str, Any], farming: dict[str, Any], sources: dict[str, Any], report: Report) -> dict[str, Any]:
+def run(scripts: dict[str, Any], farming: dict[str, Any], sources: dict[str, Any], skill_books: dict[str, Any],
+        report: Report) -> dict[str, Any]:
     items_raw: dict[str, Any] = scripts["items"]
     tag_members: dict[str, list[str]] = scripts["tag_members"]
     recipes: dict[str, Any] = scripts["recipes"]
@@ -151,13 +153,14 @@ def run(scripts: dict[str, Any], farming: dict[str, Any], sources: dict[str, Any
             "teaches": teaches.get(iid, []),
             "file": it["file"],
             "icon": _icon(it["kv"]),
+            "trains": book_trains(it["kv"], skill_books["books"]),
         }
 
     tags = {t: {"items": sorted(set(tag_members.get(t, [])))} for t in sorted(used_tags)}
 
     skills: set[str] = set()
     for r in recipes.values():
-        for s, _ in r["skills"] + r["autoLearn"]["all"] + r["autoLearn"]["any"]:
+        for s, _ in r["skills"] + r["xp"] + r["autoLearn"]["all"] + r["autoLearn"]["any"]:
             skills.add(s)
         skills |= set(r["research"]["any"]) | set(r["research"]["all"])
     for p in list(scripts["profs"].values()) + list(scripts["traits"].values()):

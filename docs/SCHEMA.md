@@ -47,6 +47,8 @@ interface Item {
   teaches: RecipeId[];         // LearnedRecipes: reading this item teaches these
   file: string;                // script path relative to the dump
   icon: string | null;         // the icon texture the game draws: "Item_" + Icon, else "Item_" + the first IconsForTexture
+  trains: { skill: SkillId; from: number; to: number; multiplier: number } | null;
+                               // a skill book: the skill, the levels it covers and its XP multiplier (DATA.md, Experience)
 }
 type Obtain = "C" | "L" | "F" | "G" | "A" | "S";   // craftable, lootable, forageable, farmable, animals, fishing (v1's icons)
 ```
@@ -66,6 +68,7 @@ interface Recipe {
   station: string[];                   // Tags, split on ";"
   learn: boolean;                      // NeedToBeLearn
   skills: SkillLevel[];                // SkillRequired
+  xp: SkillLevel[];                    // xpAward: [skill, XP] given per craft (DATA.md, Experience)
   autoLearn: { all: SkillLevel[]; any: SkillLevel[] };
   research: {
     mode: "normal" | "cannot" | "always";   // CannotBeResearched / CanAlwaysBeResearched tags

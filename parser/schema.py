@@ -62,7 +62,8 @@ TYPES: dict[str, Any] = {
     "Mode": E("use", "keep", "destroy"),
     "Obtain": E("C", "L", "F", "G", "A", "S"),
     "Item": O(cat=STR, type=STR, tags=L(R("TagId")), obtain=L(R("Obtain")), researches=L(R("RecipeId")),
-              teaches=L(R("RecipeId")), file=STR, icon=N(STR)),
+              teaches=L(R("RecipeId")), file=STR, icon=N(STR),
+              trains=N(O(skill=R("SkillId"), **{"from": INT}, to=INT, multiplier=NUM))),
     "Input": U(
         O(kind=E("item"), qty=R("Qty"), ids=L(R("ItemId")), mode=R("Mode"), flags=L(STR), mappers=L(STR)),
         O(kind=E("tag"), qty=R("Qty"), tags=L(R("TagId")), mode=R("Mode"), flags=L(STR), mappers=L(STR)),
@@ -79,7 +80,7 @@ TYPES: dict[str, Any] = {
     ),
     "Recipe": O(
         kind=E("craft", "build"), cat=STR, file=STR, time=N(NUM), station=L(STR), learn=BOOL,
-        skills=L(R("SkillLevel")),
+        skills=L(R("SkillLevel")), xp=L(R("SkillLevel")),
         autoLearn=O(all=L(R("SkillLevel")), any=L(R("SkillLevel"))),
         research=O(mode=E("normal", "cannot", "always"), level=N(NUM), any=L(R("SkillId")), all=L(R("SkillId")),
                    items=L(R("ItemId")), fromOutput=L(R("ItemId"))),

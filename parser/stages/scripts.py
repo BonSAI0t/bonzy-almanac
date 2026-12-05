@@ -180,6 +180,7 @@ def run(scripts_dir: str, exclude_dirs: list[str], report: Report) -> dict[str, 
             "station": tags,
             "learn": kv.get("NeedToBeLearn", "").lower() == "true",
             "skills": skill_levels(kv.get("SkillRequired")),
+            "xp": skill_levels(kv.get("xpAward")),
             "autoLearn": {"all": skill_levels(kv.get("AutoLearnAll")), "any": skill_levels(kv.get("AutoLearnAny"))},
             "research": {
                 "mode": "cannot" if "CannotBeResearched" in tags else ("always" if "CanAlwaysBeResearched" in tags else "normal"),
