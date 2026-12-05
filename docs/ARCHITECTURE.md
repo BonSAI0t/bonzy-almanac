@@ -106,6 +106,7 @@ bonzy-almanac-static/
 ## Styling
 
 - `styles/tokens.css`: colors, fonts and spacing as custom properties, light and dark (system, plus manual override), same values as v1.
+- **Item icons:** `widgets/item-icon.ts` puts an item's own icon (20 px; 40 px on the item page heading) before its name in the item list, on item pages, in recipe components and outputs, and in craft paths, from `staticBase` (D16). `data/icons.json` is loaded with the data; an item whose icon isn't listed, or any item when that file can't be read, shows its name alone. Tag groups ("Any hammer") have no single icon.
 - **View counter:** `app/views.ts`. GoatCounter's script loads only when the page is served from `config.liveHost`, so tests and local builds never count; page changes count as `/#<page>` (craft paths as `#path`). The footer shows the public total and hides the line if it can't be read.
 - **Deploy:** `.github/workflows/deploy.yml` runs `npm run check`, `npm test` and `npm run build` on every push to `main` and publishes `dist/` to GitHub Pages (D8).
 - Fonts are served from the site itself (`public/fonts/`, D18): Latin, Latin Extended and Cyrillic subsets. Barlow Condensed has no Cyrillic, and none of the three covers Thai, Chinese, Japanese or Korean; those fall back to system fonts, as in v1.

@@ -12,6 +12,16 @@ from common import Report, split_list
 OBTAIN_ORDER = "CLFGAS"
 
 
+def _icon(kv: dict[str, Any]) -> str | None:
+    """The icon texture the game draws for the item (Item.java): "Item_" + Icon, or with no Icon the first of
+    IconsForTexture. Whether the texture exists is the icons stage's business (parser/icons.py)."""
+    icon = (kv.get("Icon") or "").strip()
+    if icon:
+        return "Item_" + icon.replace(".png", "")
+    first = split_list(kv.get("IconsForTexture"))
+    return "Item_" + first[0] if first else None
+
+
 def _accepted_by(inp: dict[str, Any], tag_members: dict[str, list[str]]) -> set[str]:
     if inp["kind"] == "item":
         return set(inp["ids"])
@@ -134,6 +144,7 @@ def run(scripts: dict[str, Any], farming: dict[str, Any], sources: dict[str, Any
             "researches": researches.get(iid, []),
             "teaches": teaches.get(iid, []),
             "file": it["file"],
+            "icon": _icon(it["kv"]),
         }
 
     tags = {t: {"items": sorted(set(tag_members.get(t, [])))} for t in sorted(used_tags)}

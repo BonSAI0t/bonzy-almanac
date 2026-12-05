@@ -1,5 +1,5 @@
 // Loading the generated data (ARCHITECTURE.md, Boot). The only place JSON crosses into typed code.
-import { SCHEMA_VERSION, type Core, type MapData, type Meta, type Traps } from "../types/data";
+import { SCHEMA_VERSION, type Core, type Icons, type MapData, type Meta, type Traps } from "../types/data";
 import type { Strings } from "./i18n";
 
 type NameMap = Record<string, string>;
@@ -37,7 +37,8 @@ export function withEnglish(english: LangPack, own: LangPack): LangPack {
   return merged;
 }
 
-export type Data = { core: Core; meta: Meta };
+/** `icons`: the item icon textures the static repo has (data/icons.json); empty if that file can't be read. */
+export type Data = { core: Core; meta: Meta; icons: ReadonlySet<string> };
 
 export class LoadError extends Error {}
 export class SchemaError extends Error {}
@@ -60,11 +61,16 @@ async function fetchJson<T>(url: string): Promise<T> {
 
 /** core.json and meta.json, fetched together. Throws SchemaError when the data is not the version this bundle was built for. */
 export async function loadData(): Promise<Data> {
-  const [core, meta] = await Promise.all([fetchJson<Core>("data/core.json"), fetchJson<Meta>("data/meta.json")]);
+  const [core, meta, icons] = await Promise.all([
+    fetchJson<Core>("data/core.json"),
+    fetchJson<Meta>("data/meta.json"),
+    fetchJson<Icons>("data/icons.json").catch(() => null),
+  ]);
   if (meta.schema !== SCHEMA_VERSION || core.schema !== SCHEMA_VERSION) {
     throw new SchemaError(`data schema ${meta.schema}/${core.schema}, page expects ${SCHEMA_VERSION}`);
   }
-  return { core, meta };
+  const iconSet = icons && icons.game_build === meta.game_build ? new Set(icons.icons) : new Set<string>();
+  return { core, meta, icons: iconSet };
 }
 
 /** The trap map's data, fetched when that page is first opened. */

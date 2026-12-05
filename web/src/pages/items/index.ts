@@ -8,6 +8,7 @@ import { recipeIndex } from "../../core/recipe-index";
 import { highlight } from "../../core/text";
 import type { Recipe } from "../../types/data";
 import { itemObtain, obtainLegend } from "../../widgets/obtain";
+import { itemIcon } from "../../widgets/item-icon";
 import { autoLearned, recipeBlockHtml, type RecipeBlockOptions } from "../../widgets/recipe-block";
 import { search, type Entry, type Filters, type Results, type Via } from "./search";
 
@@ -104,7 +105,7 @@ export function itemsPage(): Page {
         const researches = (item?.researches ?? []).filter((recipe) => core.recipes[recipe]);
         const used = idx.usedIn.get(id) ?? [];
         return html`<div class="itemhead" data-item="${id}">
-            <h2>${itemName(names, id)}${itemObtain(ctx, [id])}</h2>
+            <h2>${itemIcon(ctx, id)}${itemName(names, id)}${itemObtain(ctx, [id])}</h2>
             <span class="id">${id}</span>
             ${item ? html`<span class="meta">${item.file}</span>` : null}
           </div>
@@ -119,7 +120,7 @@ export function itemsPage(): Page {
         const recipe = entry.kind === "recipe" ? core.recipes[entry.id] : null;
         return html`<li>
           <a href="${href(entry.kind, entry.id)}" ${current ? html`aria-current="true"` : null}
-            ><span class="ename">${highlight(entry.name, q)}${entry.kind === "item" ? itemObtain(ctx, [entry.id]) : null}</span
+            ><span class="ename">${entry.kind === "item" ? itemIcon(ctx, entry.id) : null}${highlight(entry.name, q)}${entry.kind === "item" ? itemObtain(ctx, [entry.id]) : null}</span
             >${recipe ? html`<span class="pill">${t(recipe.kind === "build" ? "recipe.kind.build" : "recipe.kind.craft")}</span>` : null}<span class="id">${highlight(entry.id, q)}</span></a
           >
         </li>`;

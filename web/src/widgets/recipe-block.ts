@@ -8,6 +8,7 @@ import { highlight } from "../core/text";
 import type { Input, Output, Qty, Recipe, SkillLevel } from "../types/data";
 import { itemObtain } from "./obtain";
 import { researchRows } from "./research-block";
+import { itemIcon } from "./item-icon";
 
 export type RecipeBlockOptions = {
   /** Lower-case search text to mark in the name and id, or "". */
@@ -20,7 +21,7 @@ export type RecipeBlockOptions = {
 const TAG_MEMBERS_SHOWN = 40;
 
 const qtyText = (qty: Qty): string => (typeof qty === "number" ? String(qty) : `${qty.min}–${qty.max}`);
-const itemLink = (ctx: Ctx, id: string): Raw => html`<a class="cfind" href="#item:${encodeURIComponent(id)}">${itemName(ctx.names, id)}</a>`;
+const itemLink = (ctx: Ctx, id: string): Raw => html`${itemIcon(ctx, id)}<a class="cfind" href="#item:${encodeURIComponent(id)}">${itemName(ctx.names, id)}</a>`;
 
 /** True when the chosen skill and level already auto-learn the recipe (v1's rule). */
 export function autoLearned(recipe: Recipe, mine: RecipeBlockOptions["mine"]): boolean {

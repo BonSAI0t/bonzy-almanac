@@ -63,7 +63,7 @@ Port one page at a time, in this order (simplest first, each a separate commit).
 - **Cutover:** v2's tree becomes one new commit on top of v1's history in `bonzy-almanac` (Rob, Dec 6, 2026), prepared on a local branch `v2` that nothing serves. Rob switches the repo's Pages source to GitHub Actions, then pushes the branch to `main`; the workflow tests and publishes it. Until then the live site is untouched. To go back: revert that commit and switch the source back to the branch.
 - Rob looks over the parity run before cutover.
 - **Cutover checklist:** the static repo `bonzy-almanac-static` is on GitHub with Pages on, and the trap map shows its map tiles at the live address (D16; without them the map is a grid). The trap map carries The Indie Stone's credit sentence under the map (D7, `indieStoneCredit` in `web/src/config.ts`).
-- **Exit:** v2 live in v1's repo and at v1's address (D8).
+- **Exit:** v2 live in v1's repo and at v1's address (D8). Done Dec 6, 2026.
 
 ### Phase 5: Features
 Work through BACKLOG.md, cheapest first. First up: the "What's changed" page and feed (data already exists from Phase 1).

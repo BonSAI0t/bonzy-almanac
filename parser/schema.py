@@ -62,7 +62,7 @@ TYPES: dict[str, Any] = {
     "Mode": E("use", "keep", "destroy"),
     "Obtain": E("C", "L", "F", "G", "A", "S"),
     "Item": O(cat=STR, type=STR, tags=L(R("TagId")), obtain=L(R("Obtain")), researches=L(R("RecipeId")),
-              teaches=L(R("RecipeId")), file=STR),
+              teaches=L(R("RecipeId")), file=STR, icon=N(STR)),
     "Input": U(
         O(kind=E("item"), qty=R("Qty"), ids=L(R("ItemId")), mode=R("Mode"), flags=L(STR), mappers=L(STR)),
         O(kind=E("tag"), qty=R("Qty"), tags=L(R("TagId")), mode=R("Mode"), flags=L(STR), mappers=L(STR)),
@@ -120,6 +120,7 @@ TYPES: dict[str, Any] = {
     "MapLabel": O(name=STR, kind=E("town", "place", "building", "forest", "water"), x=INT, y=INT),
     "MapData": O(schema=INT, game_build=STR, tile=INT, extent=O(x=INT, y=INT), labels=L(R("MapLabel")),
                  tiles=M(L(T(INT, INT)))),
+    "Icons": O(schema=INT, game_build=STR, icons=L(STR)),
     "VerifyFile": O(schema=INT, game_build=STR, sandbox_profile=STR, inputs=O(scripts=STR, lua=STR),
                     datasets=M(O(run_date=STR, bridge_version=STR, file_sha256=STR)), facts=M(R("VerifyRecord"))),
 }
@@ -294,6 +295,12 @@ def main(argv: list[str]) -> int:
         errs += validate("MapData", mapdata)
         if os.path.exists(meta_p) and mapdata.get("game_build") != json.load(open(meta_p, encoding="utf-8"))["game_build"]:
             errs.append("map.json is of another game build than meta.json")
+    icons_p = os.path.join(data, "icons.json")
+    if os.path.exists(icons_p):
+        icons = json.load(open(icons_p, encoding="utf-8"))
+        errs += validate("Icons", icons)
+        if os.path.exists(meta_p) and icons.get("game_build") != json.load(open(meta_p, encoding="utf-8"))["game_build"]:
+            errs.append("icons.json is of another game build than meta.json")
     for e in errs[:50]:
         print(e)
     if "--check" not in argv:

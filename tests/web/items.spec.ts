@@ -240,3 +240,18 @@ test("every item a script defines is listed, even one no recipe uses (Furry Ears
   await page.locator('#list a[href="#item:Base.Hat_FurryEars"]').click();
   await expect(page.locator("#detail .itemhead .id")).toHaveText("Base.Hat_FurryEars");
 });
+
+test("items show their own icon from the static repo, and none when the icon list can't be read", async ({ page }) => {
+  await open(page, { lang: "en", hash: "#item:Base.Hat_FurryEars" });
+  const icon = page.locator(".itemhead h2 img.iicon");
+  await expect(icon).toHaveAttribute("src", "https://bonsai0t.github.io/bonzy-almanac-static/icons/42.22.2/Item_Headband_Cat.png");
+  await expect(icon).toHaveAttribute("alt", "");
+  await page.goto("./#recipe:Forge_Bar");
+  await expect(page.locator("article.r img.iicon").first()).toBeVisible();
+
+  const other = await page.context().newPage();
+  await other.route("**/data/icons.json", (route) => route.abort());
+  await other.goto("./#item:Base.Hat_FurryEars");
+  await expect(other.locator(".itemhead h2")).toContainText("Furry Ears");
+  await expect(other.locator("img.iicon")).toHaveCount(0);
+});

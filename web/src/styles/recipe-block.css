@@ -55,3 +55,8 @@
   .grid { grid-template-columns: minmax(0, 1fr); }
   .grid dt { padding-top: 6px; }
 }
+
+/* An item's own icon (widgets/item-icon.ts), beside its name everywhere items are listed. The game's
+   32 px pixel art, shown at 20 px; at 40 px on the item page heading. */
+.iicon { width: 20px; height: 20px; vertical-align: -5px; margin-right: 5px; image-rendering: auto; flex: none; }
+.itemhead h2 .iicon { width: 40px; height: 40px; vertical-align: -10px; margin-right: 8px; image-rendering: pixelated; }

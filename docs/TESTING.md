@@ -11,7 +11,7 @@
 | `npm test` | The Playwright suite in `tests/web/`: builds the site, serves `dist/` with `tools/serve.mjs` and runs Chromium against it. Once per machine: `npx playwright install chromium` |
 | `npm run shots -- "#items"` | Screenshots of the given pages into `screenshots/` (not committed): 420 and 1200 px, light and dark, in en, fr, th and ru |
 | `python parser/schema.py` | Data schema validation; regenerates `web/src/types/data.ts` |
-| `npm run test:data` | Parser output, changelog, research rule (`tests/parser/test_rules.py`), trap and map tests (`tests/parser/`) and lab ingest tests (`tests/lab/`), Python stdlib `unittest`, run against committed `data/` |
+| `npm run test:data` | Parser output, changelog, research rule (`tests/parser/test_rules.py`), item icons (`tests/parser/test_icons.py`: PNG round trip, cutting a sprite from a pack into its frame, the icon rule, the committed `icons.json`), trap and map tests (`tests/parser/`) and lab ingest tests (`tests/lab/`), Python stdlib `unittest`, run against committed `data/` |
 | `python tools/data-diff.py <v1 almanac.json> <v1 sources.json>` | v1 vs v2 data comparison (Phases 1–4); every difference is a listed correction or fails |
 | `python parser/diff.py --from-v1 <v1 almanac.json> <v1 sources.json>` | Regenerates the first changelog; fails on a difference that is not a listed correction |
 

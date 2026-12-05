@@ -46,6 +46,7 @@ interface Item {
   researches: RecipeId[];      // Researchablerecipes: researching this item can teach these
   teaches: RecipeId[];         // LearnedRecipes: reading this item teaches these
   file: string;                // script path relative to the dump
+  icon: string | null;         // the icon texture the game draws: "Item_" + Icon, else "Item_" + the first IconsForTexture
 }
 type Obtain = "C" | "L" | "F" | "G" | "A" | "S";   // craftable, lootable, forageable, farmable, animals, fishing (v1's icons)
 ```
@@ -248,6 +249,20 @@ interface Traps {
 }
 interface Trap { x: number; y: number; z: number; item: ItemId; }   // world square and floor; item is in core.json
 ```
+
+## data/icons.json
+
+Written by `parser/icons.py` (DATA.md, Item icons).
+
+```ts
+interface Icons {
+  schema: number;
+  game_build: string;   // must equal meta.json's
+  icons: string[];      // icon textures in the static repo, sorted; each is some item's `icon`
+}
+```
+
+An icon's address is `<staticBase>icons/<game_build>/<texture>.png`.
 
 ## data/map.json
 

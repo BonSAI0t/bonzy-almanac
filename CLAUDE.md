@@ -22,6 +22,7 @@ python parser/run.py --game-build 42.22.2 --force --parsed-at 2026-11-27   # re-
 python parser/traps.py --csv \\BON-PLAY-01\almanacexports\_found\map_traps.csv --game-build 42.22.2 --scanned-at 2026-12-05   # trap map data
 node tools/map-fetch.mjs http://127.0.0.1:8765 C:\dev\bonzy-almanac-static 42.22.2 C:\temp\map-42.22.2.json   # map tiles + labels from the lab dashboard
 python parser/map.py --map C:\temp\map-42.22.2.json --game-build 42.22.2   # -> data/map.json
+python parser/icons.py --game-build 42.22.2     # item icons -> the static repo, and data/icons.json
 python parser/run.py --v1                     # v1's unchanged parser -> parser/out/v1/
 python tools/data-diff.py C:\temp\Recipies\build\almanac.json C:\temp\Recipies\build\sources.json
 python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Recipies\build\sources.json   # regenerate the first changelog
@@ -65,7 +66,7 @@ python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Reci
   - Credits (`web/src/pages/credits`, `content/credits.json`, `tests/web/credits.spec.ts`);
   - Craft path (`web/src/pages/path`: `model.ts` holds the path rules, `index.ts` the page; `tests/web/path.spec.ts`, parity paths in `tests/parity/paths.json`);
   - Growing seasons (`web/src/pages/seasons`, `web/src/widgets/season-table.ts`, `tests/web/seasons.spec.ts`, parity numbers in `tests/parity/seasons.json`). Build a character uses the same season table.
-- **Trap map, done** (Rob approved it on Dec 6, 2026): `parser/traps.py` turns the lab's offline map scan into `data/traps.json` (79 placed traps; 8 in seeded basements and 13 decorative mouse traps left out), and `web/src/pages/traps` draws them over the game's map, in the lab dashboard's colors, with labels, a Near column, wheel and keyboard zoom, search, and the view kept in the address. Map tiles (6,577) are in the static repo, `C:devonzy-almanac-static`, on GitHub as BonSAI0t/bonzy-almanac-static with Pages on; labels and the tile index are in `data/map.json`. The Indie Stone's credit sentence shows under the map (D7). Tests: `tests/parser/test_traps.py`, `tests/parser/test_map.py`, `tests/web/traps.spec.ts`. Next for it: in-game photos of each trap from the lab (BACKLOG.md).
+- **Trap map, done** (Rob approved it on Dec 6, 2026): `parser/traps.py` turns the lab's offline map scan into `data/traps.json` (79 placed traps; 8 in seeded basements and 13 decorative mouse traps left out), and `web/src/pages/traps` draws them over the game's map, in the lab dashboard's colors, with labels, a Near column, wheel and keyboard zoom, search, and the view kept in the address. Map tiles (6,577) are in the static repo, `C:\dev\bonzy-almanac-static`, on GitHub as BonSAI0t/bonzy-almanac-static with Pages on; labels and the tile index are in `data/map.json`. The Indie Stone's credit sentence shows under the map (D7). Tests: `tests/parser/test_traps.py`, `tests/parser/test_map.py`, `tests/web/traps.spec.ts`. Next for it: in-game photos of each trap from the lab (BACKLOG.md).
 - **Game code:** decompiled in `C:\dev\decompile`; Lua in the Steam Zomboid folder (Inputs table).
 - **Lab share:** `\\BON-PLAY-01\almanacexports` is `C:\claudebridge-lab\exports`, read-only. Its `_found` folder holds the trap scan.
 - **Committed `data/`** lists every item the scripts define (5,092), not only those recipes use. It is the 42.22.2 baseline, parsed with `--parsed-at 2026-11-27` because the inputs are the Nov 27 files.
@@ -76,7 +77,7 @@ python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Reci
 
 ## Next, in order
 
-1. **Phase 4: cutover** (PLAN.md). SEO files, view counter and deploy workflow are done; what is left is Rob's look at the screenshots and the cutover itself (v2 as one commit on top of v1's history, Pages source switched to GitHub Actions). Until then it is developed as `almanac-v2` and the live site stays v1.
+1. **Phase 5: features** (PLAN.md, BACKLOG.md). Phase 4 is done: v2 went live on Dec 6, 2026 at https://bonsai0t.github.io/bonzy-almanac/, as commits on top of v1's history in `bonzy-almanac` (`C:\dev\bonzy-almanac`), published by its GitHub Actions workflow. `almanac-v2` still holds the full v2 history; which repo later work happens in is Rob's call (until then, mirror each change into `bonzy-almanac` as one commit with the same tree).
 
 Show Rob screenshots at 420 and 1200 px when a phase or a page is done; layout and wording are his call.
 Not yours to start:

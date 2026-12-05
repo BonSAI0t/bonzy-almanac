@@ -40,6 +40,10 @@ Exact shapes, ids and fact ids are in SCHEMA.md.
 - `data/verify/<game_build>.json`: engine verification records from the lab for that build (see Engine verification).
 - `data/traps.json`: pre-placed traps, from the lab's offline scan of the map files (see Engine verification, Map export).
 - `data/map.json`: the map's place labels and the index of map tiles that exist, from the lab dashboard (Map export). The tiles themselves are in the static repo.
+- `data/icons.json`: the item icon textures the static repo has (Item icons).
+
+### Item icons
+Each item's `icon` in core.json is the texture the game draws for it (`Item.java`): `"Item_" + Icon` (a trailing `.png` dropped), or with no `Icon` the first of `IconsForTexture`. `python parser/icons.py --game-build <build>` cuts those textures out of the game's texture packs (`media/texturepacks/*.pack`; the format is in `TexturePackPage.java`: pages of named sub-images, each trimmed of transparent edges, with the offset and full frame size kept) or takes a loose `media/**/Item_*.png`, and writes each at its full frame size to the static repo as `icons/<game_build>/<texture>.png` (D16). It writes `data/icons.json` with the textures it found; the site shows an icon only when it is listed there. 42.22.2: 3,142 icons; 4,561 of 5,092 items have one. The rest name no icon, or name `Item_default`, which the game lacks too (it shows a question mark). Stdlib only: the stage decodes and encodes PNG itself.
 
 ## meta.json
 

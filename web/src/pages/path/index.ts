@@ -4,6 +4,7 @@ import type { Route } from "../../app/router";
 import { html, qs, setHtml, type Raw } from "../../core/dom";
 import { fluidCategoryName, fluidName, itemName, recipeName, skillName, tagName } from "../../core/names";
 import { itemObtain, obtainLegend } from "../../widgets/obtain";
+import { itemIcon } from "../../widgets/item-icon";
 import { createPopup, type Popup } from "../../widgets/popup";
 import { recipeBlockHtml } from "../../widgets/recipe-block";
 import { drawEdges, type Edge } from "../../widgets/tree/edges";
@@ -100,7 +101,7 @@ export function pathPage(): Page {
         const rows = options.slice(0, OPTIONS_SHOWN).map((item) => {
           const ways = rules.waysFor(item);
           return html`<div class="prow">
-              <b><a class="cfind" href="#item:${encodeURIComponent(item)}">${itemName(names, item)}</a></b>${itemObtain(ctx, [item])}${ways.length ? null : html` <span class="alt">${t("path.raw")}</span>`}
+              <b>${itemIcon(ctx, item)}<a class="cfind" href="#item:${encodeURIComponent(item)}">${itemName(names, item)}</a></b>${itemObtain(ctx, [item])}${ways.length ? null : html` <span class="alt">${t("path.raw")}</span>`}
             </div>
             ${ways.slice(0, WAYS_SHOWN).map((id) => {
               const using = n.recipe === id;
