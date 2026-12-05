@@ -264,6 +264,7 @@
   "category.Barricades": "Barricadas",
   "xp.intro": "Como cada habilidade ganha experiência, lido do código do jogo. Os valores são antes dos multiplicadores no fim de cada habilidade.",
   "xp.beta": "BETA",
+  "xp.betaNote": "Pode conter imprecisões",
   "xp.skills": "Habilidades",
   "xp.ways": "Formas de ganhar XP",
   "xp.way": "O que faz",

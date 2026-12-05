@@ -264,6 +264,7 @@
   "category.Barricades": "Barrikadit",
   "xp.intro": "Miten kukin taito kerää kokemusta, luettuna pelin koodista. Määrät ovat ennen kunkin taidon alaosassa olevia kertoimia.",
   "xp.beta": "BETA",
+  "xp.betaNote": "Voi sisältää virheitä",
   "xp.skills": "Taidot",
   "xp.ways": "Tavat saada XP:tä",
   "xp.way": "Mitä teet",

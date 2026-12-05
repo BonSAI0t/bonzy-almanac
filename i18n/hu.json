@@ -264,6 +264,7 @@
   "category.Barricades": "Barikádok",
   "xp.intro": "Hogyan szereznek tapasztalatot az egyes képességek, a játék kódjából kiolvasva. Az értékek az egyes képességek alján szereplő szorzók előtt értendők.",
   "xp.beta": "BETA",
+  "xp.betaNote": "Pontatlanságok előfordulhatnak",
   "xp.skills": "Képességek",
   "xp.ways": "XP-szerzési módok",
   "xp.way": "Mit csinálsz",

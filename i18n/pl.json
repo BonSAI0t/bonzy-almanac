@@ -264,6 +264,7 @@
   "category.Barricades": "Barykady",
   "xp.intro": "Jak każda umiejętność zdobywa doświadczenie, odczytane z kodu gry. Wartości są przed mnożnikami podanymi na dole każdej umiejętności.",
   "xp.beta": "BETA",
+  "xp.betaNote": "Możliwe nieścisłości",
   "xp.skills": "Umiejętności",
   "xp.ways": "Sposoby zdobywania PD",
   "xp.way": "Co robisz",
