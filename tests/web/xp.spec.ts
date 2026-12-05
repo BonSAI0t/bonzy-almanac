@@ -104,6 +104,51 @@ test("a recipe shows the XP it gives, linking to the skill", async ({ page }) =>
   await expect(page.locator(".xphead .id")).toHaveText(recipe.xp[0]![0]);
 });
 
+test("the training plan picks a recipe for each level and counts crafts at the chosen multiplier", async ({ page }) => {
+  await open(page, { lang: "en", hash: "#xp:Tailoring" });
+  const rows = page.locator(".xpclimb tbody tr");
+  await expect(rows).toHaveCount(10);
+  const per = [75, 150, 300, 750, 1500, 3000, 4500, 6000, 7500, 9000];
+  const check = async (mult: number): Promise<void> => {
+    for (let i = 0; i < 10; i++) {
+      const cells = rows.nth(i).locator("td");
+      const amount = Number(await cells.nth(2).textContent());
+      expect(Number((await cells.nth(3).textContent())!.replace(/,/g, "")), `level ${i}`).toBe(Math.ceil(per[i]! / (amount * mult)));
+    }
+  };
+  // no starting bonus: crafting skills get a quarter of the XP
+  await expect(page.locator(".planctl .mult")).toHaveText("×0.25");
+  await check(0.25);
+  // +3 with Fast Learner and Crafty: 1.66 × 1.3 × 1.3
+  await page.locator("[data-plan=bonus]").selectOption("3");
+  await page.locator("[data-plan=learner]").selectOption("fast");
+  await page.locator("[data-plan=crafty]").check();
+  await check(1.66 * 1.3 * 1.3);
+  // each pick needs no more than the level it is picked for, and the choice is kept for the next skill
+  for (let i = 0; i < 10; i++) {
+    const href = (await rows.nth(i).locator("a").getAttribute("href"))!;
+    const id = decodeURIComponent(href.replace(/^#(recipe|building):/, ""));
+    const need = (core.recipes[id] as unknown as { skills: [string, number][] }).skills.find(([s]) => s === "Tailoring")?.[1] ?? 0;
+    expect(need).toBeLessThanOrEqual(i);
+  }
+  await page.locator("[data-skill=Butchering]").click();
+  await expect(page.locator("[data-plan=bonus]")).toHaveValue("3");
+  await expect(page.locator("[data-plan=crafty]")).toHaveCount(0);
+  await expect(page.locator(".planctl .mult")).toHaveText(`×${(1.66 * 1.3).toFixed(2).replace(/0$/, "")}`);
+});
+
+test("the plan lists recipes that cost nothing, and counts per-use materials as uses", async ({ page }) => {
+  await open(page, { lang: "en", hash: "#xp:Maintenance" });
+  await expect(page.locator(".xpfree tbody tr").first()).toBeVisible();
+  for (const cell of await page.locator(".xpfree .uses").allTextContents()) expect(cell).toBe(`${strings("en")["xp.uses"]}: ${strings("en")["xp.nothing"]}`);
+  await page.goto("./#xp:Tailoring");
+  await expect(page.locator(".xpclimb .uses").first()).toContainText("Thread: 1 of its uses");
+  await expect(page.locator(".xprenew tbody tr").first()).toBeVisible();
+  // skills without recipes have no plan
+  await page.goto("./#xp:Fitness");
+  await expect(page.locator(".xpplan")).toHaveCount(0);
+});
+
 test("on a phone the list steps aside for the chosen skill, and nothing overflows", async ({ page }) => {
   await page.setViewportSize({ width: 420, height: 900 });
   await open(page, { lang: "en", hash: "#xp" });

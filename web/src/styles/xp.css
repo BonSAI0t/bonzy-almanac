@@ -28,3 +28,12 @@
 }
 .xptitle + .lede { margin-top: var(--gap-2); }
 @media (max-width: 620px) { .beta { font-size: 32px; padding: 3px 12px 1px; border-width: 4px; } }
+/* Training plan */
+.xpplan .ptitle { font: 600 13px var(--body); margin: var(--gap-3) 0 var(--gap-1); }
+.planctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 13.5px; margin: var(--gap-2) 0; }
+.planctl label { display: inline-flex; align-items: center; gap: 6px; }
+.planctl select { width: auto; margin: 0; }
+.planctl input[type=checkbox] { margin: 0; }
+.planctl .mult { font-family: var(--mono); color: var(--accent); }
+.xprec .uses { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.xpclimb td.amt:first-child { text-align: left; }

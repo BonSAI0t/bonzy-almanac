@@ -8,20 +8,26 @@ import { localized, type Localized } from "../../core/content";
 import { html, qs, setHtml, type Raw } from "../../core/dom";
 import { formatNumber } from "../../core/format";
 import { recipeHref } from "../../core/links";
-import { itemName, recipeName, skillName } from "../../core/names";
+import { fluidCategoryName, fluidName, itemName, recipeName, skillName, tagName } from "../../core/names";
 import type { SkillId } from "../../types/data";
 import { itemIcon } from "../../widgets/item-icon";
-import { GROUPS, levelXp, skillBooks, xpRecipes } from "./model";
+import { climb, freePicks, groupOf, levelXp, multiplier, picks, renewablePicks, skillBooks, xpRecipes, GROUPS, type Pick, type Use } from "./model";
 
 type Way = { text: Localized; amount: Localized; source: string };
 const WAYS = content.ways as Record<string, Way[]>;
 /** Recipes shown before "show more". */
 const RECIPES_SHOWN = 15;
+/** Picks shown in each training list. */
+const PICKS_SHOWN = 5;
 const MULTIPLIERS = ["xp.mult.occupation", "xp.mult.learner", "xp.mult.pacifist", "xp.mult.crafty", "xp.mult.strength", "xp.mult.fitness", "xp.mult.book", "xp.mult.sandbox", "xp.mult.asleep"] as const;
 
 export function xpPage(): Page {
   let host: HTMLElement | null = null;
   let show: ((route: Route) => void) | null = null;
+  // The training plan's multiplier choices, kept while the page is open.
+  let bonus = 0;
+  let learner: "" | "fast" | "slow" = "";
+  let crafty = false;
 
   return {
     mount(root: HTMLElement, ctx: Ctx, route: Route) {
@@ -91,6 +97,60 @@ export function xpPage(): Page {
         );
       };
 
+      const useText = (u: Use): string => {
+        const name =
+          u.kind === "item" ? itemName(names, u.id) : u.kind === "tag" ? tagName(names, u.id) : names.fd[u.id] ? fluidName(names, u.id) : fluidCategoryName(names, u.id);
+        if (u.kind === "fluid") return `${num(u.qty)} L ${name}`;
+        return u.drain ? t("xp.drainUse", { item: name, n: num(u.qty) }) : `${num(u.qty)} × ${name}`;
+      };
+      const usesHtml = (p: Pick): Raw => html`${p.uses.length ? p.uses.map(useText).join(", ") : t("xp.nothing")}`;
+      const pickLink = (p: Pick): Raw => html`<a href="${recipeHref(core, p.id)}">${recipeName(names, p.id)}</a>`;
+
+      const pickList = (cls: string, title: string, list: Pick[]): Raw | null =>
+        list.length
+          ? html`<h4 class="ptitle">${title}</h4>
+              <table class="xprec ${cls}">
+                <thead><tr><th>${t("xp.recipe")}</th><th class="amt">${t("xp.perCraft")}</th><th class="amt">${t("xp.needs")}</th></tr></thead>
+                <tbody>${list.slice(0, PICKS_SHOWN).map((p) => html`<tr><td>${pickLink(p)}<div class="uses">${t("xp.uses")}: ${usesHtml(p)}</div></td><td class="amt">${num(p.amount)}</td><td class="amt">${p.need}</td></tr>`)}</tbody>
+              </table>`
+          : null;
+
+      const planBody = (skill: SkillId): Raw => {
+        const list = picks(core, skill);
+        const mult = multiplier(skill, bonus, learner, crafty);
+        const steps = climb(skill, list, mult);
+        const option = (value: string, label: string, chosen: boolean): Raw => html`<option value="${value}" ${chosen ? "selected" : null}>${label}</option>`;
+        return html`<p class="alt">${t("xp.planIntro")}</p>
+          <div class="planctl">
+            <label>${t("xp.bonus")} <select data-plan="bonus">
+              ${[0, 1, 2, 3].map((b) => option(String(b), t(`xp.bonus${b}` as "xp.bonus0"), bonus === b))}
+            </select></label>
+            <label>${t("xp.learner")} <select data-plan="learner">
+              ${option("", t("xp.noTrait"), learner === "")}
+              ${option("fast", names.tr["fastlearner"]?.[0] ?? "Fast Learner", learner === "fast")}
+              ${option("slow", names.tr["slowlearner"]?.[0] ?? "Slow Learner", learner === "slow")}
+            </select></label>
+            ${groupOf(skill) === "Crafting"
+              ? html`<label class="chk"><input type="checkbox" data-plan="crafty" ${crafty ? "checked" : null}> ${names.tr["crafty"]?.[0] ?? "Crafty"}</label>`
+              : null}
+            <b class="mult" data-mult="${mult}">×${num(mult)}</b>
+          </div>
+          <h4 class="ptitle">${t("xp.climb")}</h4>
+          <div class="tscroll"><table class="xprec xpclimb">
+            <thead><tr><th>${t("xp.from")}</th><th>${t("xp.pick")}</th><th class="amt">${t("xp.perCraft")}</th><th class="amt">${t("xp.crafts")}</th></tr></thead>
+            <tbody>${steps.map((st) =>
+              st.pick
+                ? html`<tr><td class="amt">${st.from} → ${st.from + 1}</td><td>${pickLink(st.pick)}<div class="uses">${t("xp.uses")}: ${usesHtml(st.pick)}</div></td><td class="amt">${num(st.pick.amount)}</td><td class="amt">${num(st.crafts)}</td></tr>`
+                : html`<tr><td class="amt">${st.from} → ${st.from + 1}</td><td colspan="3" class="alt">${t("xp.noPick")}</td></tr>`,
+            )}</tbody>
+          </table></div>
+          <p class="alt">${t("xp.planNote")}</p>
+          ${pickList("xpfree", t("xp.free"), freePicks(list))}
+          ${pickList("xprenew", t("xp.renew"), renewablePicks(list))}`;
+      };
+      const planHtml = (skill: SkillId): Raw | null =>
+        xpRecipes(core, skill).length ? html`<section class="sect xpplan" id="plan">${html`<h3 class="sub">${t("xp.plan")}</h3>`}<div id="planbody">${planBody(skill)}</div></section>` : null;
+
       const levelsHtml = (skill: SkillId): Raw => {
         const per = levelXp(skill);
         let total = 0;
@@ -107,6 +167,7 @@ export function xpPage(): Page {
         html`<div class="xphead"><h2>${skillName(names, skill)}</h2><span class="id">${skill}</span></div>
           ${section("xpways-s", t("xp.ways"), waysHtml(skill), (WAYS[skill] ?? []).length)}
           ${section("xprecipes", t("xp.recipes"), recipesHtml(skill), xpRecipes(core, skill).length)}
+          ${planHtml(skill)}
           ${booksHtml(skill)}
           ${section("xplevels-s", t("xp.levels"), html`<div class="tscroll">${levelsHtml(skill)}</div>`)}
           ${section("xpmult", t("xp.multipliers"), html`<ul>${MULTIPLIERS.map((k) => html`<li>${t(k)}</li>`)}</ul><p class="alt">${t("xp.amountsNote")}</p>`)}`;
@@ -123,6 +184,17 @@ export function xpPage(): Page {
         if (chosen && !skill) setHtml(detail, html`${back}<div class="empty">${t("path.notFound")}</div>`);
         else setHtml(detail, open ? html`${back}${skillHtml(open)}` : html``);
       };
+      detail.addEventListener("change", (e) => {
+        const el = e.target as HTMLInputElement | HTMLSelectElement;
+        const which = el.dataset["plan"];
+        if (!which) return;
+        if (which === "bonus") bonus = Number(el.value);
+        if (which === "learner") learner = el.value as "" | "fast" | "slow";
+        if (which === "crafty") crafty = (el as HTMLInputElement).checked;
+        const skill = detail.querySelector<HTMLElement>(".xphead .id")?.textContent as SkillId | undefined;
+        const body = detail.querySelector<HTMLElement>("#planbody");
+        if (skill && body) setHtml(body, planBody(skill));
+      });
       show = (next: Route): void => render(next.view === "skill" ? next.id : null);
       show(route);
     },

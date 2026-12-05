@@ -41,3 +41,82 @@ export function skillBooks(core: Core, skill: SkillId): { id: string; from: numb
 export function groupOf(skill: SkillId): string | null {
   return GROUPS.find(([, skills]) => skills.includes(skill))?.[0] ?? null;
 }
+
+/** One thing a craft uses up: an item (or any of several), a tag, or a fluid. Tools kept are not listed. */
+/** `drain` marks an item the game uses up a use at a time (Thread, Glue): `qty` counts uses, not whole items. */
+export type Use = { kind: "item" | "tag" | "fluid"; id: string; qty: number; renewable: boolean; drain: boolean };
+/** A recipe as a training pick: XP per craft, the level it needs, and what each craft uses up. */
+export type Pick = { id: string; amount: number; need: number; uses: Use[]; perItem: number };
+
+/** Obtain flags that never run out: foraged, farmed, from animals, fished. */
+const RENEWABLE = new Set(["F", "G", "A", "S"]);
+
+function itemRenewable(core: Core, id: string): boolean {
+  return (core.items[id]?.obtain ?? []).some((f) => RENEWABLE.has(f));
+}
+
+/** What one craft uses up: inputs in "use" or "destroy" mode and fluids; a range counts its lowest amount. */
+export function usedUp(core: Core, recipe: Core["recipes"][string]): Use[] {
+  const out: Use[] = [];
+  for (const input of recipe.inputs) {
+    if (input.kind === "fluid") {
+      const water = input.fluids.includes("Water") || input.categories.includes("Water");
+      out.push({ kind: "fluid", id: input.fluids[0] ?? input.categories[0] ?? "", qty: input.amount, renewable: water, drain: false });
+      continue;
+    }
+    if (input.mode !== "use" && input.mode !== "destroy") continue;
+    const qty = typeof input.qty === "number" ? input.qty : input.qty.min;
+    if (input.kind === "item") {
+      const id = input.ids[0] ?? "";
+      out.push({ kind: "item", id, qty, renewable: input.ids.some((i) => itemRenewable(core, i)), drain: core.items[id]?.type === "base:drainable" });
+    } else {
+      const members = input.tags.flatMap((t) => core.tags[t]?.items ?? []);
+      const drain = members.length > 0 && members.every((i) => core.items[i]?.type === "base:drainable");
+      out.push({ kind: "tag", id: input.tags[0] ?? "", qty, renewable: members.some((i) => itemRenewable(core, i)), drain });
+    }
+  }
+  return out;
+}
+
+/** Every recipe that awards XP in this skill, as a training pick. A fluid counts as one item used up. */
+export function picks(core: Core, skill: SkillId): Pick[] {
+  return xpRecipes(core, skill).map(({ id, amount }) => {
+    const recipe = core.recipes[id]!;
+    const uses = usedUp(core, recipe);
+    const count = uses.reduce((n, u) => n + (u.kind === "fluid" ? 1 : u.qty), 0);
+    const need = recipe.skills.find(([s]) => s === skill)?.[1] ?? 0;
+    return { id, amount, need, uses, perItem: count > 0 ? amount / count : Infinity };
+  });
+}
+
+/** Most XP per item used up first, then most XP per craft, then id. */
+export const byEfficiency = (a: Pick, b: Pick): number =>
+  b.perItem - a.perItem || b.amount - a.amount || a.id.localeCompare(b.id);
+
+/** Picks that use up nothing (tools only), most XP first. */
+export const freePicks = (list: readonly Pick[]): Pick[] =>
+  list.filter((p) => p.uses.length === 0).sort((a, b) => b.amount - a.amount || a.id.localeCompare(b.id));
+
+/** Picks that use up something, all of it renewable. */
+export const renewablePicks = (list: readonly Pick[]): Pick[] =>
+  list.filter((p) => p.uses.length > 0 && p.uses.every((u) => u.renewable)).sort(byEfficiency);
+
+/** The XP multiplier from the starting skill bonus (0 to 3) and traits (IsoGameCharacter.XP.AddXP; recipe
+ *  skills are never Fitness, Strength or Running, so their exceptions don't apply). */
+export function multiplier(skill: SkillId, bonus: number, learner: "" | "fast" | "slow", crafty: boolean): number {
+  let m = bonus <= 0 ? 0.25 : bonus === 1 ? 1 : bonus === 2 ? 1.33 : 1.66;
+  if (learner === "fast") m *= 1.3;
+  if (learner === "slow") m *= 0.7;
+  if (crafty && groupOf(skill) === "Crafting") m *= 1.3;
+  return m;
+}
+
+/** For each level from 0 to 9, the best pick a player at that level can make and the crafts it takes to reach
+ *  the next level at the given multiplier; null where no recipe is open yet. */
+export function climb(skill: SkillId, list: readonly Pick[], mult: number): { from: number; pick: Pick | null; crafts: number }[] {
+  const per = levelXp(skill);
+  return per.map((needed, from) => {
+    const pick = list.filter((p) => p.need <= from).sort(byEfficiency)[0] ?? null;
+    return { from, pick, crafts: pick ? Math.ceil(needed / (pick.amount * mult)) : 0 };
+  });
+}
