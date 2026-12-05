@@ -1,6 +1,7 @@
 // Build a character: occupation and traits on top, what the build starts knowing below (v1's page).
 import type { Ctx, Page } from "../../app/context";
 import { html, qs, setHtml, type Raw } from "../../core/dom";
+import { recipeHref } from "../../core/links";
 import { personName, skillName } from "../../core/names";
 import { recipeIndex, type IndexedRecipe } from "../../core/recipe-index";
 import { highlight } from "../../core/text";
@@ -183,7 +184,7 @@ const blocked = clash ? t("build.traits.conflicts", { x: traitName(clash) }) : "
         const row = (r: IndexedRecipe, why: string): Raw =>
           html`<div class="row" data-recipe="${r.id}">
             <div class="rowtop">
-              <a class="name" href="#recipe:${encodeURIComponent(r.id)}">${highlight(r.name, q)}</a>
+              <a class="name" href="${recipeHref(core, r.id)}">${highlight(r.name, q)}</a>
               <span class="id">${highlight(r.id, q)}</span>
               ${r.recipe.skills.length
                 ? r.recipe.skills.map(([skill, level]) => html`<span class="sk ${(levels[skill] ?? 0) >= level ? "met" : "unmet"}">${skillName(names, skill)} ${level}</span>`)

@@ -3,6 +3,7 @@ import type { Ctx, Page } from "../../app/context";
 import type { Route } from "../../app/router";
 import { indexes } from "../../core/derive";
 import { html, qs, setHtml, type Raw } from "../../core/dom";
+import { recipeHref } from "../../core/links";
 import { itemName, recipeName, skillName } from "../../core/names";
 import { recipeIndex } from "../../core/recipe-index";
 import { highlight } from "../../core/text";
@@ -87,7 +88,7 @@ export function itemsPage(): Page {
 
       const recipeLinks = (ids: readonly string[]): Raw => {
         const sorted = [...ids].sort((a, b) => collate(recipeName(names, a), recipeName(names, b)));
-        const link = (id: string): Raw => html`<li><a href="${href("recipe", id)}">${recipeName(names, id)}</a> <span class="id">${id}</span></li>`;
+        const link = (id: string): Raw => html`<li><a href="${recipeHref(core, id)}">${recipeName(names, id)}</a> <span class="id">${id}</span></li>`;
         const rest = sorted.slice(LIST_SHOWN);
         return html`<ul class="links">${sorted.slice(0, LIST_SHOWN).map(link)}</ul>
           ${rest.length ? html`<details class="rest"><summary>${t("recipes.more", { n: rest.length })}</summary><ul class="links">${rest.map(link)}</ul></details>` : null}`;
@@ -116,7 +117,7 @@ export function itemsPage(): Page {
         const q = filters.query.trim().toLowerCase();
         const recipe = entry.kind === "recipe" ? core.recipes[entry.id] : null;
         return html`<li>
-          <a href="${href(entry.kind, entry.id)}" ${current ? html`aria-current="true"` : null}
+          <a href="${entry.kind === "recipe" ? recipeHref(core, entry.id) : href("item", entry.id)}" ${current ? html`aria-current="true"` : null}
             ><span class="ename">${entry.kind === "item" ? itemIcon(ctx, entry.id) : null}${highlight(entry.name, q)}${entry.kind === "item" ? itemObtain(ctx, [entry.id]) : null}</span
             >${recipe ? html`<span class="pill">${t(recipe.kind === "build" ? "recipe.kind.build" : "recipe.kind.craft")}</span>` : null}<span class="id">${highlight(entry.id, q)}</span></a
           >

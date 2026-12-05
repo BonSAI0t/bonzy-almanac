@@ -4,7 +4,8 @@ import type { Ctx, Page } from "../../app/context";
 import { localized, type Localized } from "../../core/content";
 import { html, qs, setHtml, type Raw } from "../../core/dom";
 import { formatDate } from "../../core/format";
-import { skillName } from "../../core/names";
+import { recipeHref } from "../../core/links";
+import { recipeName, skillName } from "../../core/names";
 import { recipeIndex } from "../../core/recipe-index";
 import { highlight } from "../../core/text";
 import { createPopup, type Popup } from "../../widgets/popup";
@@ -52,6 +53,8 @@ export function metalPage(): Page {
       const focusOn = (id: string): Focus => ({ id, before: closure(id, (x) => byId.get(x)?.needs ?? []), after: closure(id, (x) => unlocks.get(x) ?? []) });
       const hay = new Map(recipeIndex(ctx).map((r) => [r.id, r.hay]));
       const recipes = (node: Node) => node.recipes.map((id) => data.core.recipes[id]).filter((r) => !!r);
+      /** The tile's recipes that are builds, each opened on the Building page. */
+      const builds = (node: Node): string[] => node.recipes.filter((id) => data.core.recipes[id]?.kind === "build");
       const link = (l: Link): Raw => html`<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`;
       let selected: string | null = null;
       let hovered: string | null = null;
@@ -158,6 +161,9 @@ export function metalPage(): Page {
           ${node.changed ? html`<p class="mchg"><b>${t("metal.changedSince")}</b> ${text(node.changed)}</p>` : null}
           ${node.needs.length ? html`<p class="mnote needs"><b>${t("metal.needsHeading")}</b> ${jump(node.needs)}</p>` : null}
           ${unlocks.get(node.id)?.length ? html`<p class="mnote unlocks"><b>${t("metal.unlocks")}</b> ${jump(unlocks.get(node.id) ?? [])}</p>` : null}
+          ${builds(node).length
+            ? html`<p class="mnote tobuild"><b>${t("nav.buildings")}:</b> ${builds(node).map((id, i) => html`${i ? ", " : null}<a href="${recipeHref(data.core, id)}">${recipeName(ctx.names, id)}</a>`)}</p>`
+            : null}
           <div class="list">${node.recipes.map((id) => recipeBlockHtml(ctx, id, { query: "", mine: null }))}</div>
         </div>`;
 

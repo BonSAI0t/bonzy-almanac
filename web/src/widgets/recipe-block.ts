@@ -2,6 +2,7 @@
 import type { Ctx } from "../app/context";
 import { indexes, inputItems, recipeOutputItems } from "../core/derive";
 import { html, type Raw } from "../core/dom";
+import { recipeHref } from "../core/links";
 import { categoryName, flagName, fluidCategoryName, fluidName, itemName, personName, recipeName, skillName, tagName } from "../core/names";
 import { autoLearn } from "../core/rules";
 import { highlight } from "../core/text";
@@ -125,7 +126,9 @@ export function recipeBlockHtml(ctx: Ctx, id: string, options: RecipeBlockOption
       <h3 class="name">${highlight(name, query)}${itemObtain(ctx, recipeOutputItems(recipe))}</h3>
       <span class="id">${highlight(id, query)}</span>
       ${english !== name ? html`<span class="alt">${english}</span>` : null}
-      <span class="pill">${t(recipe.kind === "build" ? "recipe.kind.build" : "recipe.kind.craft")}</span>
+      ${recipe.kind === "build"
+        ? html`<a class="pill buildlink" href="${recipeHref(data.core, id)}" title="${t("nav.buildings")}">${t("recipe.kind.build")}</a>`
+        : html`<span class="pill">${t("recipe.kind.craft")}</span>`}
       ${category ? html`<span class="pill">${category}</span>` : null}
       ${stations.length ? html`<span class="pill station">${t("metal.at", { x: stations.join(" / ") })}</span>` : null}
       ${recipe.learn ? null : html`<span class="pill">${t("recipe.status.everyone")}</span>`}

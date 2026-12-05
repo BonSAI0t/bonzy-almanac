@@ -8,6 +8,9 @@
 .meta { color: var(--muted); font-size: 12px; word-break: break-word; }
 .alt { color: var(--muted); font-size: 12px; }
 .pill.ok { background: var(--okbg); color: var(--ok); }
+/* A build's pill opens it on the Building page. */
+a.pill.buildlink { color: var(--accent); text-decoration: none; }
+a.pill.buildlink:hover { text-decoration: underline; }
 .pill.no { color: var(--warn); }
 .pathbtn {
   margin-left: auto; font: 600 11.5px var(--body); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); text-decoration: none;

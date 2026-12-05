@@ -137,7 +137,7 @@ test("result filters: search, craftable now, everyone's recipes, all crops", asy
   await page.locator("#bcrops").check();
   await expect(page.locator("#bout .seasons tbody tr")).toHaveCount(55);
   await page.locator("#bout .known .row a.name").first().click();
-  await expect(page).toHaveURL(/#recipe:/);
+  await expect(page).toHaveURL(/#(recipe|building):/);
 });
 
 test("the copy button answers, and the help opens on focus", async ({ page, context }) => {

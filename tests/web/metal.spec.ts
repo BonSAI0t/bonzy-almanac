@@ -157,3 +157,17 @@ for (const code of ["en", "de", "jp", "th", "ru", "ar"]) {
     });
   }
 }
+
+test("a step with builds links each to the Building page", async ({ page }) => {
+  await open(page, { lang: "en", hash: "#metal" });
+  await node(page, "nails").click();
+  await expect(page.locator(".popup .tobuild")).toHaveCount(0);
+  await page.locator(".popup .xclose").click();
+  await node(page, "aforge").click();
+  const links = page.locator(".popup .tobuild a");
+  await expect(links).toHaveCount(2);
+  await links.first().click();
+  await expect(page).toHaveURL(/#building:/);
+  await expect(page.locator("#detail article.r")).toBeVisible();
+  await expect(page.locator(".popup")).toHaveCount(0);
+});

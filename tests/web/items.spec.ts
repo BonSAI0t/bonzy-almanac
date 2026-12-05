@@ -7,7 +7,7 @@ import { expectNoOverflow, open, watchErrors } from "./helpers";
 type Filters = { q?: string; skill?: string; via?: string; all?: boolean };
 const V1 = JSON.parse(readFileSync("tests/parity/search.json", "utf8")) as { filters: Filters; recipes: string[] }[];
 const core = JSON.parse(readFileSync("data/core.json", "utf8")) as {
-  recipes: Record<string, { research: { items: string[] }; inputs: { kind: string; ids?: string[] }[]; learn: boolean }>;
+  recipes: Record<string, { research: { items: string[] }; inputs: { kind: string; ids?: string[] }[]; learn: boolean; kind: string }>;
   items: Record<string, { researches: string[] }>;
 };
 const pack = (code: string) => JSON.parse(readFileSync(`data/lang/${code}.json`, "utf8")) as { it: Record<string, string>; rn: Record<string, string> };
@@ -60,7 +60,7 @@ test('"steel bar" puts Steel Bar first and shows Cast Steel Bar', async ({ page 
 test("builds and recipes with no item output are found by name and open directly", async ({ page }) => {
   await open(page, { lang: "en", hash: "#items" });
   await page.locator("#q").fill("advanced forge");
-  await expect(page.locator("#list li a")).toHaveAttribute("href", "#recipe:Advanced_Forge");
+  await expect(page.locator("#list li a")).toHaveAttribute("href", "#building:Advanced_Forge");
   await expect(page.locator('#detail .r[data-recipe="Advanced_Forge"] .olist')).toHaveText(names.rn["Advanced_Forge"] as string);
   await page.locator("#q").fill("open beverage can");
   await expect(page.locator('#detail .r[data-recipe="OpenCanOfBeverage"] .olist')).toContainText(en["recipe.makes.unknown"] as string);
@@ -254,4 +254,21 @@ test("items show their own icon from the static repo, and none when the icon lis
   await other.goto("./#item:Base.Hat_FurryEars");
   await expect(other.locator(".itemhead h2")).toContainText("Furry Ears");
   await expect(other.locator("img.iicon")).toHaveCount(0);
+});
+
+test("links to a build open it on the Building page; its Build pill does too", async ({ page }) => {
+  await open(page, { lang: "en", hash: "#item:Base.Plank" });
+  const used = page.locator("#detail .usedin a");
+  const hrefs = await used.evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""));
+  expect(hrefs.some((h) => h.startsWith("#building:"))).toBe(true);
+  for (const h of hrefs) {
+    const id = decodeURIComponent(h.slice(h.indexOf(":") + 1));
+    expect(h.startsWith(core.recipes[id]?.kind === "build" ? "#building:" : "#recipe:"), h).toBe(true);
+  }
+  await page.goto("./#recipe:Advanced_Forge");
+  await page.locator('#detail .r[data-recipe="Advanced_Forge"] a.buildlink').click();
+  await expect(page).toHaveURL(/#building:Advanced_Forge$/);
+  await expect(page.locator("#page h1")).toHaveText(en["nav.buildings"] as string);
+  await page.goto("./#recipe:Forge_Bar");
+  await expect(page.locator("#detail a.buildlink")).toHaveCount(0);
 });
