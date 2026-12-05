@@ -10,11 +10,13 @@ import { metalPage } from "./metal";
 import { pathPage } from "./path";
 import { seasonsPage } from "./seasons";
 import { trapsPage } from "./traps";
+import { xpPage } from "./xp";
 
 export const PAGE_LABELS: Record<PageId, Key> = {
   items: "nav.items",
   buildings: "nav.buildings",
   build: "nav.build",
+  xp: "nav.xp",
   seasons: "nav.seasons",
   metal: "nav.metal",
   path: "nav.path",
@@ -26,6 +28,7 @@ export const PAGES: Record<PageId, Page> = {
   items: itemsPage(),
   buildings: buildingsPage(),
   build: buildPage(),
+  xp: xpPage(),
   seasons: seasonsPage(),
   metal: metalPage(),
   path: pathPage(),

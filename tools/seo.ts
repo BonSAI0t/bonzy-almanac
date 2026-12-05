@@ -47,6 +47,7 @@ const PAGES = (f: Facts): [string, string, string][] => [
   ["Items and recipes", "#items", `all ${f.items.toLocaleString("en-US")} items and every recipe, with what makes and uses each item; for a recipe that must be learned, its craft skill, auto-learn level, research level and research items, magazines, and the occupations and traits that grant it.`],
   ["Building", "#buildings", `the ${f.builds} things the build menu places (walls, furniture, workstations, farm and outdoor objects), each with its materials, tools, skills, time and how to unlock it.`],
   ["Build a character", "#build", "occupation and traits, points, starting skills, recipes known or auto-learned at the start, and saved_builds.txt import and export."],
+  ["Experience", "#xp", "how each of the 35 skills earns XP: the actions that give it, every recipe's XP award, skill books and their multipliers, XP per level, and the multipliers from occupation, traits and server settings."],
   ["Growing seasons", "#seasons", `planting, best, poor and bad months for ${f.crops} crops, cold hardiness, and who knows each season.`],
   ["Metalworking path", "#metal", "a gated tech tree from basic tools to the advanced forge and steel, based on Retanaru's Build 42.8.1 tech tree and video \"From Stone To Steel In B42.8.1\" (https://www.youtube.com/watch?v=MElOC7Krygc)."],
   ["Craft path", "#items", "for any recipe, everything you need to make first, as a tree you can change (opened from a recipe)."],
@@ -56,7 +57,7 @@ const PAGES = (f: Facts): [string, string, string][] => [
 export function llms(f: Facts): string {
   return `# ${config.siteName}
 
-> A free Project Zomboid Build 42 reference built straight from the game's script, translation and farming files (game build ${f.build}, as of ${f.date}). It lists every item and recipe and every way to unlock a recipe, plus a character builder, crop growing seasons, a metalworking tech tree, craft paths and a map of pre-placed traps. Made by BonSAI0t (twitch.tv/sogoodbonzy). Fan project, not affiliated with The Indie Stone.
+> A free Project Zomboid Build 42 reference built straight from the game's script, translation and farming files (game build ${f.build}, as of ${f.date}). It lists every item and recipe and every way to unlock a recipe, plus a character builder, how every skill earns experience, crop growing seasons, a metalworking tech tree, craft paths and a map of pre-placed traps. Made by BonSAI0t (twitch.tv/sogoodbonzy). Fan project, not affiliated with The Indie Stone.
 
 Site: ${SITE}
 

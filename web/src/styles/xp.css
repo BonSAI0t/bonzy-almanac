@@ -1,0 +1,17 @@
+/* Experience page (pages/xp). The list and detail columns come from items.css. */
+.lede { margin: 0 0 var(--gap-3); color: var(--muted); max-width: 760px; }
+.skills .sgroup { font: 600 12px var(--body); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: var(--gap-2) 0 var(--gap-1); }
+.skills .sgroup:first-child { margin-top: 0; }
+.xphead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.xphead h2 { margin: 0; }
+.xpways, .xprec, .xplevels { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+.xpways th, .xprec th, .xplevels th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; }
+.xpways td, .xpways th, .xprec td, .xprec th, .xplevels td, .xplevels th { padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.xpways .amt, .xprec .amt { font-family: var(--mono); white-space: nowrap; text-align: right; }
+.xprec th.amt { font-family: inherit; }
+.xpways .amt { font-family: var(--body); text-align: left; white-space: normal; min-width: 90px; }
+.xplevels td { font-family: var(--mono); text-align: right; white-space: nowrap; }
+.tscroll { overflow-x: auto; }
+.xpbooks .lv { white-space: nowrap; }
+.xpbooks .mult { font-family: var(--mono); color: var(--accent); }
+.xpmult ul { margin: 0; padding-left: 18px; font-size: 13.5px; display: grid; gap: 4px; }

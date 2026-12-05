@@ -99,6 +99,9 @@ export function recipeBlockHtml(ctx: Ctx, id: string, options: RecipeBlockOption
 
   const rows: [string, Raw][] = [];
   if (recipe.skills.length) rows.push([t("recipe.row.craft"), html`${recipe.skills.map((entry) => html`${chip(entry)} `)}`]);
+  if (recipe.xp.length) {
+    rows.push([t("recipe.row.xp"), html`${recipe.xp.map(([skill, amount], i) => html`${i ? ", " : null}<a class="xplink" href="#xp:${skill}">${skillName(names, skill)}</a> +${amount}`)}`]);
+  }
   if (recipe.autoLearn.any.length) rows.push([t("recipe.row.autoAny"), joined(recipe.autoLearn.any, lowered.any, t("common.or"))]);
   if (recipe.autoLearn.all.length) rows.push([t("recipe.row.autoAll"), joined(recipe.autoLearn.all, lowered.all, t("common.and"))]);
   rows.push(...researchRows(ctx, recipe));

@@ -66,7 +66,7 @@ Port one page at a time, in this order (simplest first, each a separate commit).
 - **Exit:** v2 live in v1's repo and at v1's address (D8). Done Dec 6, 2026.
 
 ### Phase 5: Features
-Work through BACKLOG.md, cheapest first. Done: item and trait icons; the Building page (Rob's request, Dec 6, 2026). Next: the "What's changed" page and feed (data already exists from Phase 1).
+Work through BACKLOG.md, cheapest first. Done: item, trait and build icons; the Building page and the Experience page (Rob's requests, Dec 6, 2026). Next: the "What's changed" page and feed (data already exists from Phase 1).
 
 ### Side track: lab (ClaudeBridge)
 - **Now:** archive hashed inputs per game build (DATA.md, Input archive). No patch-day pipeline against v1.

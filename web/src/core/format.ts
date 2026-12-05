@@ -10,3 +10,8 @@ export function formatDate(iso: string, htmlLang: string): string {
     return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric" }).format(date);
   }
 }
+
+/** A number in the page's language (thousands separators, decimals as needed). */
+export function formatNumber(n: number, htmlLang: string): string {
+  return n.toLocaleString(htmlLang, { maximumFractionDigits: 2 });
+}
