@@ -61,8 +61,26 @@ test("builds and recipes with no item output are found by name and open directly
   await expect(page.locator("#list li a")).toHaveAttribute("href", "#building:Advanced_Forge");
   await expect(page.locator('#detail .r[data-recipe="Advanced_Forge"] .olist')).toHaveText(names.rn["Advanced_Forge"] as string);
   await page.locator("#q").fill("open beverage can");
-  await expect(page.locator('#detail .r[data-recipe="OpenCanOfBeverage"] .olist')).toContainText(en["recipe.makes.unknown"] as string);
+  await expect(page.locator('#detail .r[data-recipe="OpenCanOfBeverage"] .olist')).toContainText(EFFECTS.effects["OpenCanOfBeverage"]!["en"] as string);
 });
+
+// Recipes whose result the game's code decides show the hand-written label from the lab's reading of that code.
+const EFFECTS = JSON.parse(readFileSync("content/effects.json", "utf8")) as { effects: Record<string, Record<string, string>> };
+const RECIPES = JSON.parse(readFileSync("data/core.json", "utf8")) as { recipes: Record<string, { outputs: { kind: string }[] }> };
+
+test("every recipe the game's code decides has a label, and nothing else does", () => {
+  const decided = Object.entries(RECIPES.recipes).filter(([, r]) => r.outputs.some((o) => o.kind === "unknown")).map(([id]) => id).sort();
+  expect(Object.keys(EFFECTS.effects).sort()).toEqual(decided);
+});
+
+for (const [code, id] of [["en", "FixWithDuctTape"], ["de", "OpenUnlabeledCan"], ["jp", "RefillLighter"]] as const) {
+  test(`a recipe the game's code decides shows its label in ${code}`, async ({ page }) => {
+    await open(page, { lang: code, hash: `#recipe:${id}` });
+    const out = page.locator(`.r[data-recipe="${id}"] .olist li.effect`);
+    await expect(out).toContainText(EFFECTS.effects[id]![code] as string);
+    await expect(page.locator(`.r[data-recipe="${id}"] .olist`)).not.toContainText(strings(code)["recipe.makes.unknown"] as string);
+  });
+}
 
 test("a recipe block shows what v1's card showed", async ({ page }) => {
   await open(page, { lang: "en", hash: "#recipe:Assemble_Articulated_Shin_Armor" });

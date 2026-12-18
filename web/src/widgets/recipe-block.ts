@@ -1,5 +1,7 @@
 // The one recipe display (ARCHITECTURE.md, Layout), used on item pages, search results and the craft path.
+import effects from "../../../content/effects.json";
 import type { Ctx } from "../app/context";
+import { localized, type Localized } from "../core/content";
 import { indexes, inputItems, recipeOutputItems } from "../core/derive";
 import { html, type Raw } from "../core/dom";
 import { recipeHref } from "../core/links";
@@ -72,6 +74,9 @@ function outputHtml(ctx: Ctx, recipeId: string, output: Output): Raw {
   }
   if (output.kind === "build") return html`<li>${recipeName(names, output.object || recipeId)}</li>`;
   if (output.kind === "unknown") {
+    // A hand-written label from the lab's reading of the game's code (content/effects.json), else the generic line.
+    const effect = (effects.effects as Record<string, Localized>)[recipeId];
+    if (effect) return html`<li class="effect">${localized(effect, ctx.lang.code)}</li>`;
     return html`<li><span class="alt">${t("recipe.makes.unknown")}</span>${output.detail ? html` <span class="id">${output.detail}</span>` : null}</li>`;
   }
   const count = output.qty === 1 ? null : `${output.qty}x `;

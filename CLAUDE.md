@@ -57,7 +57,7 @@ python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Reci
   - tests in `tests/parser` and `tests/lab`;
   - UI strings in `i18n/<code>.json` (28 languages, 255 keys), imported once from v1 with `tools/i18n-import.mjs` and the mapping table `tools/i18n-map.json`;
   - `tools/i18n-check.mjs`, with tests in `tests/i18n`.
-- **Hand-written content:** `content/credits.json` (6 texts) and `content/metal.json` (118 texts: gates, steps, blockers), each in 28 languages, imported from v1 by `tools/content-import.mjs`. Nothing is left in v1's language packs.
+- **Hand-written content:** `content/credits.json` (6 texts), `content/metal.json` (118 texts: gates, steps, blockers), `content/xp.json` and `content/effects.json` (labels for the 38 recipes whose result the game's code decides, from the lab's code reading of Dec 18, 2026), each in 28 languages; credits and metal were imported from v1 by `tools/content-import.mjs`. Nothing is left in v1's language packs.
 - **Phase 2, done:** the shell (`web/src/app`), the shared modules (`web/src/core`), and browser tests in `tests/web` covering all 28 languages at 420, 1200 and 1650 px.
 - **Phase 3, done:** all six pages.
   - Metalworking path (`web/src/pages/metal`, `content/metal.json`, the shared tree parts in `web/src/widgets/tree` and `web/src/widgets/popup.ts`, `tests/web/metal.spec.ts`, parity tree in `tests/parity/metal.json`);
@@ -72,7 +72,7 @@ python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Reci
 - **Committed `data/`** is build 42.23.0 (Steam patch of Dec 15, 2026), parsed with `--parsed-at 2026-12-15`: every item the scripts define (5,093), 1,166 recipes. `data/changes/42.23.0.json` lists its 45 game changes from 42.22.2, with notes. `data/traps.json` is the lab's 42.23.0 rescan of Dec 18, 2026 (the map's traps are unchanged); `data/map.json` and its tiles stay 42.22.2, since the patch left the map images and labels alone (allowed: never newer than the data).
   - Output is byte-identical whatever the Python hash seed, and the same on the cloud copy as on Rob's PC.
 - **Committed `data/changes/42.22.2.json`** is the first changelog: v1's Nov 27 data against the baseline. 1,910 entries, all `"source": "parser"`, each a listed correction.
-- **Waiting on the lab:** what the 38 `unknown`-output recipes do (the `RecipeCodeOnCreate` functions). The answer feeds a hand-written labels file (BACKLOG.md); nothing in Phase 1 depends on it.
+- **Waiting on the lab:** in-game checks of the 38 effect labels (`oncreate.json` records move from "code" to "code+game"). Lab requests go to the lab's architect session (SendMessage); the overseer renews daily.
 
 ## Next, in order
 

@@ -22,7 +22,7 @@ almanac-v2/
   i18n/                 Hand-maintained UI strings
     en.json             Source of truth
     <code>.json         One per language
-  content/              Hand-authored data: metalworking gates/nodes, blockers, credits, ways to earn XP, tips, guides
+  content/              Hand-authored data: metalworking gates/nodes, blockers, credits, ways to earn XP, recipe effect labels, tips, guides
   web/
     index.html          Static shell, no inline JS
     src/
