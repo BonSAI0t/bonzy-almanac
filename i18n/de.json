@@ -338,6 +338,7 @@
   "bugs.warnTitle": "Nicht von The Indie Stone bestätigt.",
   "bugs.warn": "Das sind Bugs, die BonSAI0t gesehen und für diese Liste freigegeben hat. Sie sind nicht offiziell: The Indie Stone hat sie nicht bestätigt und sieht sie vielleicht anders.",
   "bugs.intro": "Bei jedem Spielpatch stellt das Testlabor jeden Bug auf der Liste nach und nimmt ein Video auf, das zeigt, ob er behoben ist. Stimme für die Bugs ab, die dir wichtig sind.",
+  "bugs.scope": "Die Liste ist vor allem für Bugs gedacht, die das Testlabor nach jedem Patch automatisch erneut prüfen kann.",
   "bugs.privacy": "Du kannst für jeden Bug einmal am Tag abstimmen. Deine IP-Adresse wird in einen anonymen Code umgewandelt, der sich jeden Tag ändert und sich nicht in die Adresse zurückverwandeln lässt. Die Adresse selbst wird nie gespeichert.",
   "bugs.sort": "Sortieren",
   "bugs.sortVotes": "Meiste Stimmen",

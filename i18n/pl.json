@@ -338,6 +338,7 @@
   "bugs.warnTitle": "Niepotwierdzone przez The Indie Stone.",
   "bugs.warn": "To błędy, które BonSAI0t widział i zatwierdził do tej listy. Nie są oficjalne: The Indie Stone ich nie potwierdziło i może widzieć je inaczej.",
   "bugs.intro": "Przy każdej łatce gry laboratorium testowe odtwarza każdy błąd z listy i nagrywa film pokazujący, czy został naprawiony. Głosuj na błędy, na których ci zależy.",
+  "bugs.scope": "Lista jest przede wszystkim dla błędów, które laboratorium testowe może automatycznie sprawdzić ponownie po każdej łatce.",
   "bugs.privacy": "Na każdy błąd możesz głosować raz dziennie. Twój adres IP jest zamieniany na anonimowy kod, który zmienia się codziennie i którego nie da się z powrotem zamienić na adres. Sam adres nigdy nie jest zapisywany.",
   "bugs.sort": "Sortuj",
   "bugs.sortVotes": "Najwięcej głosów",

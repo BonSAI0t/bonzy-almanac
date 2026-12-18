@@ -338,6 +338,7 @@
   "bugs.warnTitle": "The Indie Stone ei ole vahvistanut näitä.",
   "bugs.warn": "Nämä ovat bugeja, jotka BonSAI0t on nähnyt ja hyväksynyt tälle listalle. Ne eivät ole virallisia: The Indie Stone ei ole vahvistanut niitä ja voi nähdä ne toisin.",
   "bugs.intro": "Jokaisen pelipäivityksen jälkeen testilaboratorio toistaa jokaisen listan bugin ja tallentaa videon siitä, onko se korjattu. Äänestä bugeja, joista välität.",
+  "bugs.scope": "Lista on ensisijaisesti bugeille, jotka testilaboratorio voi tarkistaa uudelleen automaattisesti jokaisen päivityksen jälkeen.",
   "bugs.privacy": "Voit äänestää jokaista bugia kerran päivässä. IP-osoitteesi muutetaan nimettömäksi koodiksi, joka vaihtuu joka päivä ja jota ei voi muuttaa takaisin osoitteeksi. Itse osoitetta ei koskaan tallenneta.",
   "bugs.sort": "Järjestä",
   "bugs.sortVotes": "Eniten ääniä",

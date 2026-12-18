@@ -338,6 +338,7 @@
   "bugs.warnTitle": "Ikke bekreftet av The Indie Stone.",
   "bugs.warn": "Dette er feil som BonSAI0t har sett og godkjent for denne listen. De er ikke offisielle: The Indie Stone har ikke bekreftet dem, og kan se dem annerledes.",
   "bugs.intro": "Ved hver oppdatering av spillet gjenskaper testlaben hver feil på listen og tar opp en video som viser om den er rettet. Stem på feilene du bryr deg om.",
+  "bugs.scope": "Listen er først og fremst for feil som testlaben automatisk kan sjekke på nytt etter hver oppdatering.",
   "bugs.privacy": "Du kan stemme på hver feil én gang om dagen. IP-adressen din gjøres om til en anonym kode som endres hver dag og ikke kan gjøres om til adressen igjen. Selve adressen lagres aldri.",
   "bugs.sort": "Sorter",
   "bugs.sortVotes": "Flest stemmer",

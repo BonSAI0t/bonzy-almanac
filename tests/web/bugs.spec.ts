@@ -75,6 +75,7 @@ test("the committed list: the warning shows, and an empty list says so", async (
   await expect(page.locator("#page h1")).toHaveText(en["bugs.title"]!);
   await expect(page.locator(".bugwarn")).toContainText(en["bugs.warnTitle"]!);
   await expect(page.locator(".bugwarn")).toContainText("The Indie Stone has not confirmed them");
+  await expect(page.locator("#page .lede")).toContainText(en["bugs.scope"]!);
   if (committed.bugs.length === 0) await expect(page.locator("#buglist")).toHaveText(en["bugs.empty"]!);
   else if (open_.length === 0) await expect(page.locator("#buglist")).toHaveText(en["bugs.allFixed"]!);
   else await expect(page.locator(".bug")).toHaveCount(open_.length);

@@ -338,6 +338,7 @@
   "bugs.warnTitle": "A The Indie Stone nem erősítette meg.",
   "bugs.warn": "Ezeket a hibákat BonSAI0t látta és jóváhagyta erre a listára. Nem hivatalosak: a The Indie Stone nem erősítette meg őket, és másképp is láthatja őket.",
   "bugs.intro": "A játék minden javítása után a tesztlabor újra előidézi a lista minden hibáját, és videót rögzít arról, hogy javították-e. Szavazz azokra a hibákra, amelyek fontosak neked.",
+  "bugs.scope": "A lista elsősorban olyan hibáknak szól, amelyeket a tesztlabor minden javítás után automatikusan újra tud ellenőrizni.",
   "bugs.privacy": "Minden hibára naponta egyszer szavazhatsz. Az IP-címedből egy névtelen kód készül, amely minden nap változik, és nem alakítható vissza a címmé. Magát a címet soha nem tároljuk.",
   "bugs.sort": "Rendezés",
   "bugs.sortVotes": "Legtöbb szavazat",

@@ -225,7 +225,7 @@ export function bugsPage(): Page {
         root,
         html`<h1>${c.t("bugs.title")}</h1>
           <div class="bugwarn" role="note"><strong>${c.t("bugs.warnTitle")}</strong> ${c.t("bugs.warn")}</div>
-          <p class="lede">${c.t("bugs.intro")}</p>
+          <p class="lede">${c.t("bugs.scope")} ${c.t("bugs.intro")}</p>
           <p class="note">${c.t("bugs.privacy")} ${c.t("bugs.videoNote")}</p>
           <div class="bugbar">
             <label>${c.t("bugs.sort")}

@@ -338,6 +338,7 @@
   "bugs.warnTitle": "Niet bevestigd door The Indie Stone.",
   "bugs.warn": "Dit zijn bugs die BonSAI0t heeft gezien en voor deze lijst heeft goedgekeurd. Ze zijn niet officieel: The Indie Stone heeft ze niet bevestigd en ziet ze misschien anders.",
   "bugs.intro": "Bij elke patch van het spel speelt het testlab elke bug op de lijst opnieuw na en neemt een video op die laat zien of hij is opgelost. Stem op de bugs die jij belangrijk vindt.",
+  "bugs.scope": "De lijst is vooral bedoeld voor bugs die het testlab na elke patch automatisch opnieuw kan controleren.",
   "bugs.privacy": "Je kunt één keer per dag op elke bug stemmen. Je IP-adres wordt omgezet in een anonieme code die elke dag verandert en niet terug te zetten is naar het adres. Het adres zelf wordt nooit opgeslagen.",
   "bugs.sort": "Sorteren",
   "bugs.sortVotes": "Meeste stemmen",

@@ -338,6 +338,7 @@
   "bugs.warnTitle": "The Indie Stone tarafından doğrulanmadı.",
   "bugs.warn": "Bunlar BonSAI0t'un gördüğü ve bu listeye onayladığı hatalar. Resmi değiller: The Indie Stone bunları doğrulamadı ve farklı değerlendirebilir.",
   "bugs.intro": "Her oyun yamasında test laboratuvarı listedeki her hatayı yeniden oluşturur ve düzeltilip düzeltilmediğini gösteren bir video kaydeder. Önemsediğin hatalara oy ver.",
+  "bugs.scope": "Liste esas olarak test laboratuvarının her yamadan sonra otomatik olarak yeniden kontrol edebildiği hatalar içindir.",
   "bugs.privacy": "Her hataya günde bir kez oy verebilirsin. IP adresin, her gün değişen ve adrese geri dönüştürülemeyen anonim bir koda çevrilir. Adresin kendisi asla saklanmaz.",
   "bugs.sort": "Sırala",
   "bugs.sortVotes": "En çok oy",

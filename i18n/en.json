@@ -338,6 +338,7 @@
   "bugs.warnTitle": "Not confirmed by The Indie Stone.",
   "bugs.warn": "These are bugs BonSAI0t has seen and approved for this list. They are not official: The Indie Stone has not confirmed them, and may see them differently.",
   "bugs.intro": "On every game patch, the test lab replays each bug on the list and records a video of whether it's fixed. Vote for the bugs you care about.",
+  "bugs.scope": "The list is mainly for bugs the test lab can recheck automatically after each patch.",
   "bugs.privacy": "You can vote for each bug once a day. Your IP address is turned into an anonymous code that changes every day and can't be turned back into the address. The address itself is never stored.",
   "bugs.sort": "Sort",
   "bugs.sortVotes": "Most votes",

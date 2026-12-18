@@ -338,6 +338,7 @@
   "bugs.warnTitle": "未經 The Indie Stone 確認。",
   "bugs.warn": "這些是 BonSAI0t 見過並核准列入此清單的 Bug。它們並非官方資訊：The Indie Stone 尚未確認，看法也可能不同。",
   "bugs.intro": "每次遊戲更新時，測試實驗室都會重現清單上的每個 Bug，並錄下影片顯示是否已修復。為你在意的 Bug 投票吧。",
+  "bugs.scope": "這份清單主要收錄測試實驗室能在每次修補後自動重新檢查的 Bug。",
   "bugs.privacy": "每個 Bug 每天可投票一次。你的 IP 位址會轉換成匿名代碼，該代碼每天更換，且無法還原成原本的位址。位址本身從不儲存。",
   "bugs.sort": "排序",
   "bugs.sortVotes": "票數最多",

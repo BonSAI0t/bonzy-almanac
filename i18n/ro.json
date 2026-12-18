@@ -338,6 +338,7 @@
   "bugs.warnTitle": "Neconfirmate de The Indie Stone.",
   "bugs.warn": "Acestea sunt buguri pe care BonSAI0t le-a văzut și le-a aprobat pentru această listă. Nu sunt oficiale: The Indie Stone nu le-a confirmat și le poate vedea altfel.",
   "bugs.intro": "La fiecare patch al jocului, laboratorul de test reproduce fiecare bug de pe listă și înregistrează un video care arată dacă a fost reparat. Votează bugurile care contează pentru tine.",
+  "bugs.scope": "Lista este în principal pentru bugurile pe care laboratorul de test le poate reverifica automat după fiecare patch.",
   "bugs.privacy": "Poți vota fiecare bug o dată pe zi. Adresa ta IP este transformată într-un cod anonim care se schimbă în fiecare zi și care nu mai poate fi transformat înapoi în adresă. Adresa în sine nu este stocată niciodată.",
   "bugs.sort": "Sortează",
   "bugs.sortVotes": "Cele mai votate",

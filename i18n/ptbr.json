@@ -338,6 +338,7 @@
   "bugs.warnTitle": "Não confirmados pela The Indie Stone.",
   "bugs.warn": "Estes são bugs que o BonSAI0t viu e aprovou para esta lista. Não são oficiais: a The Indie Stone não os confirmou e pode vê-los de outro jeito.",
   "bugs.intro": "A cada patch do jogo, o laboratório de testes reproduz cada bug da lista e grava um vídeo mostrando se ele foi corrigido. Vote nos bugs que importam para você.",
+  "bugs.scope": "A lista é principalmente para bugs que o laboratório de testes consegue verificar de novo automaticamente após cada patch.",
   "bugs.privacy": "Você pode votar em cada bug uma vez por dia. Seu endereço IP é transformado em um código anônimo que muda todo dia e que não pode ser convertido de volta no endereço. O endereço em si nunca é armazenado.",
   "bugs.sort": "Ordenar",
   "bugs.sortVotes": "Mais votados",

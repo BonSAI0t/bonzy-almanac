@@ -338,6 +338,7 @@
   "bugs.warnTitle": "No confirmats per The Indie Stone.",
   "bugs.warn": "Són bugs que BonSAI0t ha vist i aprovat per a aquesta llista. No són oficials: The Indie Stone no els ha confirmat i pot veure'ls d'una altra manera.",
   "bugs.intro": "A cada pedaç del joc, el laboratori de proves reprodueix cada bug de la llista i grava un vídeo que mostra si està corregit. Vota els bugs que t'importin.",
+  "bugs.scope": "La llista és sobretot per a bugs que el laboratori de proves pot tornar a comprovar automàticament després de cada pedaç.",
   "bugs.privacy": "Pots votar cada bug un cop al dia. La teva adreça IP es converteix en un codi anònim que canvia cada dia i que no es pot tornar a convertir en l'adreça. L'adreça mateixa no es desa mai.",
   "bugs.sort": "Ordena",
   "bugs.sortVotes": "Més votats",

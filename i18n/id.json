@@ -338,6 +338,7 @@
   "bugs.warnTitle": "Tidak dikonfirmasi oleh The Indie Stone.",
   "bugs.warn": "Ini adalah bug yang sudah dilihat dan disetujui BonSAI0t untuk daftar ini. Bug ini tidak resmi: The Indie Stone belum mengonfirmasinya, dan mungkin punya pandangan berbeda.",
   "bugs.intro": "Di setiap patch game, lab uji mengulang setiap bug di daftar dan merekam video yang menunjukkan apakah bug itu sudah diperbaiki. Beri suara untuk bug yang penting bagimu.",
+  "bugs.scope": "Daftar ini terutama untuk bug yang bisa dicek ulang secara otomatis oleh lab pengujian setelah setiap patch.",
   "bugs.privacy": "Kamu bisa memberi suara untuk tiap bug sekali sehari. Alamat IP-mu diubah menjadi kode anonim yang berganti setiap hari dan tidak bisa diubah kembali menjadi alamat itu. Alamatnya sendiri tidak pernah disimpan.",
   "bugs.sort": "Urutkan",
   "bugs.sortVotes": "Suara terbanyak",

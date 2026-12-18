@@ -338,6 +338,7 @@
   "bugs.warnTitle": "Nepotvrzeno studiem The Indie Stone.",
   "bugs.warn": "Jde o chyby, které BonSAI0t viděl a schválil pro tento seznam. Nejsou oficiální: The Indie Stone je nepotvrdilo a může je vidět jinak.",
   "bugs.intro": "Při každém patchi hry testovací laboratoř zopakuje každou chybu ze seznamu a natočí video, které ukáže, zda je opravená. Hlasujte pro chyby, na kterých vám záleží.",
+  "bugs.scope": "Seznam je hlavně pro chyby, které testovací laboratoř dokáže po každé záplatě automaticky znovu ověřit.",
   "bugs.privacy": "Pro každou chybu můžete hlasovat jednou denně. Vaše IP adresa se převede na anonymní kód, který se každý den mění a ze kterého adresu nelze zpětně získat. Samotná adresa se nikdy neukládá.",
   "bugs.sort": "Řadit",
   "bugs.sortVotes": "Nejvíce hlasů",
