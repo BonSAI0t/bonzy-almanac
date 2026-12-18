@@ -9,6 +9,7 @@ import { html, qs, setHtml, type Raw } from "../../core/dom";
 import { itemName } from "../../core/names";
 import type { MapData, Trap, Traps } from "../../types/data";
 import { indieCreditHtml } from "../../widgets/indie-credit";
+import { createPopup, type Popup } from "../../widgets/popup";
 import { mapLayer, nearPlace } from "./map-layer";
 
 /** Grid lines every this many squares, when the view is wider than FINE_BELOW squares; else every FINE. */
@@ -231,25 +232,51 @@ export function trapsPage(): Page {
               <ul>
                 ${ids.map((i) => {
                   const trap = all[i] as Trap;
-                  const src = photo(trap);
-                  return html`<li><span class="sw t-${color(trap.item)}" aria-hidden="true"></span><a href="#item:${encodeURIComponent(trap.item)}">${name(trap)}</a>${near[i] ? ` · ${t("traps.nearPlace", { x: near[i] as string })}` : ""} · ${t("traps.square")} ${trap.x}, ${trap.y} · ${t("traps.floor")} ${trap.z}${
-                    src
-                      ? html`<figure class="trapphoto"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" width="1280" height="720" loading="lazy" alt="${t("traps.photoAlt", { x: name(trap) })}" /></a></figure>`
-                      : null
-                  }</li>`;
+                  return html`<li><span class="sw t-${color(trap.item)}" aria-hidden="true"></span><a href="#item:${encodeURIComponent(trap.item)}">${name(trap)}</a>${near[i] ? ` · ${t("traps.nearPlace", { x: near[i] as string })}` : ""} · ${t("traps.square")} ${trap.x}, ${trap.y} · ${t("traps.floor")} ${trap.z}</li>`;
                 })}
-              </ul>
-              ${ids.some((i) => photo(all[i] as Trap)) ? html`<p class="note trapphotonote">${t("traps.photoNote")}</p>` : null}`,
+              </ul>`,
+          );
+        };
+        /** The chosen traps over the page: one photo at a time, and the traps there to switch between. */
+        const popup: Popup = createPopup(body, { dialog: t("metal.details"), close: t("popup.close") }, () => opener?.focus({ preventScroll: true }));
+        popup.element.classList.add("trappop");
+        let opener: HTMLElement | SVGElement | null = null;
+        const showPopup = (ids: number[], active: number): void => {
+          const trap = all[active] as Trap;
+          const src = photo(trap);
+          popup.open(
+            html`<h3><span class="sw t-${color(trap.item)}" aria-hidden="true"></span><a href="#item:${encodeURIComponent(trap.item)}">${name(trap)}</a></h3>
+              <p class="trapwhere">${[near[active] ? t("traps.nearPlace", { x: near[active] as string }) : "", `${t("traps.square")} ${trap.x}, ${trap.y}`, `${t("traps.floor")} ${trap.z}`].filter(Boolean).join(" · ")}</p>
+              ${ids.length > 1
+                ? html`<div class="trappick" role="group" aria-label="${t("traps.here", { n: ids.length })}"><b>${t("traps.here", { n: ids.length })}</b>${ids.map((i) => {
+                    const other = all[i] as Trap;
+                    return html`<button type="button" class="chipbtn" data-pick="${i}" aria-pressed="${String(i === active)}"><span class="sw t-${color(other.item)}" aria-hidden="true"></span>${name(other)} ${other.x}, ${other.y}</button>`;
+                  })}</div>`
+                : null}
+              ${src
+                ? html`<figure class="trapphoto"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" width="1280" height="720" alt="${t("traps.photoAlt", { x: name(trap) })}" /></a></figure><p class="note trapphotonote">${t("traps.photoNote")}</p>`
+                : null}`,
+            null,
           );
           // A photo that does not load (the static repo is offline or not yet pushed) is left out.
-          caption.querySelectorAll("img").forEach((img) => img.addEventListener("error", () => img.closest("figure")?.remove(), { once: true }));
+          popup.element.querySelector("img")?.addEventListener("error", (event) => (event.target as Element).closest("figure")?.remove(), { once: true });
         };
+        popup.element.addEventListener("click", (event) => {
+          const target = event.target as Element;
+          const pick = target.closest<HTMLElement>("[data-pick]");
+          if (pick) showPopup(selected, Number(pick.dataset["pick"]));
+          else if (target.closest("a[href^='#']")) popup.close();
+        });
         /** Chooses traps. From the list the zoomed map moves to the first one; from the map the list scrolls to it. */
         const select = (ids: number[], from: "map" | "list"): void => {
           selected = ids;
           const first = ids.length ? (all[ids[0] as number] as Trap) : null;
           if (first && from === "list" && view.w < full.w) view = clamp({ w: view.w, x: first.x - view.w / 2, y: first.y - (view.w * ratio) / 2 });
           describe(ids);
+          if (ids.length) {
+            opener = from === "map" ? svg : (rows.querySelector<HTMLElement>(`tr[data-i="${ids[0]}"] button`) ?? svg);
+            showPopup(ids, ids[0] as number);
+          } else popup.close();
           let scrolled = false;
           rows.querySelectorAll<HTMLElement>("tr").forEach((row) => {
             const on = ids.includes(Number(row.dataset["i"]));
@@ -396,6 +423,7 @@ export function trapsPage(): Page {
         const resized = new ResizeObserver(() => draw());
         resized.observe(svg);
         cleanup = (): void => {
+          popup.destroy();
           resized.disconnect();
           window.removeEventListener("pointermove", onMove);
           window.removeEventListener("pointerup", onUp);

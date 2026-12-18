@@ -33,8 +33,14 @@
 .trapsel ul { margin: 0; padding: 0; list-style: none; }
 .trapsel li { padding: 2px 0; }
 .trapsel li .sw { vertical-align: -1px; }
-.trapphoto { margin: var(--gap-1) 0 var(--gap-2); }
-.trapphoto img { display: block; width: 100%; max-width: 640px; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--map-bg); }
+/* The chosen trap over the page (widgets/popup.ts), centered and wide enough for its photo. */
+.popup.trappop { top: 50%; bottom: auto; width: min(900px, calc(100vw - 24px)); max-height: calc(100vh - 24px); transform: translate(-50%, -48%); }
+.popup.trappop.open { transform: translate(-50%, -50%); }
+.trappop h3 .sw { vertical-align: 1px; margin-right: 6px; }
+.trapwhere { margin: 4px 0 var(--gap-2); font-size: 13px; color: var(--muted); }
+.trappick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-1) var(--gap-2); margin: 0 0 var(--gap-2); font-size: 12.5px; }
+.trapphoto { margin: 0 0 var(--gap-1); }
+.trapphoto img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--map-bg); }
 .trapphotonote { margin: 0; font-size: 12.5px; }
 #trapleft { margin-top: var(--gap-4); }
 .traplist { min-width: 0; max-height: 80vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }

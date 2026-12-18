@@ -19,6 +19,12 @@ function nearOf(trap: Trap): string {
 const strings = (code: string): Record<string, string> => JSON.parse(readFileSync(`i18n/${code}.json`, "utf8"));
 const en = strings("en");
 const names = (code: string): Record<string, string> => (JSON.parse(readFileSync(`data/lang/${code}.json`, "utf8")) as { it: Record<string, string> }).it;
+/** Picking a trap opens its popup over the page; Escape closes it and keeps the trap chosen. */
+async function closePopup(page: import("@playwright/test").Page): Promise<void> {
+  await expect(page.locator(".popup.trappop.open")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".popup.open")).toHaveCount(0);
+}
 const viewWidth = (page: import("@playwright/test").Page): Promise<number> =>
   page.locator("#trapsvg").evaluate((svg) => Number((svg.getAttribute("viewBox") ?? "").split(" ")[2]));
 
@@ -65,6 +71,7 @@ test("a row and its dot select each other; the caption links to the item", async
   await open(page, { lang: "en", hash: "#traps" });
   const trap = DATA.traps[40] as Trap;
   await page.locator('#traprows tr[data-i="40"] button').click();
+  await closePopup(page);
   await expect(page.locator("#trapsvg circle.sel")).toHaveAttribute("data-i", "40");
   await expect(page.locator("#trapsel")).toContainText(`${trap.x}, ${trap.y}`);
   await expect(page.locator("#trapsel li > a")).toHaveAttribute("href", `#item:${trap.item}`);
@@ -72,12 +79,16 @@ test("a row and its dot select each other; the caption links to the item", async
   const alone = DATA.traps.findIndex((a) => DATA.traps.every((b) => a === b || Math.hypot(a.x - b.x, a.y - b.y) > 400));
   expect(alone).toBeGreaterThanOrEqual(0);
   await page.locator(`#trapsvg circle[data-i="${alone}"]`).click();
+  await closePopup(page);
   await expect(page.locator(`#traprows tr[data-i="${alone}"]`)).toHaveClass(/sel/);
   await expect(page.locator("#traprows tr.sel")).toHaveCount(1);
+  // a second press on the chosen row lets it go, and no popup opens
   await page.locator(`#traprows tr[data-i="${alone}"] button`).click();
+  await expect(page.locator(".popup.open")).toHaveCount(0);
   await expect(page.locator("#trapsvg circle.sel")).toHaveCount(0);
   await expect(page.locator("#trapsel")).toHaveText("");
   await page.locator('#traprows tr[data-i="40"] button').click();
+  await closePopup(page);
   await page.locator("#trapsel li > a").click();
   await expect(page).toHaveURL(new RegExp(`#item:${trap.item}$`));
 });
@@ -87,6 +98,7 @@ test("zooming closes in on the chosen trap, dragging moves the map, and zooming 
   const whole = await viewWidth(page);
   await expect(page.locator("#trapout")).toBeDisabled();
   await page.locator('#traprows tr[data-i="40"] button').click();
+  await closePopup(page);
   for (let i = 0; i < 3; i++) await page.locator("#trapin").click();
   expect(await viewWidth(page)).toBe(whole / 8);
   const trap = DATA.traps[40] as Trap;
@@ -96,6 +108,7 @@ test("zooming closes in on the chosen trap, dragging moves the map, and zooming 
   expect(trap.y).toBeGreaterThan(y as number);
   // Picking another trap from the list moves the zoomed map to it.
   await page.locator('#traprows tr[data-i="0"] button').click();
+  await closePopup(page);
   await expect(page.locator('#trapsvg circle.sel')).toBeVisible();
   const before = await page.locator("#trapsvg").getAttribute("viewBox");
   const box = (await page.locator("#trapsvg").boundingBox())!;
@@ -129,6 +142,7 @@ for (const code of ["en", "de", "jp", "th", "ru", "ar"]) {
       await expect(page.locator("#traprows tr").first().locator("button")).toHaveText((names(code)[DATA.traps[0]!.item] ?? names("en")[DATA.traps[0]!.item]) as string);
       await expect(page.locator("html")).not.toHaveAttribute("data-i18n-missing", /.*/);
       await page.locator('#traprows tr[data-i="3"] button').click();
+      await closePopup(page);
       await page.locator("#trapin").click();
       await expectNoOverflow(page);
       noErrors();
@@ -179,6 +193,7 @@ test("the wheel zooms where the pointer is, the keys move and zoom, and 0 shows 
 test("the view is kept in the address, so a link opens the same place, also after a language switch", async ({ page }) => {
   await open(page, { lang: "en", hash: "#traps" });
   await page.locator('#traprows tr[data-i="40"] button').click();
+  await closePopup(page);
   await page.locator("#trapin").click();
   await page.locator("#trapin").click();
   await expect(page).toHaveURL(/#traps:\d+,\d+,\d+$/);
@@ -267,31 +282,68 @@ test("town names show from afar, other places only closer in", async ({ page }) 
   expect(size).toBeLessThan(24);
 });
 
-test("a chosen trap shows the lab's in-game photo of its spot, from the static repo, linked to the full size", async ({ page }) => {
+test("a dot opens a popup over the page with the trap's photo, linked to the full size; the × closes it", async ({ page }) => {
   expect(DATA.photos).not.toBeNull();
   await open(page, { lang: "en", hash: "#traps" });
-  const i = DATA.traps.findIndex((trap) => trap.photo);
+  const i = DATA.traps.findIndex((a) => a.photo && DATA.traps.every((b) => a === b || Math.hypot(a.x - b.x, a.y - b.y) > 400));
   const trap = DATA.traps[i] as Trap;
-  await page.locator(`#traprows tr[data-i="${i}"] button`).click();
+  await page.locator(`#trapsvg circle[data-i="${i}"]`).click();
+  const pop = page.locator(".popup.trappop.open");
+  await expect(pop).toBeVisible();
+  await expect(pop).toHaveAttribute("role", "dialog");
+  await expect(pop.locator("h3")).toHaveText(names("en")[trap.item] as string);
+  await expect(pop.locator("h3 a")).toHaveAttribute("href", `#item:${trap.item}`);
+  await expect(pop.locator(".trapwhere")).toContainText(`${trap.x}, ${trap.y}`);
+  await expect(pop.locator("[data-pick]")).toHaveCount(0);
   const src = `https://bonsai0t.github.io/bonzy-almanac-static/traps/photos/${DATA.photos}/${trap.x}_${trap.y}_${trap.z}.jpg`;
-  const img = page.locator("#trapsel figure.trapphoto img");
-  await expect(img).toHaveAttribute("src", src);
-  await expect(img).toHaveAttribute("alt", (en["traps.photoAlt"] as string).replace("{x}", names("en")[trap.item] as string));
-  await expect(page.locator("#trapsel figure a")).toHaveAttribute("href", src);
-  await expect(page.locator("#trapsel .trapphotonote")).toHaveText(en["traps.photoNote"] as string);
-  await expectNoOverflow(page);
-  await page.setViewportSize({ width: 420, height: 900 });
-  await expectNoOverflow(page);
+  await expect(pop.locator("figure.trapphoto img")).toHaveAttribute("src", src);
+  await expect(pop.locator("figure.trapphoto img")).toHaveAttribute("alt", (en["traps.photoAlt"] as string).replace("{x}", names("en")[trap.item] as string));
+  await expect(pop.locator("figure a")).toHaveAttribute("href", src);
+  await expect(pop.locator(".trapphotonote")).toHaveText(en["traps.photoNote"] as string);
+  // the photo fits on screen with the popup's text, at a laptop size and on a phone
+  for (const [width, height] of [[1200, 800], [420, 900]] as const) {
+    await page.setViewportSize({ width, height });
+    const box = (await pop.boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height).toBeLessThanOrEqual(height);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+  }
+  await pop.locator(".xclose").click();
+  await expect(page.locator(".popup.open")).toHaveCount(0);
+  await expect(page.locator(`#traprows tr[data-i="${i}"]`)).toHaveClass(/sel/);
+  // a press outside the popup closes it too
+  await page.locator(`#traprows tr[data-i="${i}"] button`).click();
+  await page.locator(`#traprows tr[data-i="${i}"] button`).click();
+  await expect(pop).toBeVisible();
+  await page.mouse.click(5, 5);
+  await expect(page.locator(".popup.open")).toHaveCount(0);
 });
 
-test("a photo that does not load is left out", async ({ page }) => {
+test("traps on the same spot: the popup lists them and shows one photo at a time", async ({ page }) => {
+  await open(page, { lang: "en", hash: "#traps" });
+  // Doe Valley Forest has three traps on neighboring squares
+  const ids = DATA.traps.map((trap, i) => [trap, i] as const).filter(([trap]) => trap.x === 3510 && trap.y >= 7088 && trap.y <= 7090).map(([, i]) => i);
+  expect(ids.length).toBe(3);
+  await page.locator(`#trapsvg circle[data-i="${ids[0]}"]`).click({ force: true });
+  const pop = page.locator(".popup.trappop.open");
+  await expect(pop.locator("[data-pick]")).toHaveCount(3);
+  await expect(pop.locator("figure img")).toHaveCount(1);
+  const second = await pop.locator("[data-pick]").nth(1).getAttribute("data-pick");
+  const trap = DATA.traps[Number(second)] as Trap;
+  await pop.locator("[data-pick]").nth(1).click();
+  await expect(pop.locator("[data-pick]").nth(1)).toHaveAttribute("aria-pressed", "true");
+  await expect(pop.locator("figure img")).toHaveAttribute("src", new RegExp(`/${trap.x}_${trap.y}_${trap.z}\\.jpg$`));
+  await expect(page.locator("#traprows tr.sel")).toHaveCount(3);
+});
+
+test("a photo that does not load is left out of the popup", async ({ page }) => {
   await open(page, { lang: "en", hash: "#traps" });
   // after open(): its own answer for every static-repo address would win otherwise
   await page.route("**/traps/photos/**", (route) => route.abort());
   const i = DATA.traps.findIndex((trap) => trap.photo);
   await page.locator(`#traprows tr[data-i="${i}"] button`).click();
-  await expect(page.locator("#trapsel li")).toHaveCount(1);
-  await expect(page.locator("#trapsel figure")).toHaveCount(0);
+  await expect(page.locator(".popup.trappop.open h3")).toBeVisible();
+  await expect(page.locator(".popup.trappop figure")).toHaveCount(0);
 });
 
 test("with no map images the traps still show on the grid", async ({ page }) => {
