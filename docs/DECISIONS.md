@@ -102,6 +102,11 @@ Today it holds the map tiles (`map/tiles/`) and the item, trait and build icons 
 **Why:** v1 loaded them from Google on every visit. Serving them ourselves removes a third-party request, lets the overflow tests measure real text widths without the network, and is needed for the single-file offline build.
 **Status:** accepted.
 
+## D19: Bug tracker with votes
+**Decision:** A Bug tracker page lists Project Zomboid bugs Rob has approved, marked plainly as not confirmed by The Indie Stone. Rob approves a bug by telling Claude in the session or by labeling a GitHub suggestion `bug-approved`; Claude writes the entry in `content/bugs.json` in 28 languages and shows Rob before it goes live. On every game patch the lab replays each listed bug and records a video, uploaded to YouTube as unlisted through the YouTube Data API (since Nov 2, 2026 an unaudited API project may upload unlisted videos); the page embeds it from `youtube-nocookie.com` only when the visitor presses Watch. Visitors vote through a Cloudflare Worker with a D1 database (`worker/`): the IP becomes a one-way id, HMAC-SHA256 under a key derived each UTC day from a secret only the Worker holds, so it can't be reversed and days can't be linked; the IP is never stored. One vote per id, per bug, per day, and votes add up across days. A daily job folds finished days into per-bug totals and deletes the ids.
+**Why:** Rob's call on Dec 18, 2026, after Facepunch's public board (only the team adds, everyone votes). GitHub Pages can't see IPs or keep votes, so the votes need a small server; a plain hash of an IP can be reversed by trying all addresses, a keyed one can't.
+**Status:** accepted. The Worker and the YouTube upload wait on Rob's accounts; the lab's patch checks wait on Rob's word in the lab.
+
 ## Superseded
 
 One line each. The entries above are current.

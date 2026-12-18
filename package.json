@@ -10,7 +10,9 @@
     "i18n:check": "node tools/i18n-check.mjs",
     "test:i18n": "node --test \"tests/i18n/*.test.mjs\"",
     "test:rules": "node --test \"tests/rules/*.test.mjs\"",
-    "check": "npm run typecheck && npm run data:check && npm run i18n:check && npm run test:data && npm run test:i18n && npm run test:rules",
+    "test:worker": "node --test \"tests/worker/*.test.mjs\"",
+    "test:content": "node --test \"tests/content/*.test.mjs\"",
+    "check": "npm run typecheck && npm run data:check && npm run i18n:check && npm run test:data && npm run test:i18n && npm run test:rules && npm run test:worker && npm run test:content",
     "test": "playwright test",
     "shots": "npm run build && node tools/screenshots.mjs",
     "serve": "npm run build && node tools/serve.mjs"

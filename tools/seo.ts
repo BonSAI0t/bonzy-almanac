@@ -53,6 +53,7 @@ const PAGES = (f: Facts): [string, string, string][] => [
   ["Metalworking path", "#metal", "a gated tech tree from basic tools to the advanced forge and steel, based on Retanaru's Build 42.8.1 tech tree and video \"From Stone To Steel In B42.8.1\" (https://www.youtube.com/watch?v=MElOC7Krygc)."],
   ["Craft path", "#items", "for any recipe, everything you need to make first, as a tree you can change (opened from a recipe)."],
   ["Trap map", "#traps", `the ${f.traps} traps already set in the world when a new game starts, on the game's map.`],
+  ["Bug tracker", "#bugs", "Project Zomboid bugs BonSAI0t has approved (not confirmed by The Indie Stone), each rechecked on every game patch with a video, and voted on by visitors."],
 ];
 
 export function llms(f: Facts): string {

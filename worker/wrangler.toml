@@ -1,0 +1,23 @@
+# Bug tracker votes (worker/src/index.js). Deploy from the repo root: npx wrangler@4 deploy --config worker/wrangler.toml
+name = "bonzy-almanac-votes"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Only the almanac may read or vote. Add http://127.0.0.1:4173 here only while testing locally.
+ALLOWED_ORIGINS = "https://bonsai0t.github.io"
+# The published bug list; only its ids can be voted for.
+BUGS_URL = "https://bonsai0t.github.io/bonzy-almanac/content/bugs.json"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bonzy-almanac-votes"
+# Filled in from "npx wrangler@4 d1 create bonzy-almanac-votes".
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[triggers]
+# Daily, just after midnight UTC: fold yesterday's ballots into totals and delete them.
+crons = ["5 0 * * *"]
+
+# VOTER_SECRET is a secret, never in this file: npx wrangler@4 secret put VOTER_SECRET --config worker/wrangler.toml

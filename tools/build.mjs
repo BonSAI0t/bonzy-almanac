@@ -39,6 +39,8 @@ cpSync("web/index.html", `${out}/index.html`);
 if (existsSync("web/public")) cpSync("web/public", out, { recursive: true });
 if (existsSync("data")) cpSync("data", `${out}/data`, { recursive: true });
 if (existsSync("i18n")) cpSync("i18n", `${out}/i18n`, { recursive: true });
+// The bug tracker's list is read at run time (pages/bugs), and the vote Worker reads the published copy.
+cpSync("content/bugs.json", `${out}/content/bugs.json`);
 
 // SEO files and the page head, from the data (tools/seo.ts). Bundled to a temporary module so it can use the
 // site's own TypeScript (names, rules, indexes) and say exactly what the site says.

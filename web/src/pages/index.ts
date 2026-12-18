@@ -2,6 +2,7 @@
 import type { Page } from "../app/context";
 import type { PageId } from "../app/router";
 import type { Key } from "../core/i18n";
+import { bugsPage } from "./bugs";
 import { buildPage } from "./build";
 import { buildingsPage } from "./buildings";
 import { creditsPage } from "./credits";
@@ -22,6 +23,7 @@ export const PAGE_LABELS: Record<PageId, Key> = {
   metal: "nav.metal",
   path: "nav.path",
   traps: "nav.traps",
+  bugs: "nav.bugs",
   credits: "nav.credits",
   suggest: "nav.suggest",
 };
@@ -35,6 +37,7 @@ export const PAGES: Record<PageId, Page> = {
   metal: metalPage(),
   path: pathPage(),
   traps: trapsPage(),
+  bugs: bugsPage(),
   credits: creditsPage(),
   suggest: suggestPage(),
 };

@@ -24,6 +24,9 @@ node tools/map-fetch.mjs http://127.0.0.1:8765 C:\dev\bonzy-almanac-static 42.22
 python parser/map.py --map C:\temp\map-42.22.2.json --game-build 42.22.2   # -> data/map.json
 python parser/icons.py --game-build 42.23.0 --scripts C:\temp\Recipies\archive\42.23.0\scripts     # item, trait and build icons -> the static repo, and data/icons.json
 python tools/lab-expected.py                  # lab/expected/<build>.json: expected values for the lab's datasets (after a parse)
+node tools/bugs-check.mjs                     # the bug tracker's list, content/bugs.json (npm run check runs it too)
+node tools/bug-issues.mjs                     # GitHub suggestions labeled bug-approved that aren't on the bug tracker yet
+npx wrangler@4 deploy --config worker/wrangler.toml   # the vote Worker (worker/; D19), once Rob's Cloudflare login is set up
 python parser/run.py --v1                     # v1's unchanged parser -> parser/out/v1/
 python tools/data-diff.py C:\temp\Recipies\build\almanac.json C:\temp\Recipies\build\sources.json   # v1 parity; only meaningful on 42.22.2 data (later builds add game changes)
 python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Recipies\build\sources.json   # regenerate the first changelog
@@ -73,6 +76,7 @@ python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Reci
 - **Committed `data/`** is build 42.23.0 (Steam patch of Dec 15, 2026), parsed with `--parsed-at 2026-12-15`: every item the scripts define (5,093), 1,166 recipes. `data/changes/42.23.0.json` lists its 45 game changes from 42.22.2, with notes. `data/traps.json` is the lab's 42.23.0 rescan of Dec 18, 2026 (the map's traps are unchanged); `data/map.json` and its tiles stay 42.22.2, since the patch left the map images and labels alone (allowed: never newer than the data).
   - Output is byte-identical whatever the Python hash seed, and the same on the cloud copy as on Rob's PC.
 - **Committed `data/changes/42.22.2.json`** is the first changelog: v1's Nov 27 data against the baseline. 1,910 entries, all `"source": "parser"`, each a listed correction.
+- **Bug tracker** (D19, Rob's call on Dec 18, 2026): `web/src/pages/bugs`, `content/bugs.json` (no bugs yet; `votes_api` null, so no vote buttons), the vote Worker in `worker/` (not deployed), `tools/bugs-check.mjs`, `tools/bug-issues.mjs`. Tests: `tests/web/bugs.spec.ts`, `tests/worker`, `tests/content`. Waiting on Rob: a Cloudflare account and `npx wrangler@4 login`, then Claude creates the D1 database, sets `VOTER_SECRET`, deploys, and puts the Worker's address in `votes_api`; a Google Cloud project with the YouTube Data API and an OAuth client for the lab's uploads (keep it in Production: Testing-mode sign-ins expire after 7 days); his word in the lab for the upload script and the per-patch replays; his first approved bugs.
 - **Waiting on the lab:** in-game checks of the 38 effect labels (`oncreate.json` records move from "code" to "code+game"); the research_rule and mapper_outputs datasets (Rob confirmed Dec 18, 2026; expected values in `lab/expected/42.23.0.json`), whose files ingest with `--lab`. Lab requests go to the lab's architect session (SendMessage); the overseer renews daily.
 
 ## Next, in order
