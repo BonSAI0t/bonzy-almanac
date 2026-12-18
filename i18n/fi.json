@@ -25,6 +25,7 @@
   "nav.bugs": "Bugit",
   "nav.credits": "Kiitokset",
   "nav.suggest": "Ehdotukset",
+  "nav.privacy": "Tietosuoja",
   "footer.aiHtml": "<b>Tekoälyilmoitus:</b> tämä sivu tehtiin Clauden (Anthropic) avulla. Claude kirjoitti jäsentimen, joka poimii reseptitiedot pelin skripti- ja käännöstiedostoista, sekä sivun koodin BonSAI0t:n ohjeiden ja korjausten pohjalta. Tiedot tulevat suoraan pelitiedostoista. Tutkimussäännöt tulevat pelin omasta koodista, mutta koodin voi lukea väärin ja se muuttuu päivitysten välillä, ja aloitustaitotasot ovat omaa laskentaamme, joten tarkista pelissä ennen kuin luotat niihin.",
   "footer.translate": "Pelin nimet tulevat pelin omista käännöksistä. Muu sivu on Clauden konekääntämä, joten osa sanamuodoista voi olla kömpelöitä.",
   "footer.made": "Tehnyt BonSAI0t. Striimit osoitteessa {link}.",
@@ -370,5 +371,6 @@
   "bugs.noVideo": "Ei videota",
   "bugs.videoNote": "Videot toistetaan YouTubesta sen yksityisyyttä parantavassa tilassa, eikä YouTubesta ladata mitään ennen kuin painat Katso.",
   "bugs.link": "Linkki tähän bugiin",
-  "bugs.notFound": "Tätä bugia ei ole listalla."
+  "bugs.notFound": "Tätä bugia ei ole listalla.",
+  "privacy.updated": "Päivitetty viimeksi {date}"
 }

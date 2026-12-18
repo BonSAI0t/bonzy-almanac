@@ -25,6 +25,7 @@
   "nav.bugs": "Bugs",
   "nav.credits": "Credits",
   "nav.suggest": "Suggesties",
+  "nav.privacy": "Privacy",
   "footer.aiHtml": "<b>AI-melding:</b> deze pagina is gemaakt met Claude (Anthropic). Claude schreef de parser die de receptgegevens uit de script- en vertaalbestanden van het spel haalt en de paginacode, op basis van de opdrachten en correcties van BonSAI0t. De gegevens komen rechtstreeks uit de spelbestanden. De onderzoeksregels komen uit de spelcode zelf, maar code kan verkeerd gelezen worden en verandert tussen updates, en de startniveaus zijn onze eigen berekening, dus controleer het in het spel voordat je erop vertrouwt.",
   "footer.translate": "Spelnamen komen uit de eigen vertalingen van het spel. De rest van de pagina is automatisch vertaald door Claude, dus sommige formuleringen kunnen wat vreemd zijn.",
   "footer.made": "Gemaakt door BonSAI0t. Bekijk de streams op {link}.",
@@ -370,5 +371,6 @@
   "bugs.noVideo": "Geen video",
   "bugs.videoNote": "Video's spelen af via YouTube in de modus voor verbeterde privacy, en er wordt niets van YouTube geladen totdat je op Bekijken drukt.",
   "bugs.link": "Link naar deze bug",
-  "bugs.notFound": "Die bug staat niet op de lijst."
+  "bugs.notFound": "Die bug staat niet op de lijst.",
+  "privacy.updated": "Laatst bijgewerkt: {date}"
 }

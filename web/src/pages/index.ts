@@ -9,6 +9,7 @@ import { creditsPage } from "./credits";
 import { itemsPage } from "./items";
 import { metalPage } from "./metal";
 import { pathPage } from "./path";
+import { privacyPage } from "./privacy";
 import { seasonsPage } from "./seasons";
 import { suggestPage } from "./suggest";
 import { trapsPage } from "./traps";
@@ -26,6 +27,7 @@ export const PAGE_LABELS: Record<PageId, Key> = {
   bugs: "nav.bugs",
   credits: "nav.credits",
   suggest: "nav.suggest",
+  privacy: "nav.privacy",
 };
 
 export const PAGES: Record<PageId, Page> = {
@@ -40,4 +42,5 @@ export const PAGES: Record<PageId, Page> = {
   bugs: bugsPage(),
   credits: creditsPage(),
   suggest: suggestPage(),
+  privacy: privacyPage(),
 };

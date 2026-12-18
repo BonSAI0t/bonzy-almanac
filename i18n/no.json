@@ -25,6 +25,7 @@
   "nav.bugs": "Feil",
   "nav.credits": "Takk til",
   "nav.suggest": "Forslag",
+  "nav.privacy": "Personvern",
   "footer.aiHtml": "<b>KI-merknad:</b> denne siden er laget med Claude (Anthropic). Claude skrev parseren som henter oppskriftsdata fra spillets skript- og oversettelsesfiler, og sidekoden, ut fra BonSAI0t sine instrukser og rettelser. Dataene kommer rett fra spillfilene. Forskningsreglene kommer fra spillets egen kode, men kode kan leses feil og endres mellom oppdateringer, og startferdighetene er vår egen beregning, så sjekk i spillet før du stoler på det.",
   "footer.translate": "Spillnavn kommer fra spillets egne oversettelser. Resten av siden er maskinoversatt av Claude, så noen formuleringer kan være litt rare.",
   "footer.made": "Laget av BonSAI0t. Se strømmene på {link}.",
@@ -370,5 +371,6 @@
   "bugs.noVideo": "Ingen video",
   "bugs.videoNote": "Videoene spilles av fra YouTube i modus for forbedret personvern, og ingenting lastes fra YouTube før du trykker Se.",
   "bugs.link": "Lenke til denne feilen",
-  "bugs.notFound": "Den feilen er ikke på listen."
+  "bugs.notFound": "Den feilen er ikke på listen.",
+  "privacy.updated": "Sist oppdatert {date}"
 }

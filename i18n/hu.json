@@ -25,6 +25,7 @@
   "nav.bugs": "Hibák",
   "nav.credits": "Köszönet",
   "nav.suggest": "Javaslatok",
+  "nav.privacy": "Adatvédelem",
   "footer.aiHtml": "<b>MI-közlemény:</b> ez az oldal a Claude (Anthropic) segítségével készült. A Claude írta a parsert, amely a receptadatokat kinyeri a játék szkript- és fordítási fájljaiból, valamint az oldal kódját, BonSAI0t utasításai és javításai alapján. Az adatok közvetlenül a játékfájlokból származnak. A kutatási szabályok a játék saját kódjából erednek, de a kód félreolvasható és frissítésenként változik, a kezdő képességszintek pedig saját számításaink, ezért mielőtt hagyatkoznál rá, ellenőrizd a játékban.",
   "footer.translate": "A játékbeli nevek a játék hivatalos fordításaiból származnak. Az oldal többi részét a Claude gépi fordítással fordította, ezért egyes megfogalmazások pontatlanok lehetnek.",
   "footer.made": "Készítette: BonSAI0t. A streamek itt: {link}.",
@@ -370,5 +371,6 @@
   "bugs.noVideo": "Nincs videó",
   "bugs.videoNote": "A videók a YouTube fokozott adatvédelmi módjában futnak, és semmi nem töltődik be a YouTube-ról, amíg meg nem nyomod a Megnézem gombot.",
   "bugs.link": "Hivatkozás erre a hibára",
-  "bugs.notFound": "Ez a hiba nincs a listán."
+  "bugs.notFound": "Ez a hiba nincs a listán.",
+  "privacy.updated": "Utoljára frissítve: {date}"
 }

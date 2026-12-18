@@ -25,6 +25,7 @@
   "nav.bugs": "Bugs",
   "nav.credits": "Credits",
   "nav.suggest": "Suggestions",
+  "nav.privacy": "Privacy",
   "footer.aiHtml": "<b>AI disclosure:</b> this page was built with Claude (Anthropic). Claude wrote the parser that pulls the recipe data out of the game's script and translation files and wrote the page code, working from BonSAI0t's prompts and corrections. The data comes straight from the game files. The research rules come from the game's own code, but code can be misread and things change between updates, and starting skill levels are our own calculation, so check in game before relying on them.",
   "footer.translate": "Game names come from the game's own translations. The rest of the page was machine-translated by Claude, so some wording may be off.",
   "footer.made": "Made by BonSAI0t. Catch the streams at {link}.",
@@ -370,5 +371,6 @@
   "bugs.noVideo": "No video",
   "bugs.videoNote": "Videos play from YouTube in its privacy-enhanced mode, and nothing loads from YouTube until you press Watch.",
   "bugs.link": "Link to this bug",
-  "bugs.notFound": "That bug is not on the list."
+  "bugs.notFound": "That bug is not on the list.",
+  "privacy.updated": "Last updated {date}"
 }

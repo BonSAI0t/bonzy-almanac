@@ -25,6 +25,7 @@
   "nav.bugs": "Bug",
   "nav.credits": "Kredit",
   "nav.suggest": "Saran",
+  "nav.privacy": "Privasi",
   "footer.aiHtml": "<b>Pengungkapan AI:</b> halaman ini dibuat dengan Claude (Anthropic). Claude menulis parser yang mengambil data resep dari file skrip dan terjemahan game, serta kode halamannya, berdasarkan arahan dan koreksi dari BonSAI0t. Datanya langsung dari file game. Aturan penelitian berasal dari kode game itu sendiri, tetapi kode bisa salah dibaca dan berubah antar pembaruan, dan tingkat skill awal adalah hitungan kami sendiri, jadi cek di game sebelum mengandalkannya.",
   "footer.translate": "Nama dalam game diambil dari terjemahan resmi game. Bagian lain halaman diterjemahkan mesin oleh Claude, jadi beberapa kalimat mungkin terasa janggal.",
   "footer.made": "Dibuat oleh BonSAI0t. Tonton stream-nya di {link}.",
@@ -370,5 +371,6 @@
   "bugs.noVideo": "Tidak ada video",
   "bugs.videoNote": "Video diputar dari YouTube dalam mode privasi yang ditingkatkan, dan tidak ada yang dimuat dari YouTube sampai kamu menekan Tonton.",
   "bugs.link": "Tautan ke bug ini",
-  "bugs.notFound": "Bug itu tidak ada di daftar."
+  "bugs.notFound": "Bug itu tidak ada di daftar.",
+  "privacy.updated": "Terakhir diperbarui {date}"
 }

@@ -25,6 +25,7 @@
   "nav.bugs": "Buguri",
   "nav.credits": "Mulțumiri",
   "nav.suggest": "Sugestii",
+  "nav.privacy": "Confidențialitate",
   "footer.aiHtml": "<b>Mențiune despre IA:</b> pagina a fost făcută cu Claude (Anthropic). Claude a scris parserul care extrage datele rețetelor din fișierele de script și de traducere ale jocului, precum și codul paginii, după instrucțiunile și corecturile lui BonSAI0t. Datele vin direct din fișierele jocului. Regulile de cercetare vin din codul jocului, dar codul poate fi citit greșit și se schimbă între actualizări, iar nivelurile de start sunt calculul nostru, așa că verifică în joc înainte să te bazezi pe ele.",
   "footer.translate": "Numele din joc provin din traducerile oficiale ale jocului. Restul paginii a fost tradus automat de Claude, așa că unele formulări pot suna ciudat.",
   "footer.made": "Făcut de BonSAI0t. Stream-urile sunt pe {link}.",
@@ -370,5 +371,6 @@
   "bugs.noVideo": "Fără video",
   "bugs.videoNote": "Videoclipurile rulează de pe YouTube în modul de confidențialitate îmbunătățită și nimic nu se încarcă de pe YouTube până nu apeși Urmărește.",
   "bugs.link": "Link către acest bug",
-  "bugs.notFound": "Acest bug nu este pe listă."
+  "bugs.notFound": "Acest bug nu este pe listă.",
+  "privacy.updated": "Ultima actualizare: {date}"
 }

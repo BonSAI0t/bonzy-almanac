@@ -80,7 +80,7 @@ export function mountShell(app: HTMLElement, options: ShellOptions): Shell {
           </div>
         </div>
         <nav class="tabs" aria-label="${t("nav.label")}">
-          ${PAGE_IDS.map((id) => html`<a href="#${id}" data-page="${id}" ${id === "path" ? raw("hidden") : null}>${t(PAGE_LABELS[id])}</a>`)}
+          ${PAGE_IDS.map((id) => html`<a href="#${id}" data-page="${id}" ${id === "path" || id === "privacy" ? raw("hidden") : null}>${t(PAGE_LABELS[id])}</a>`)}
         </nav>
       </header>
       <p class="banner" role="alert" hidden></p>
@@ -94,6 +94,7 @@ export function mountShell(app: HTMLElement, options: ShellOptions): Shell {
         ${indieCreditHtml("indiecredit")}
         <p class="views" hidden></p>
         <p class="build">${tHtml("footer.build", { n: __BUILD__.n, id: __BUILD__.full === "dev" ? __BUILD__.id : html`<a href="${config.repoUrl}/commit/${__BUILD__.full}" rel="noopener"><code>${__BUILD__.id}</code></a>` })}</p>
+        <p class="privacylink"><a href="#privacy">${t("nav.privacy")}</a></p>
       </footer>`,
   );
 

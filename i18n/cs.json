@@ -25,6 +25,7 @@
   "nav.bugs": "Chyby",
   "nav.credits": "Poděkování",
   "nav.suggest": "Návrhy",
+  "nav.privacy": "Soukromí",
   "footer.aiHtml": "<b>Upozornění na AI:</b> tato stránka vznikla s Claude (Anthropic). Claude napsal parser, který vytahuje data receptů ze skriptů a překladových souborů hry, a kód stránky, podle zadání a oprav od BonSAI0t. Data pocházejí přímo z herních souborů. Pravidla výzkumu pocházejí z kódu samotné hry, ale kód lze špatně přečíst a mění se mezi aktualizacemi, a počáteční úrovně dovedností jsou náš vlastní výpočet, takže si to před spolehnutím ověřte ve hře.",
   "footer.translate": "Herní názvy pocházejí z oficiálních překladů hry. Zbytek stránky přeložil strojově Claude, takže některé formulace mohou být nepřesné.",
   "footer.made": "Vytvořil BonSAI0t. Streamy najdete na {link}.",
@@ -370,5 +371,6 @@
   "bugs.noVideo": "Bez videa",
   "bugs.videoNote": "Videa se přehrávají z YouTube v režimu rozšířeného soukromí a z YouTube se nic nenačte, dokud nestisknete Přehrát.",
   "bugs.link": "Odkaz na tuto chybu",
-  "bugs.notFound": "Tato chyba na seznamu není."
+  "bugs.notFound": "Tato chyba na seznamu není.",
+  "privacy.updated": "Naposledy aktualizováno {date}"
 }

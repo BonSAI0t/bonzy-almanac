@@ -10,3 +10,9 @@
 .live-state i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
 .live-state.on { color: var(--live); }
 .live-state.on i { background: var(--live); }
+
+/* Privacy page (pages/privacy). */
+.privacy { max-width: 760px; display: grid; gap: var(--gap-2); }
+.privacy h2 { font-size: 1.15rem; margin: var(--gap-3) 0 0; }
+.privacy p { margin: 0; }
+.privlinks { margin: 0; padding-left: 18px; font: 12.5px var(--mono); overflow-wrap: anywhere; }

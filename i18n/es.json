@@ -25,6 +25,7 @@
   "nav.bugs": "Bugs",
   "nav.credits": "Créditos",
   "nav.suggest": "Sugerencias",
+  "nav.privacy": "Privacidad",
   "footer.aiHtml": "<b>Aviso de IA:</b> esta página se hizo con Claude (Anthropic). Claude escribió el analizador que extrae los datos de recetas de los archivos de script y traducción del juego, y el código de la página, siguiendo las indicaciones y correcciones de BonSAI0t. Los datos vienen directamente de los archivos del juego. Las reglas de investigación salen del propio código del juego, pero el código se puede malinterpretar y cambia entre actualizaciones, y los niveles iniciales de habilidad son cálculo nuestro, así que compruébalo en el juego antes de fiarte.",
   "footer.translate": "Los nombres del juego vienen de las traducciones oficiales del juego. El resto de la página lo tradujo automáticamente Claude, así que alguna frase puede sonar rara.",
   "footer.made": "Hecho por BonSAI0t. Mira los streams en {link}.",
@@ -370,5 +371,6 @@
   "bugs.noVideo": "Sin vídeo",
   "bugs.videoNote": "Los vídeos se reproducen desde YouTube en su modo de privacidad mejorada, y no se carga nada de YouTube hasta que pulses Ver.",
   "bugs.link": "Enlace a este bug",
-  "bugs.notFound": "Ese bug no está en la lista."
+  "bugs.notFound": "Ese bug no está en la lista.",
+  "privacy.updated": "Última actualización: {date}"
 }

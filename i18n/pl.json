@@ -25,6 +25,7 @@
   "nav.bugs": "Błędy",
   "nav.credits": "Podziękowania",
   "nav.suggest": "Sugestie",
+  "nav.privacy": "Prywatność",
   "footer.aiHtml": "<b>Informacja o AI:</b> ta strona powstała z pomocą Claude (Anthropic). Claude napisał parser, który wyciąga dane receptur z plików skryptów i tłumaczeń gry, oraz kod strony, według poleceń i poprawek BonSAI0t. Dane pochodzą wprost z plików gry. Zasady badań pochodzą z samego kodu gry, ale kod można źle odczytać i zmienia się między aktualizacjami, a startowe poziomy umiejętności to nasze własne wyliczenia, więc sprawdź w grze, zanim na tym polegasz.",
   "footer.translate": "Nazwy z gry pochodzą z oficjalnych tłumaczeń gry. Reszta strony została przetłumaczona maszynowo przez Claude, więc niektóre sformułowania mogą być nietrafione.",
   "footer.made": "Autor: BonSAI0t. Streamy na {link}.",
@@ -370,5 +371,6 @@
   "bugs.noVideo": "Brak filmu",
   "bugs.videoNote": "Filmy są odtwarzane z YouTube w trybie rozszerzonej prywatności i nic nie wczytuje się z YouTube, dopóki nie klikniesz Obejrzyj.",
   "bugs.link": "Link do tego błędu",
-  "bugs.notFound": "Tego błędu nie ma na liście."
+  "bugs.notFound": "Tego błędu nie ma na liście.",
+  "privacy.updated": "Ostatnia aktualizacja: {date}"
 }

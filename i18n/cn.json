@@ -25,6 +25,7 @@
   "nav.bugs": "Bug",
   "nav.credits": "鸣谢",
   "nav.suggest": "建议",
+  "nav.privacy": "隐私",
   "footer.aiHtml": "<b>AI 说明：</b>本页面由 Claude（Anthropic）协助制作。Claude 编写了从游戏脚本和翻译文件中提取配方数据的解析器以及页面代码，依据的是 BonSAI0t 的提示和修正。数据直接来自游戏文件。研究规则来自游戏本身的代码，但代码可能被误读，也会随更新变化，初始技能等级是我们自己的计算，所以依赖前请在游戏中确认。",
   "footer.translate": "游戏名称来自游戏官方翻译。页面其余部分由 Claude 机器翻译，部分措辞可能不准确。",
   "footer.made": "由 BonSAI0t 制作。直播请看 {link}。",
@@ -370,5 +371,6 @@
   "bugs.noVideo": "无视频",
   "bugs.videoNote": "视频通过 YouTube 的隐私增强模式播放，在你点击“观看”之前，不会从 YouTube 加载任何内容。",
   "bugs.link": "此 Bug 的链接",
-  "bugs.notFound": "列表中没有这个 Bug。"
+  "bugs.notFound": "列表中没有这个 Bug。",
+  "privacy.updated": "最后更新：{date}"
 }

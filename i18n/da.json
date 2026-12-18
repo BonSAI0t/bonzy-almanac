@@ -25,6 +25,7 @@
   "nav.bugs": "Fejl",
   "nav.credits": "Tak til",
   "nav.suggest": "Forslag",
+  "nav.privacy": "Privatliv",
   "footer.aiHtml": "<b>AI-oplysning:</b> denne side er lavet med Claude (Anthropic). Claude skrev parseren, der trækker opskriftsdata ud af spillets script- og oversættelsesfiler, og sidens kode, ud fra BonSAI0ts instrukser og rettelser. Dataene kommer direkte fra spilfilerne. Forskningsreglerne kommer fra spillets egen kode, men kode kan læses forkert og ændrer sig mellem opdateringer, og startfærdighederne er vores egen beregning, så tjek det i spillet, før du stoler på det.",
   "footer.translate": "Spilnavne kommer fra spillets egne oversættelser. Resten af siden er maskinoversat af Claude, så nogle formuleringer kan være lidt skæve.",
   "footer.made": "Lavet af BonSAI0t. Se streams på {link}.",
@@ -370,5 +371,6 @@
   "bugs.noVideo": "Ingen video",
   "bugs.videoNote": "Videoerne afspilles fra YouTube i udvidet privatlivstilstand, og intet hentes fra YouTube, før du trykker på Se.",
   "bugs.link": "Link til denne fejl",
-  "bugs.notFound": "Den fejl er ikke på listen."
+  "bugs.notFound": "Den fejl er ikke på listen.",
+  "privacy.updated": "Sidst opdateret {date}"
 }

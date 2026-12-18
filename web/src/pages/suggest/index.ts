@@ -21,7 +21,7 @@ export function suggestPage(): Page {
     mount(root: HTMLElement, ctx: Ctx) {
       host = root;
       const { t, data, lang } = ctx;
-      const pages = (Object.entries(PAGE_LABELS) as [string, Key][]).filter(([id]) => id !== "path" && id !== "suggest");
+      const pages = (Object.entries(PAGE_LABELS) as [string, Key][]).filter(([id]) => id !== "path" && id !== "suggest" && id !== "privacy");
       setHtml(
         root,
         html`<h1>${t("nav.suggest")}</h1>

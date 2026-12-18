@@ -25,6 +25,7 @@
   "nav.bugs": "Hatalar",
   "nav.credits": "Teşekkürler",
   "nav.suggest": "Öneriler",
+  "nav.privacy": "Gizlilik",
   "footer.aiHtml": "<b>Yapay zekâ bildirimi:</b> bu sayfa Claude (Anthropic) ile yapıldı. Oyunun betik ve çeviri dosyalarından tarif verilerini çıkaran ayrıştırıcıyı ve sayfa kodunu BonSAI0t'un istekleri ve düzeltmeleriyle Claude yazdı. Veriler doğrudan oyun dosyalarından geliyor. Araştırma kuralları oyunun kendi kodundan geliyor, ama kod yanlış okunabilir ve güncellemeler arasında değişir; başlangıç beceri seviyeleri de bizim hesabımız, bu yüzden güvenmeden önce oyunda kontrol et.",
   "footer.translate": "Oyun içi adlar oyunun resmi çevirilerinden gelir. Sayfanın geri kalanı Claude tarafından makine çevirisiyle çevrildi, bu yüzden bazı ifadeler tuhaf olabilir.",
   "footer.made": "BonSAI0t tarafından yapıldı. Yayınlar {link} adresinde.",
@@ -370,5 +371,6 @@
   "bugs.noVideo": "Video yok",
   "bugs.videoNote": "Videolar YouTube'un gelişmiş gizlilik modunda oynatılır ve sen İzle'ye basana kadar YouTube'dan hiçbir şey yüklenmez.",
   "bugs.link": "Bu hatanın bağlantısı",
-  "bugs.notFound": "Bu hata listede yok."
+  "bugs.notFound": "Bu hata listede yok.",
+  "privacy.updated": "Son güncelleme: {date}"
 }
