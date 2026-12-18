@@ -354,6 +354,7 @@
   "bugs.firstSeen": "Впервые замечен в сборке {build}",
   "bugs.approved": "Одобрен {date}",
   "bugs.report": "Официальный отчёт",
+  "bugs.fix": "Исправление от сообщества (мод)",
   "bugs.issue": "Предложение #{n} на GitHub",
   "bugs.checks": "Проверки по патчам",
   "bugs.build": "Сборка",

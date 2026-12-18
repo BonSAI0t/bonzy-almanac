@@ -354,6 +354,7 @@
   "bugs.firstSeen": "Først set i build {build}",
   "bugs.approved": "Godkendt {date}",
   "bugs.report": "Officiel rapport",
+  "bugs.fix": "Rettelse fra fællesskabet (mod)",
   "bugs.issue": "Forslag #{n} på GitHub",
   "bugs.checks": "Tjek ved opdateringer",
   "bugs.build": "Build",

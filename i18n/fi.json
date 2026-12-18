@@ -354,6 +354,7 @@
   "bugs.firstSeen": "Nähty ensin koontiversiossa {build}",
   "bugs.approved": "Hyväksytty {date}",
   "bugs.report": "Virallinen raportti",
+  "bugs.fix": "Yhteisön korjaus (modi)",
   "bugs.issue": "Ehdotus #{n} GitHubissa",
   "bugs.checks": "Päivitystarkistukset",
   "bugs.build": "Koontiversio",

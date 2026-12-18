@@ -354,6 +354,7 @@
   "bugs.firstSeen": "Visto per la prima volta nella versione {build}",
   "bugs.approved": "Approvato il {date}",
   "bugs.report": "Segnalazione ufficiale",
+  "bugs.fix": "Correzione della community (mod)",
   "bugs.issue": "Suggerimento #{n} su GitHub",
   "bugs.checks": "Controlli per patch",
   "bugs.build": "Versione",

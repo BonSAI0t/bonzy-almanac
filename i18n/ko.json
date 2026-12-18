@@ -354,6 +354,7 @@
   "bugs.firstSeen": "처음 발견: 빌드 {build}",
   "bugs.approved": "승인일: {date}",
   "bugs.report": "공식 보고",
+  "bugs.fix": "커뮤니티 수정 (모드)",
   "bugs.issue": "GitHub 제안 #{n}",
   "bugs.checks": "패치별 확인",
   "bugs.build": "빌드",

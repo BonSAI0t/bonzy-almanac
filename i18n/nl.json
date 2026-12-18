@@ -354,6 +354,7 @@
   "bugs.firstSeen": "Voor het eerst gezien in build {build}",
   "bugs.approved": "Goedgekeurd op {date}",
   "bugs.report": "Officieel rapport",
+  "bugs.fix": "Communityfix (mod)",
   "bugs.issue": "Suggestie #{n} op GitHub",
   "bugs.checks": "Controles per patch",
   "bugs.build": "Build",

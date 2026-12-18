@@ -354,6 +354,7 @@
   "bugs.firstSeen": "Először látva: {build} verzió",
   "bugs.approved": "Jóváhagyva: {date}",
   "bugs.report": "Hivatalos jelentés",
+  "bugs.fix": "Közösségi javítás (mod)",
   "bugs.issue": "#{n} javaslat a GitHubon",
   "bugs.checks": "Ellenőrzések javításonként",
   "bugs.build": "Verzió",

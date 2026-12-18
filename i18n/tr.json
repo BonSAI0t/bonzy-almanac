@@ -354,6 +354,7 @@
   "bugs.firstSeen": "İlk görüldüğü sürüm: {build}",
   "bugs.approved": "Onay tarihi: {date}",
   "bugs.report": "Resmi rapor",
+  "bugs.fix": "Topluluk düzeltmesi (mod)",
   "bugs.issue": "GitHub'daki #{n} numaralı öneri",
   "bugs.checks": "Yama kontrolleri",
   "bugs.build": "Sürüm",

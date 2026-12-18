@@ -354,6 +354,7 @@
   "bugs.firstSeen": "Poprvé viděno v sestavení {build}",
   "bugs.approved": "Schváleno {date}",
   "bugs.report": "Oficiální hlášení",
+  "bugs.fix": "Komunitní oprava (mod)",
   "bugs.issue": "Návrh #{n} na GitHubu",
   "bugs.checks": "Kontroly po patchích",
   "bugs.build": "Sestavení",

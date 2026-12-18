@@ -354,6 +354,7 @@
   "bugs.firstSeen": "Vist per primer cop a la versió {build}",
   "bugs.approved": "Aprovat el {date}",
   "bugs.report": "Informe oficial",
+  "bugs.fix": "Solució de la comunitat (mod)",
   "bugs.issue": "Suggeriment #{n} a GitHub",
   "bugs.checks": "Comprovacions per pedaç",
   "bugs.build": "Versió",

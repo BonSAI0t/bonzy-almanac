@@ -354,6 +354,7 @@
   "bugs.firstSeen": "首次出現於版本 {build}",
   "bugs.approved": "核准於 {date}",
   "bugs.report": "官方回報",
+  "bugs.fix": "社群修正（模組）",
   "bugs.issue": "GitHub 上的建議 #{n}",
   "bugs.checks": "更新檢查",
   "bugs.build": "版本",

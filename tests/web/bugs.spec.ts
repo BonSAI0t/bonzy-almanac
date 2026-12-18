@@ -14,7 +14,7 @@ const FIXTURE = {
   votes_api: API,
   bugs: [
     {
-      id: "door-glitch", approved_at: "2026-12-10", first_seen: "42.22.2", report: "https://example.com/report/1", issue: 7,
+      id: "door-glitch", approved_at: "2026-12-10", first_seen: "42.22.2", report: "https://example.com/report/1", fix: "https://example.com/mod/2", issue: 7,
       title: L("Doors open through walls"), what: L("A door can be opened from the wrong side."), steps: [L("Stand behind a wall."), L("Press E.")],
       checks: [
         { game_build: "42.22.2", checked_at: "2026-12-11", result: "present", video: "AAAAAAAAAAA" },
@@ -22,12 +22,12 @@ const FIXTURE = {
       ],
     },
     {
-      id: "fridge-cold", approved_at: "2026-12-16", first_seen: "42.23.0", report: null, issue: null,
+      id: "fridge-cold", approved_at: "2026-12-16", first_seen: "42.23.0", report: null, fix: null, issue: null,
       title: L("Fridges stay cold without power"), what: L("Food keeps after the power goes out."), steps: [],
       checks: [],
     },
     {
-      id: "old-fixed", approved_at: "2026-12-01", first_seen: "42.21.0", report: null, issue: null,
+      id: "old-fixed", approved_at: "2026-12-01", first_seen: "42.21.0", report: null, fix: null, issue: null,
       title: L("Old fixed bug"), what: L("It was fixed."), steps: [],
       checks: [
         { game_build: "42.22.2", checked_at: "2026-12-02", result: "present", video: null },
@@ -173,7 +173,9 @@ test("a link to one bug opens it highlighted, a fixed one included; an unknown o
   await expect(page.locator("#bugnotfound")).toBeVisible();
   // Links to the official report and the GitHub suggestion.
   await expect(page.locator("#bug-door-glitch .bugmeta a").first()).toHaveAttribute("href", "https://example.com/report/1");
-  await expect(page.locator("#bug-door-glitch .bugmeta a").nth(1)).toHaveAttribute("href", "https://github.com/BonSAI0t/bonzy-almanac/issues/7");
+  await expect(page.locator("#bug-door-glitch .bugmeta a").nth(1)).toHaveAttribute("href", "https://example.com/mod/2");
+  await expect(page.locator("#bug-door-glitch .bugmeta a").nth(1)).toHaveText(en["bugs.fix"]!);
+  await expect(page.locator("#bug-door-glitch .bugmeta a").nth(2)).toHaveAttribute("href", "https://github.com/BonSAI0t/bonzy-almanac/issues/7");
   noErrors();
 });
 

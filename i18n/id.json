@@ -354,6 +354,7 @@
   "bugs.firstSeen": "Pertama terlihat di versi {build}",
   "bugs.approved": "Disetujui {date}",
   "bugs.report": "Laporan resmi",
+  "bugs.fix": "Perbaikan komunitas (mod)",
   "bugs.issue": "Saran #{n} di GitHub",
   "bugs.checks": "Pemeriksaan per patch",
   "bugs.build": "Versi",

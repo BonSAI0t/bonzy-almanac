@@ -9,7 +9,7 @@ const good = () => ({
   votes_api: "https://bonzy-almanac-votes.example.workers.dev",
   bugs: [
     {
-      id: "door-glitch", approved_at: "2026-12-10", first_seen: "42.22.2", report: "https://example.com/1", issue: 7,
+      id: "door-glitch", approved_at: "2026-12-10", first_seen: "42.22.2", report: "https://example.com/1", fix: "https://example.com/mod", issue: 7,
       title: T, what: T, steps: [T],
       checks: [{ game_build: "42.23.0", checked_at: "2026-12-18", result: "present", video: "AAAAAAAAAAA" }],
     },
@@ -36,6 +36,7 @@ test("each kind of mistake is caught", () => {
     [(d) => (d.bugs[0].first_seen = "B42"), /first_seen/],
     [(d) => (d.bugs[0].report = "javascript:alert(1)"), /report/],
     [(d) => (d.bugs[0].issue = 0), /issue/],
+    [(d) => (d.bugs[0].fix = "ftp://x"), /fix/],
     [(d) => (d.bugs[0].title = { de: "x" }), /title/],
     [(d) => (d.bugs[0].steps = ["plain"]), /steps/],
     [(d) => delete d.bugs[0].what, /"what" is missing/],

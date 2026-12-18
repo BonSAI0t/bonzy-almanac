@@ -16,6 +16,8 @@ export type Bug = {
   approved_at: string;
   first_seen: string;
   report: string | null;
+  /** A community mod or workaround that fixes it, credited with a link. */
+  fix: string | null;
   issue: number | null;
   title: Localized;
   what: Localized;
@@ -91,6 +93,7 @@ export function bugsPage(): Page {
         <span>${c.t("bugs.firstSeen", { build: bug.first_seen })}</span>
         <span>${c.t("bugs.approved", { date: formatDate(bug.approved_at, c.lang.html) })}</span>
         ${bug.report ? html`<a href="${bug.report}" target="_blank" rel="noopener">${c.t("bugs.report")}</a>` : null}
+        ${bug.fix ? html`<a href="${bug.fix}" target="_blank" rel="noopener">${c.t("bugs.fix")}</a>` : null}
         ${bug.issue ? html`<a href="${`${config.repoUrl}/issues/${bug.issue}`}" target="_blank" rel="noopener">${c.t("bugs.issue", { n: bug.issue })}</a>` : null}
       </p>
       ${checks.length

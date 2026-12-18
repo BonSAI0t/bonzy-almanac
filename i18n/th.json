@@ -354,6 +354,7 @@
   "bugs.firstSeen": "พบครั้งแรกในเวอร์ชัน {build}",
   "bugs.approved": "อนุมัติเมื่อ {date}",
   "bugs.report": "รายงานทางการ",
+  "bugs.fix": "การแก้ไขจากชุมชน (ม็อด)",
   "bugs.issue": "ข้อเสนอแนะ #{n} บน GitHub",
   "bugs.checks": "การตรวจแต่ละแพตช์",
   "bugs.build": "เวอร์ชัน",

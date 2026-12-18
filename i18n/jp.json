@@ -354,6 +354,7 @@
   "bugs.firstSeen": "初確認: ビルド {build}",
   "bugs.approved": "承認日: {date}",
   "bugs.report": "公式レポート",
+  "bugs.fix": "コミュニティの修正（MOD）",
   "bugs.issue": "GitHub の提案 #{n}",
   "bugs.checks": "パッチごとの確認",
   "bugs.build": "ビルド",

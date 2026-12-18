@@ -354,6 +354,7 @@
   "bugs.firstSeen": "Văzut prima dată în versiunea {build}",
   "bugs.approved": "Aprobat pe {date}",
   "bugs.report": "Raport oficial",
+  "bugs.fix": "Remediere de la comunitate (mod)",
   "bugs.issue": "Sugestia #{n} pe GitHub",
   "bugs.checks": "Verificări la fiecare patch",
   "bugs.build": "Versiune",

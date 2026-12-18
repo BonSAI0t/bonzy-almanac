@@ -354,6 +354,7 @@
   "bugs.firstSeen": "首次出现于版本 {build}",
   "bugs.approved": "批准于 {date}",
   "bugs.report": "官方报告",
+  "bugs.fix": "社区修复（模组）",
   "bugs.issue": "GitHub 上的建议 #{n}",
   "bugs.checks": "更新检查",
   "bugs.build": "版本",
