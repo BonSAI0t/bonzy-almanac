@@ -61,6 +61,11 @@ test("a line is drawn for every need, and none on a phone", async ({ page }) => 
   await expectNoOverflow(page);
 });
 
+// Notes rewritten after the 42.23.0 check (TESTING.md): the page shows the corrected text, not v1's.
+const CONTENT = JSON.parse(readFileSync("content/metal.json", "utf8")) as { nodes: { id: string; note: Record<string, string> }[] };
+const CORRECTED = new Set(["maint", "tongs0", "sfurnace"]);
+const noteOf = (id: string, v1: string): string => (CORRECTED.has(id) ? (CONTENT.nodes.find((n) => n.id === id)?.note["en"] ?? v1) : v1);
+
 for (const id of ["nails", "castanvil", "aforge", "maint", "bs1"]) {
   test(`hovering and opening "${id}" lights v1's steps and shows v1's details`, async ({ page }) => {
     const want = step(id);
@@ -78,7 +83,7 @@ for (const id of ["nails", "castanvil", "aforge", "maint", "bs1"]) {
     const box = page.locator(".popup.open");
     await expect(box).toHaveAttribute("role", "dialog");
     await expect(box.locator("h3").first()).toHaveText(want.title);
-    for (const text of [want.note, want.loot, want.chg]) if (text) await expect(box).toContainText(text);
+    for (const text of [want.note && noteOf(id, want.note), want.loot, want.chg]) if (text) await expect(box).toContainText(text);
     await expect(box.locator(".needs a")).toHaveText(want.needs.map((n) => step(n).title));
     await expect(box.locator(".unlocks a")).toHaveText(want.unlocks.map((n) => step(n).title));
     expect(await box.locator(".r").evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.recipe))).toEqual(want.recipes);
