@@ -303,10 +303,13 @@ test("a dot opens a popup over the page with the trap's photo, linked to the ful
   // the photo fits on screen with the popup's text, at a laptop size and on a phone
   for (const [width, height] of [[1200, 800], [420, 900]] as const) {
     await page.setViewportSize({ width, height });
-    const box = (await pop.boundingBox())!;
-    expect(box.y).toBeGreaterThanOrEqual(0);
-    expect(box.y + box.height).toBeLessThanOrEqual(height);
-    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    // The popup slides 2% into place as it opens; measure once it has settled.
+    await expect(async () => {
+      const box = (await pop.boundingBox())!;
+      expect(box.y).toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height).toBeLessThanOrEqual(height);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+    }).toPass({ timeout: 3000 });
   }
   await pop.locator(".xclose").click();
   await expect(page.locator(".popup.open")).toHaveCount(0);
