@@ -18,12 +18,10 @@ const en = strings("en");
 // Where v2 lists more than v1, and why (TESTING.md, Allowed differences). Everything v1 lists is still listed.
 const MORE: Record<string, number> = {
   '{"via":"research"}': 343, // research from mapper outputs, which v1 dropped
-  '{"via":"grant"}': 309, // a grant of a recipe also grants its variants (MetaRecipe); v1 compared the names case-sensitively
   '{"q":"steel bar"}': 37, // recipes whose mapper outputs are steel bars
   '{"q":"Park Ranger"}': 6, // a mapper output
 };
-// v1's three "no listed route" recipes are variants of recipes the Tailor starts with.
-const FEWER: Record<string, number> = { '{"via":"none"}': 0 };
+const FEWER: Record<string, number> = {};
 
 async function setFilters(page: Page, f: Filters): Promise<void> {
   await page.locator("#q").fill(f.q ?? "");

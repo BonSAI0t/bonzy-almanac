@@ -27,9 +27,6 @@ async function make(page: Page, build: Fixture["build"]): Promise<void> {
   for (const trait of build.traits) await page.locator(`input[data-t="${trait}"]`).check();
 }
 
-// A grant of a recipe also covers its variants (MetaRecipe); v1 compared those names case-sensitively and
-// missed them (TESTING.md). They move from "auto-learned" or nowhere to "known from the start".
-const VARIANTS_ALSO_KNOWN: Record<string, number> = { "ZTH Blacksmith": 7 };
 // v1 let Inventive lower an auto-learn level of 1 to 0; parser/rules.py never goes below 1 (DATA.md, Research rule;
 // unverified in game either way). Long Crude Blade needs Small Blade 1 and this build has 0.
 const NOT_AUTO_AT_ZERO: Record<string, string[]> = { "ZTH Blacksmith": ["Forge_Long_Crude_Blade"] };
@@ -48,9 +45,7 @@ for (const expected of V1) {
     expect(levels).toEqual(expected.levels);
 
     const known = await ids(page, "known");
-    const extra = VARIANTS_ALSO_KNOWN[expected.build.name] ?? 0;
-    expect(expected.known.filter((id) => !known.includes(id))).toEqual([]);
-    expect(known.length).toBe(expected.known.length + extra);
+    expect(known).toEqual([...expected.known].sort());
     await expect(page.locator("#bout .known h2 small")).toHaveText(`${known.length} recipes granted by your occupation and traits`);
     const auto = await ids(page, "auto");
     const notAuto = NOT_AUTO_AT_ZERO[expected.build.name] ?? [];

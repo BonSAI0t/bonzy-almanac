@@ -44,19 +44,16 @@ export function indexes(core: Core): Indexes {
     if (!list) map.set(key, [value]);
     else if (!list.includes(value)) list.push(value);
   };
-  const byMeta = new Map<string, string[]>();
   for (const [id, recipe] of Object.entries(core.recipes)) {
     for (const item of recipeOutputItems(recipe)) add(madeBy, item, id);
     for (const input of recipe.inputs) for (const item of inputItems(core, input)) add(usedIn, item, id);
     for (const item of recipe.literature) add(readTeaches, item, id);
-    if (recipe.meta) add(byMeta, recipe.meta.toLowerCase(), id);
   }
   const grant = (key: string, recipes: readonly string[]): void => {
-    for (const granted of recipes) {
-      if (core.recipes[granted]) add(grantedBy, granted, key);
-      // A grant can name a group of recipes (MetaRecipe), with or without "base:".
-      for (const id of byMeta.get(granted.replace(/^base:/, "").toLowerCase()) ?? []) add(grantedBy, id, key);
-    }
+    // The game adds the granted names to the known list as written and compares them exactly with a recipe's
+    // name or its raw MetaRecipe ("base:makewoodarmor"; IsoGameCharacter.isRecipeKnown), so a grant never
+    // covers a recipe's variants: no granted name is ever spelled like a MetaRecipe.
+    for (const granted of recipes) if (core.recipes[granted]) add(grantedBy, granted, key);
   };
   for (const [id, prof] of Object.entries(core.profs)) grant(`prof:${id}`, prof.recipes);
   for (const [id, trait] of Object.entries(core.traits)) grant(`trait:${id}`, trait.recipes);
