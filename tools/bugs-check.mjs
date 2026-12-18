@@ -34,7 +34,7 @@ export function checkBugs(doc) {
   doc.bugs.forEach((bug, i) => {
     const where = `bugs[${i}]${bug && typeof bug.id === "string" ? ` (${bug.id})` : ""}`;
     if (!bug || typeof bug !== "object") return errors.push(`${where}: not an object`);
-    keysOnly(bug, ["id", "approved_at", "first_seen", "report", "fix", "issue", "title", "what", "steps", "checks"], where, errors);
+    keysOnly(bug, ["id", "approved_at", "first_seen", "report", "fix", "image", "issue", "title", "what", "steps", "checks"], where, errors);
     if (typeof bug.id !== "string" || !ID.test(bug.id)) errors.push(`${where}: id must be lowercase letters, digits and dashes`);
     else if (seen.has(bug.id)) errors.push(`${where}: id is used twice`);
     else seen.add(bug.id);
@@ -42,6 +42,7 @@ export function checkBugs(doc) {
     if (typeof bug.first_seen !== "string" || !BUILD.test(bug.first_seen)) errors.push(`${where}: first_seen is not a game build`);
     if (bug.report !== null && !isHttps(bug.report)) errors.push(`${where}: report must be null or an https address`);
     if (bug.fix !== null && !isHttps(bug.fix)) errors.push(`${where}: fix must be null or an https address`);
+    if (typeof bug.image !== "boolean") errors.push(`${where}: image must be true or false`);
     if (bug.issue !== null && !(Number.isInteger(bug.issue) && bug.issue > 0)) errors.push(`${where}: issue must be null or an issue number`);
     if (!isText(bug.title)) errors.push(`${where}: title needs an English text`);
     if (!isText(bug.what)) errors.push(`${where}: what needs an English text`);

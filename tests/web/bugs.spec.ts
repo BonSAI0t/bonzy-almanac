@@ -14,7 +14,7 @@ const FIXTURE = {
   votes_api: API,
   bugs: [
     {
-      id: "door-glitch", approved_at: "2026-12-10", first_seen: "42.22.2", report: "https://example.com/report/1", fix: "https://example.com/mod/2", issue: 7,
+      id: "door-glitch", approved_at: "2026-12-10", first_seen: "42.22.2", report: "https://example.com/report/1", fix: "https://example.com/mod/2", image: true, issue: 7,
       title: L("Doors open through walls"), what: L("A door can be opened from the wrong side."), steps: [L("Stand behind a wall."), L("Press E.")],
       checks: [
         { game_build: "42.22.2", checked_at: "2026-12-11", result: "present", video: "AAAAAAAAAAA" },
@@ -22,12 +22,12 @@ const FIXTURE = {
       ],
     },
     {
-      id: "fridge-cold", approved_at: "2026-12-16", first_seen: "42.23.0", report: null, fix: null, issue: null,
+      id: "fridge-cold", approved_at: "2026-12-16", first_seen: "42.23.0", report: null, fix: null, image: false, issue: null,
       title: L("Fridges stay cold without power"), what: L("Food keeps after the power goes out."), steps: [],
       checks: [],
     },
     {
-      id: "old-fixed", approved_at: "2026-12-01", first_seen: "42.21.0", report: null, fix: null, issue: null,
+      id: "old-fixed", approved_at: "2026-12-01", first_seen: "42.21.0", report: null, fix: null, image: false, issue: null,
       title: L("Old fixed bug"), what: L("It was fixed."), steps: [],
       checks: [
         { game_build: "42.22.2", checked_at: "2026-12-02", result: "present", video: null },
@@ -93,12 +93,12 @@ test("bugs sort by votes, fixed bugs are hidden until asked for, and the order c
   await expect(titles(page)).toHaveText(["Fridges stay cold without power", "Doors open through walls"]);
   await expect(page.locator("#bug-fridge-cold .votecount")).toHaveText("5");
   await expect(page.locator("#bug-door-glitch .bugstate").first()).toHaveText("Still there in 42.23.0");
-  await expect(page.locator("#bug-fridge-cold header .bugstate")).toHaveText(en["bugs.unchecked"]!);
+  await expect(page.locator("#bug-fridge-cold .bugrow .bugstate")).toHaveText(en["bugs.unchecked"]!);
   await expect(page.locator("#bugfixedlabel")).toHaveText("Show fixed bugs (1)");
   // Fixed bugs: shown on request, with no vote button.
   await page.locator("#bugfixed").check();
   await expect(titles(page)).toHaveCount(3);
-  await expect(page.locator("#bug-old-fixed header .bugstate")).toHaveText("Fixed in 42.23.0");
+  await expect(page.locator("#bug-old-fixed .bugrow .bugstate")).toHaveText("Fixed in 42.23.0");
   await expect(page.locator("#bug-old-fixed [data-vote]")).toHaveCount(0);
   // Newest first, kept after a reload.
   await page.locator("#bugsort").selectOption("new");
@@ -146,6 +146,7 @@ test("a video loads from YouTube's privacy-enhanced address only after Watch is 
   const asked: string[] = [];
   page.on("request", (r) => (r.url().includes("youtube") ? asked.push(r.url()) : null));
   await open(page, { lang: "en", hash: "#bugs" });
+  await page.locator("#bug-door-glitch .bugtoggle").click();
   const rows = page.locator("#bug-door-glitch .bugchecks tbody tr");
   await expect(rows).toHaveCount(2);
   await expect(rows.first().locator("td").first()).toHaveText("42.23.0");
@@ -166,8 +167,10 @@ test("a link to one bug opens it highlighted, a fixed one included; an unknown o
   await expect(page.locator("#bug-old-fixed")).toBeFocused();
   await expect(page.locator("#bugfixed")).not.toBeChecked();
   // The title links to the bug itself.
-  await expect(page.locator("#bug-door-glitch h2 a")).toHaveAttribute("href", "#bug:door-glitch");
-  await page.locator("#bug-door-glitch h2 a").click();
+  // Each open bug has a link to itself.
+  await page.locator("#bug-door-glitch .bugtoggle").click();
+  await expect(page.locator("#bug-door-glitch .buglink")).toHaveAttribute("href", "#bug:door-glitch");
+  await page.locator("#bug-door-glitch .buglink").click();
   await expect(page.locator("#bug-door-glitch")).toHaveClass(/hl/);
   await expect(page.locator("#bug-old-fixed")).toHaveCount(0);
   await page.goto("./#bug:nope");
@@ -178,6 +181,38 @@ test("a link to one bug opens it highlighted, a fixed one included; an unknown o
   await expect(page.locator("#bug-door-glitch .bugmeta a").nth(1)).toHaveText(en["bugs.fix"]!);
   await expect(page.locator("#bug-door-glitch .bugmeta a").nth(2)).toHaveAttribute("href", "https://github.com/BonSAI0t/bonzy-almanac/issues/7");
   noErrors();
+});
+
+test("each bug is one row with its still or a ?, and opens and closes in place", async ({ page }) => {
+  const noErrors = watchErrors(page);
+  await stub(page, { counts: { "door-glitch": 3 }, mine: [], posts: [] });
+  await open(page, { lang: "en", hash: "#bugs" });
+  const door = page.locator("#bug-door-glitch");
+  // Closed: the row only, about one line high.
+  await expect(door.locator(".bugbody")).toBeHidden();
+  await expect(door.locator(".bugtoggle")).toHaveAttribute("aria-expanded", "false");
+  const box = await door.boundingBox();
+  expect(box!.height).toBeLessThan(80);
+  await expect(door.locator(".bugthumb img")).toHaveAttribute("src", "https://bonsai0t.github.io/bonzy-almanac-static/bugs/door-glitch.jpg");
+  await expect(page.locator("#bug-fridge-cold .bugthumb")).toHaveText("?");
+  // The title or the picture opens it; voting doesn't.
+  await door.locator("[data-vote]").click();
+  await expect(door.locator(".bugbody")).toBeHidden();
+  await door.locator(".bugthumb").click();
+  await expect(door.locator(".bugbody")).toBeVisible();
+  await expect(door.locator(".bugtoggle")).toHaveAttribute("aria-expanded", "true");
+  await expect(door.locator(".what")).toHaveText("A door can be opened from the wrong side.");
+  await door.locator(".bugtoggle").click();
+  await expect(door.locator(".bugbody")).toBeHidden();
+  noErrors();
+});
+
+test("a still that doesn't load becomes a ?", async ({ page }) => {
+  await stub(page, { counts: {}, mine: [], posts: [] });
+  await open(page, { lang: "en", hash: "#items" });
+  await page.route("https://bonsai0t.github.io/bonzy-almanac-static/bugs/**", (route) => route.abort());
+  await page.evaluate(() => (window.location.hash = "#bugs"));
+  await expect(page.locator("#bug-door-glitch .bugthumb")).toHaveText("?");
 });
 
 test("a list that can't be loaded says so", async ({ page }) => {
@@ -197,6 +232,9 @@ for (const code of CODES) {
       await expect(page.locator("#page h1")).toHaveText(s["bugs.title"]!);
       await expect(page.locator(".bugwarn strong")).toHaveText(s["bugs.warnTitle"]!);
       await expect(titles(page)).toHaveCount(2);
+      // The second width keeps the page (only the hash is the same), so the bug may already be open.
+      const toggle = page.locator("#bug-door-glitch .bugtoggle");
+      if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
       await page.locator("#bug-door-glitch [data-video]").first().click();
       await expect(page.locator("#bug-door-glitch iframe")).toBeVisible();
       await expectNoOverflow(page);

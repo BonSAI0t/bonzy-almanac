@@ -7,6 +7,7 @@
       "first_seen": "42.22.2",
       "report": null,
       "fix": null,
+      "image": false,
       "issue": null,
       "title": {
         "en": "Debug mode: Left Ctrl plus a letter key crashes a single-player game",
@@ -211,6 +212,7 @@
       "first_seen": "42.23.0",
       "report": null,
       "fix": null,
+      "image": false,
       "issue": null,
       "title": {
         "en": "Test bug",
@@ -281,6 +283,7 @@
       "first_seen": "42.23.0",
       "report": null,
       "fix": "https://steamcommunity.com/sharedfiles/filedetails/?id=3832274571",
+      "image": false,
       "issue": null,
       "title": {
         "en": "Ground targets are outlined even when a ground attack would miss",
@@ -472,6 +475,7 @@
       "first_seen": "42.23.0",
       "report": null,
       "fix": null,
+      "image": false,
       "issue": null,
       "title": {
         "en": "Controller aim snaps to straight up, down, left or right",

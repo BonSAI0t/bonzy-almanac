@@ -6,14 +6,30 @@
 .bugbar label { display: inline-flex; align-items: center; gap: 6px; }
 .bugbar select { font: inherit; width: auto; }
 .bugbar input[type=checkbox] { margin: 0; width: auto; }
-.buglist { display: grid; gap: 10px; max-width: 760px; }
-.bug { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--gap-3) 14px; display: grid; gap: 6px; min-width: 0; scroll-margin-top: var(--gap-3); }
+.buglist { display: grid; gap: 6px; max-width: 760px; }
+.bug { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px 8px 8px; min-width: 0; scroll-margin-top: var(--gap-3); }
 .bug.hl { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 .bug.isfixed { opacity: .85; }
-.bug header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--gap-3); }
-.bug h2 { font-size: 1.15rem; margin: 0; flex: 1 1 16em; min-width: 0; overflow-wrap: anywhere; }
-.bug h2 a { color: inherit; text-decoration: none; }
-.bug h2 a:hover { text-decoration: underline; }
+/* One row per bug: still (or "?"), title, status, vote. The rest opens below it. */
+.bugrow { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto auto; grid-template-areas: "thumb title state vote"; align-items: center; gap: 6px var(--gap-3); }
+.bugrow .bugthumb { grid-area: thumb; }
+.bugrow h2 { grid-area: title; }
+.bugrow .bugstate { grid-area: state; }
+.bugrow .vote { grid-area: vote; }
+@media (max-width: 620px) {
+  .bugrow { grid-template-columns: 48px auto minmax(0, 1fr); grid-template-areas: "thumb title title" "thumb state vote"; row-gap: 4px; }
+  .bugrow .bugstate, .bugrow .vote { justify-self: start; }
+}
+.bugthumb { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 4px; overflow: hidden; background: var(--chip); color: var(--muted); display: grid; place-items: center; font: 700 1.5rem var(--display); cursor: pointer; }
+.bugthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bug h2 { font-size: 1.15rem; margin: 0; min-width: 0; }
+.bugtoggle { all: unset; cursor: pointer; display: block; overflow-wrap: anywhere; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; }
+.bugtoggle::after { content: "▸"; margin-left: 8px; color: var(--muted); }
+.bug.open .bugtoggle::after { content: "▾"; }
+.bugtoggle:hover { text-decoration: underline; }
+.bugtoggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.bugbody { display: grid; gap: 6px; padding: 8px 0 4px 60px; }
+@media (max-width: 620px) { .bugbody { padding-left: 4px; } }
 .bug h3 { font-size: .95rem; margin: 4px 0 0; }
 .bug .what { margin: 0; font-size: 14px; }
 .bug .steps { margin: 0; padding-left: 22px; font-size: 13.5px; }

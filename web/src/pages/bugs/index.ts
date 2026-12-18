@@ -18,6 +18,8 @@ export type Bug = {
   report: string | null;
   /** A community mod or workaround that fixes it, credited with a link. */
   fix: string | null;
+  /** A still of the bug in the static repo, <staticBase>bugs/<id>.jpg (a "?" shows without one). */
+  image: boolean;
   issue: number | null;
   title: Localized;
   what: Localized;
@@ -53,6 +55,8 @@ export function bugsPage(): Page {
   let votes: Votes | null = null;
   let votesDown = false;
   let focusId: string | null = null;
+  /** Bugs opened by the visitor; the rest show as one row each. */
+  const expanded = new Set<string>();
   let alive = 0;
 
   const statusHtml = (bug: Bug): Raw => {
@@ -78,12 +82,17 @@ export function bugsPage(): Page {
     const code = c.lang.code;
     const title = localized(bug.title, code);
     const checks = checksNewest(bug);
-    return html`<article class="bug${isFixed(bug) ? " isfixed" : ""}" id="bug-${bug.id}" data-bug="${bug.id}" tabindex="-1">
-      <header>
-        <h2><a href="#bug:${encodeURIComponent(bug.id)}" title="${c.t("bugs.link")}">${title}</a></h2>
+    const open = expanded.has(bug.id) || bug.id === focusId;
+    return html`<article class="bug${isFixed(bug) ? " isfixed" : ""}${open ? " open" : ""}" id="bug-${bug.id}" data-bug="${bug.id}" tabindex="-1">
+      <div class="bugrow">
+        ${bug.image
+          ? html`<span class="bugthumb" data-toggle><img src="${`${config.staticBase}bugs/${bug.id}.jpg`}" alt="" loading="lazy" width="48" height="48"></span>`
+          : html`<span class="bugthumb none" data-toggle aria-hidden="true">?</span>`}
+        <h2><button type="button" class="bugtoggle" data-toggle aria-expanded="${open ? "true" : "false"}" aria-controls="bugbody-${bug.id}">${title}</button></h2>
         ${statusHtml(bug)}
         ${voteHtml(bug)}
-      </header>
+      </div>
+      <div class="bugbody" id="bugbody-${bug.id}" ${open ? "" : "hidden"}>
       <p class="what">${localized(bug.what, code)}</p>
       ${bug.steps.length
         ? html`<h3>${c.t("bugs.steps")}</h3>
@@ -95,6 +104,7 @@ export function bugsPage(): Page {
         ${bug.report ? html`<a href="${bug.report}" target="_blank" rel="noopener">${c.t("bugs.report")}</a>` : null}
         ${bug.fix ? html`<a href="${bug.fix}" target="_blank" rel="noopener">${c.t("bugs.fix")}</a>` : null}
         ${bug.issue ? html`<a href="${`${config.repoUrl}/issues/${bug.issue}`}" target="_blank" rel="noopener">${c.t("bugs.issue", { n: bug.issue })}</a>` : null}
+        <a class="buglink" href="#bug:${encodeURIComponent(bug.id)}">${c.t("bugs.link")}</a>
       </p>
       ${checks.length
         ? html`<h3>${c.t("bugs.checks")}</h3>
@@ -113,6 +123,7 @@ export function bugsPage(): Page {
             </table></div>`
         : null}
       <div class="bugplayer"></div>
+      </div>
     </article>`;
   };
 
@@ -248,12 +259,38 @@ export function bugsPage(): Page {
         c.store.set("bugfixed", (e.target as HTMLInputElement).checked);
         renderList();
       });
+      // A still that doesn't load becomes the "?" mark.
+      qs(root, "#buglist").addEventListener(
+        "error",
+        (e) => {
+          const img = e.target as HTMLElement;
+          const thumb = img.tagName === "IMG" ? img.closest(".bugthumb") : null;
+          if (!thumb) return;
+          thumb.classList.add("none");
+          thumb.setAttribute("aria-hidden", "true");
+          thumb.textContent = "?";
+        },
+        true,
+      );
       qs(root, "#buglist").addEventListener("click", (e) => {
         const target = e.target as HTMLElement;
         const voteBtn = target.closest<HTMLButtonElement>("[data-vote]");
         if (voteBtn) return void vote(voteBtn, voteBtn.dataset.vote ?? "");
         const watch = target.closest<HTMLButtonElement>("[data-video]");
-        if (watch) playVideo(watch);
+        if (watch) return playVideo(watch);
+        if (target.closest("[data-toggle]")) {
+          const card = target.closest<HTMLElement>(".bug");
+          const id = card?.dataset.bug;
+          if (!card || !id) return;
+          const open = !card.classList.contains("open");
+          if (open) expanded.add(id);
+          else expanded.delete(id);
+          card.classList.toggle("open", open);
+          card.querySelector(".bugtoggle")?.setAttribute("aria-expanded", open ? "true" : "false");
+          const body = card.querySelector<HTMLElement>(".bugbody");
+          if (body) body.hidden = !open;
+          if (!open) body?.querySelector(".bugplayer")?.replaceChildren();
+        }
       });
       focusId = route.view === "bug" ? route.id : null;
       void (async () => {
@@ -286,6 +323,7 @@ export function bugsPage(): Page {
       list = null;
       votes = null;
       votesDown = false;
+      expanded.clear();
     },
   };
 }
