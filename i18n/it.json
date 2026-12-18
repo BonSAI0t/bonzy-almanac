@@ -203,6 +203,8 @@
   "traps.mapHelp": "Mappa delle trappole. Trascina o usa le frecce per spostarti; usa la rotellina, il doppio clic o più e meno per lo zoom.",
   "traps.near": "Vicino a",
   "traps.nearPlace": "vicino a {x}",
+  "traps.photoAlt": "{x} nel gioco, al centro dell'immagine",
+  "traps.photoNote": "Immagine del punto nel gioco, con la trappola al centro. Le ombre sono disattivate perché si veda tutto il punto. Clicca per vederla a grandezza piena.",
   "metal.blockers": "Blocchi di progressione",
   "metal.scrollHint": "Scorri di lato per altre tappe →",
   "metal.details": "Dettagli",

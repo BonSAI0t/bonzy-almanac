@@ -203,6 +203,8 @@
   "traps.mapHelp": "Trap map. Drag or use the arrow keys to move; use the wheel, double-click or plus and minus to zoom.",
   "traps.near": "Near",
   "traps.nearPlace": "near {x}",
+  "traps.photoAlt": "{x} in the game, at the center of the picture",
+  "traps.photoNote": "In-game picture of the spot, with the trap in the middle. Shadows are switched off so the whole spot shows. Click it for the full size.",
   "metal.blockers": "Progression blockers",
   "metal.scrollHint": "Scroll sideways for more gates →",
   "metal.details": "Details",

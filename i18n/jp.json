@@ -203,6 +203,8 @@
   "traps.mapHelp": "罠マップ。ドラッグまたは矢印キーで移動し、ホイール、ダブルクリック、プラスとマイナスで拡大縮小します。",
   "traps.near": "近く",
   "traps.nearPlace": "{x} の近く",
+  "traps.photoAlt": "ゲーム内の{x}（画像の中央）",
+  "traps.photoNote": "その場所のゲーム内画像で、罠は中央にあります。場所全体が見えるよう影はオフにしています。クリックで原寸表示。",
   "metal.blockers": "進行の壁",
   "metal.scrollHint": "横にスクロールすると他のゲートがあります →",
   "metal.details": "詳細",

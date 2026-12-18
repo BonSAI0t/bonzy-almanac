@@ -203,6 +203,8 @@
   "traps.mapHelp": "Carte des pièges. Faites glisser ou utilisez les flèches pour vous déplacer ; la molette, un double-clic ou plus et moins pour zoomer.",
   "traps.near": "Près de",
   "traps.nearPlace": "près de {x}",
+  "traps.photoAlt": "{x} dans le jeu, au centre de l'image",
+  "traps.photoNote": "Image du lieu dans le jeu, avec le piège au centre. Les ombres sont désactivées pour que tout le lieu soit visible. Cliquez pour l'afficher en taille réelle.",
   "metal.blockers": "Points de blocage",
   "metal.scrollHint": "Faites défiler sur le côté pour d'autres étapes →",
   "metal.details": "Détails",

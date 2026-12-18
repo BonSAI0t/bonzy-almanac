@@ -203,6 +203,8 @@
   "traps.mapHelp": "Mapa de trampes. Arrossega o fes servir les fletxes per moure't; fes servir la roda, el doble clic o més i menys per fer zoom.",
   "traps.near": "A prop de",
   "traps.nearPlace": "a prop de {x}",
+  "traps.photoAlt": "{x} al joc, al centre de la imatge",
+  "traps.photoNote": "Imatge del lloc dins del joc, amb la trampa al centre. Les ombres estan desactivades perquè es vegi tot el lloc. Fes-hi clic per veure-la a mida completa.",
   "metal.blockers": "Bloquejos de progrés",
   "metal.scrollHint": "Desplaça't de costat per veure més etapes →",
   "metal.details": "Detalls",

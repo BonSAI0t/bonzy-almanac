@@ -251,10 +251,13 @@ interface Traps {
   scanned_at: string;                 // the day the lab ran the scan
   scan: string;                       // "sha256:…" of the scan CSV
   left_out: { basement: number; decoration: number };   // rows not published, by reason
+  photos: string | null;              // the game build of the lab's trap photos (always the scan's), or null when there are none
   traps: Trap[];                      // sorted by x, y, z, item; no duplicates
 }
-interface Trap { x: number; y: number; z: number; item: ItemId; }   // world square and floor; item is in core.json
+interface Trap { x: number; y: number; z: number; item: ItemId; photo: boolean; }   // world square and floor; item is in core.json; photo: the lab photographed it
 ```
+
+A trap's photo is at `<staticBase>traps/photos/<photos>/<x>_<y>_<z>.jpg` (1280×720 JPG, the trap at its center).
 
 ## data/icons.json
 

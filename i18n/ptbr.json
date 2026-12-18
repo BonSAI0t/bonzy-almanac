@@ -203,6 +203,8 @@
   "traps.mapHelp": "Mapa de armadilhas. Arraste ou use as setas para mover; use a roda, o clique duplo ou mais e menos para dar zoom.",
   "traps.near": "Perto de",
   "traps.nearPlace": "perto de {x}",
+  "traps.photoAlt": "{x} no jogo, no centro da imagem",
+  "traps.photoNote": "Imagem do local no jogo, com a armadilha no centro. As sombras estão desligadas para que todo o local apareça. Clique para ver em tamanho original.",
   "metal.blockers": "Bloqueios de progresso",
   "metal.scrollHint": "Role para o lado para ver mais etapas →",
   "metal.details": "Detalhes",

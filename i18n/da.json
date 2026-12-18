@@ -203,6 +203,8 @@
   "traps.mapHelp": "Fældekort. Træk eller brug piletasterne for at flytte; brug hjulet, dobbeltklik eller plus og minus for at zoome.",
   "traps.near": "Nær",
   "traps.nearPlace": "nær {x}",
+  "traps.photoAlt": "{x} i spillet, midt i billedet",
+  "traps.photoNote": "Billede af stedet i spillet med fælden i midten. Skygger er slået fra, så hele stedet kan ses. Klik for fuld størrelse.",
   "metal.blockers": "Fremskridtsblokeringer",
   "metal.scrollHint": "Rul til siden for flere porte →",
   "metal.details": "Detaljer",

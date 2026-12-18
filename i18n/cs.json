@@ -203,6 +203,8 @@
   "traps.mapHelp": "Mapa pastí. Posouvejte tažením nebo šipkami; přibližujte kolečkem, dvojklikem nebo plusem a minusem.",
   "traps.near": "Poblíž",
   "traps.nearPlace": "poblíž: {x}",
+  "traps.photoAlt": "{x} ve hře, uprostřed obrázku",
+  "traps.photoNote": "Snímek místa ze hry, past je uprostřed. Stíny jsou vypnuté, aby bylo vidět celé místo. Kliknutím zobrazíte plnou velikost.",
   "metal.blockers": "Překážky postupu",
   "metal.scrollHint": "Posuňte do strany pro další brány →",
   "metal.details": "Podrobnosti",

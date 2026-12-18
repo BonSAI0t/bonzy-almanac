@@ -11,7 +11,6 @@ Features for after parity (Phase 5), from `suggestions-to-add.txt` in v1. Cheape
 | Per-recipe effect labels for those 38 recipes ("repairs the item", "opens the can") in place of the generic "the game decides" line | Bonzy | The lab's reading of the `RecipeCodeOnCreate` functions, then a hand-written file in `content/` keyed by recipe id |
 | Engine verification labels on the site | Bonzy | Lab datasets via ClaudeBridge (D11, D14); runs alongside the phases |
 | Patch-day automation (lab branch + diff summary; Rob opens the PR) | Bonzy | After fact checks (D11) |
-| Trap map: an in-game photo of each trap's spot, shown when the trap is chosen | Bonzy | The lab takes the photos (DATA.md, Map export, Trap photos); then a parser stage and the page |
 | Book map links (each book links to its place on the almanac's own map) | bringr | The map page (it reads position from the URL) and book locations from a lab dataset |
 | Foraging tab: search an item, items per category | Bonzy | Parser stage for foraging categories, zones and chances. Run the game's foraging Lua with a stubbed `forageSystem.addForageDef` (e.g. via `lupa`), not regex, because the Lua builds defs in loops; `lupa` needs a DECISIONS.md entry since the parser is stdlib only. Hidden categories (DeadAnimals, FishBait, ForestGoods, ForestRarities, Junk) must be mapped to the visible focuses. |
 | Foraging: floor-item bonuses (wood finds sticks more often, etc.) | Bonzy | Research in decompiled source first, then parser stage |

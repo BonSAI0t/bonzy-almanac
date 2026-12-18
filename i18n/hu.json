@@ -203,6 +203,8 @@
   "traps.mapHelp": "Csapdatérkép. Mozgatás húzással vagy a nyílbillentyűkkel; nagyítás görgővel, dupla kattintással vagy a plusz és mínusz gombbal.",
   "traps.near": "Közel",
   "traps.nearPlace": "közel: {x}",
+  "traps.photoAlt": "{x} a játékban, a kép közepén",
+  "traps.photoNote": "Játékon belüli kép a helyről, középen a csapdával. Az árnyékok ki vannak kapcsolva, hogy az egész hely látszódjon. Kattints rá a teljes méretért.",
   "metal.blockers": "Haladási akadályok",
   "metal.scrollHint": "Görgess oldalra a további kapukért →",
   "metal.details": "Részletek",

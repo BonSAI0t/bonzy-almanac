@@ -203,6 +203,8 @@
   "traps.mapHelp": "Harta capcanelor. Trage sau folosește săgețile pentru a te deplasa; folosește rotița, dublu clic sau plus și minus pentru zoom.",
   "traps.near": "Lângă",
   "traps.nearPlace": "lângă {x}",
+  "traps.photoAlt": "{x} în joc, în centrul imaginii",
+  "traps.photoNote": "Imagine a locului din joc, cu capcana în mijloc. Umbrele sunt oprite ca să se vadă tot locul. Dă clic pentru dimensiunea completă.",
   "metal.blockers": "Blocaje de progres",
   "metal.scrollHint": "Derulează lateral pentru mai multe porți →",
   "metal.details": "Detalii",

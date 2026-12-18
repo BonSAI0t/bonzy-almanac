@@ -203,6 +203,8 @@
   "traps.mapHelp": "Ansakartta. Siirrä vetämällä tai nuolinäppäimillä; zoomaa rullalla, kaksoisnapsautuksella tai plus- ja miinusnäppäimillä.",
   "traps.near": "Lähellä",
   "traps.nearPlace": "lähellä: {x}",
+  "traps.photoAlt": "{x} pelissä, kuvan keskellä",
+  "traps.photoNote": "Pelin sisäinen kuva paikasta, ansa keskellä. Varjot on kytketty pois, jotta koko paikka näkyy. Napsauta nähdäksesi täysikokoisena.",
   "metal.blockers": "Etenemisen esteet",
   "metal.scrollHint": "Vieritä sivulle nähdäksesi lisää portteja →",
   "metal.details": "Tiedot",

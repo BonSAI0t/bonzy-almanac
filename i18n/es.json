@@ -203,6 +203,8 @@
   "traps.mapHelp": "Mapa de trampas. Arrastra o usa las flechas para moverte; usa la rueda, doble clic o más y menos para hacer zoom.",
   "traps.near": "Cerca de",
   "traps.nearPlace": "cerca de {x}",
+  "traps.photoAlt": "{x} en el juego, en el centro de la imagen",
+  "traps.photoNote": "Imagen del lugar en el juego, con la trampa en el centro. Las sombras están desactivadas para que se vea todo el lugar. Haz clic para verla a tamaño completo.",
   "metal.blockers": "Bloqueos de progreso",
   "metal.scrollHint": "Desplázate de lado para ver más etapas →",
   "metal.details": "Detalles",

@@ -203,6 +203,8 @@
   "traps.mapHelp": "Tuzak haritası. Taşımak için sürükleyin veya ok tuşlarını kullanın; yakınlaştırmak için tekerleği, çift tıklamayı veya artı ve eksiyi kullanın.",
   "traps.near": "Yakınında",
   "traps.nearPlace": "{x} yakınında",
+  "traps.photoAlt": "Oyunda {x}, resmin ortasında",
+  "traps.photoNote": "Yerin oyun içi görüntüsü, tuzak ortada. Tüm yer görünsün diye gölgeler kapatıldı. Tam boyut için tıklayın.",
   "metal.blockers": "İlerleme engelleri",
   "metal.scrollHint": "Daha fazla kapı için yana kaydır →",
   "metal.details": "Ayrıntılar",

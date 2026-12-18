@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { expectNoOverflow, open, STATIC_TILES, watchErrors } from "./helpers";
 
-type Trap = { x: number; y: number; z: number; item: string };
-const DATA = JSON.parse(readFileSync("data/traps.json", "utf8")) as { traps: Trap[] };
+type Trap = { x: number; y: number; z: number; item: string; photo: boolean };
+const DATA = JSON.parse(readFileSync("data/traps.json", "utf8")) as { photos: string | null; traps: Trap[] };
 type Label = { name: string; kind: string; x: number; y: number };
 const MAP = JSON.parse(readFileSync("data/map.json", "utf8")) as { game_build: string; extent: { x: number; y: number }; labels: Label[]; tiles: Record<string, [number, number][]> };
 const title = (name: string): string => (name === name.toUpperCase() ? name.toLowerCase().replace(/(^|[\s'-])\p{L}/gu, (c) => c.toUpperCase()) : name);
@@ -67,7 +67,7 @@ test("a row and its dot select each other; the caption links to the item", async
   await page.locator('#traprows tr[data-i="40"] button').click();
   await expect(page.locator("#trapsvg circle.sel")).toHaveAttribute("data-i", "40");
   await expect(page.locator("#trapsel")).toContainText(`${trap.x}, ${trap.y}`);
-  await expect(page.locator("#trapsel a")).toHaveAttribute("href", `#item:${trap.item}`);
+  await expect(page.locator("#trapsel li > a")).toHaveAttribute("href", `#item:${trap.item}`);
   // A dot with no other dot over it.
   const alone = DATA.traps.findIndex((a) => DATA.traps.every((b) => a === b || Math.hypot(a.x - b.x, a.y - b.y) > 400));
   expect(alone).toBeGreaterThanOrEqual(0);
@@ -78,7 +78,7 @@ test("a row and its dot select each other; the caption links to the item", async
   await expect(page.locator("#trapsvg circle.sel")).toHaveCount(0);
   await expect(page.locator("#trapsel")).toHaveText("");
   await page.locator('#traprows tr[data-i="40"] button').click();
-  await page.locator("#trapsel a").click();
+  await page.locator("#trapsel li > a").click();
   await expect(page).toHaveURL(new RegExp(`#item:${trap.item}$`));
 });
 
@@ -265,6 +265,33 @@ test("town names show from afar, other places only closer in", async ({ page }) 
   const size = await page.locator('#maplabels text[visibility="visible"]').first().evaluate((t) => t.getBoundingClientRect().height);
   expect(size).toBeGreaterThan(8);
   expect(size).toBeLessThan(24);
+});
+
+test("a chosen trap shows the lab's in-game photo of its spot, from the static repo, linked to the full size", async ({ page }) => {
+  expect(DATA.photos).not.toBeNull();
+  await open(page, { lang: "en", hash: "#traps" });
+  const i = DATA.traps.findIndex((trap) => trap.photo);
+  const trap = DATA.traps[i] as Trap;
+  await page.locator(`#traprows tr[data-i="${i}"] button`).click();
+  const src = `https://bonsai0t.github.io/bonzy-almanac-static/traps/photos/${DATA.photos}/${trap.x}_${trap.y}_${trap.z}.jpg`;
+  const img = page.locator("#trapsel figure.trapphoto img");
+  await expect(img).toHaveAttribute("src", src);
+  await expect(img).toHaveAttribute("alt", (en["traps.photoAlt"] as string).replace("{x}", names("en")[trap.item] as string));
+  await expect(page.locator("#trapsel figure a")).toHaveAttribute("href", src);
+  await expect(page.locator("#trapsel .trapphotonote")).toHaveText(en["traps.photoNote"] as string);
+  await expectNoOverflow(page);
+  await page.setViewportSize({ width: 420, height: 900 });
+  await expectNoOverflow(page);
+});
+
+test("a photo that does not load is left out", async ({ page }) => {
+  await open(page, { lang: "en", hash: "#traps" });
+  // after open(): its own answer for every static-repo address would win otherwise
+  await page.route("**/traps/photos/**", (route) => route.abort());
+  const i = DATA.traps.findIndex((trap) => trap.photo);
+  await page.locator(`#traprows tr[data-i="${i}"] button`).click();
+  await expect(page.locator("#trapsel li")).toHaveCount(1);
+  await expect(page.locator("#trapsel figure")).toHaveCount(0);
 });
 
 test("with no map images the traps still show on the grid", async ({ page }) => {

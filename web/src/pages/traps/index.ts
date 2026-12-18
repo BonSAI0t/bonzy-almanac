@@ -68,6 +68,9 @@ export function trapsPage(): Page {
         const all = data.traps;
         const near = all.map((trap) => (map ? nearPlace(map, trap.x, trap.y) : ""));
         const name = (trap: Trap): string => itemName(names, trap.item);
+        /** The lab's in-game photo of a trap's spot, in the static repo (SCHEMA.md, traps.json). */
+        const photo = (trap: Trap): string | null =>
+          trap.photo && data.photos ? `${config.staticBase}traps/photos/${data.photos}/${trap.x}_${trap.y}_${trap.z}.jpg` : null;
         const types = [...new Set(all.map((trap) => trap.item))].sort((a, b) => itemName(names, a).localeCompare(itemName(names, b), ctx.lang.html));
         if (!types.includes(type)) type = "";
         // The world shown: the hand-made map when there is one, else every trap with a margin, on whole grid lines.
@@ -228,10 +231,18 @@ export function trapsPage(): Page {
               <ul>
                 ${ids.map((i) => {
                   const trap = all[i] as Trap;
-                  return html`<li><span class="sw t-${color(trap.item)}" aria-hidden="true"></span><a href="#item:${encodeURIComponent(trap.item)}">${name(trap)}</a>${near[i] ? ` · ${t("traps.nearPlace", { x: near[i] as string })}` : ""} · ${t("traps.square")} ${trap.x}, ${trap.y} · ${t("traps.floor")} ${trap.z}</li>`;
+                  const src = photo(trap);
+                  return html`<li><span class="sw t-${color(trap.item)}" aria-hidden="true"></span><a href="#item:${encodeURIComponent(trap.item)}">${name(trap)}</a>${near[i] ? ` · ${t("traps.nearPlace", { x: near[i] as string })}` : ""} · ${t("traps.square")} ${trap.x}, ${trap.y} · ${t("traps.floor")} ${trap.z}${
+                    src
+                      ? html`<figure class="trapphoto"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" width="1280" height="720" loading="lazy" alt="${t("traps.photoAlt", { x: name(trap) })}" /></a></figure>`
+                      : null
+                  }</li>`;
                 })}
-              </ul>`,
+              </ul>
+              ${ids.some((i) => photo(all[i] as Trap)) ? html`<p class="note trapphotonote">${t("traps.photoNote")}</p>` : null}`,
           );
+          // A photo that does not load (the static repo is offline or not yet pushed) is left out.
+          caption.querySelectorAll("img").forEach((img) => img.addEventListener("error", () => img.closest("figure")?.remove(), { once: true }));
         };
         /** Chooses traps. From the list the zoomed map moves to the first one; from the map the list scrolls to it. */
         const select = (ids: number[], from: "map" | "list"): void => {

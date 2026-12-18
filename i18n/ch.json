@@ -203,6 +203,8 @@
   "traps.mapHelp": "陷阱地圖。拖曳或使用方向鍵移動；使用滾輪、按兩下或加號和減號縮放。",
   "traps.near": "附近",
   "traps.nearPlace": "{x} 附近",
+  "traps.photoAlt": "遊戲中的{x}，位於畫面中央",
+  "traps.photoNote": "該地點的遊戲內畫面，陷阱位於中央。已關閉陰影，以便看清整個地點。點擊可查看原尺寸。",
   "metal.blockers": "進度阻礙",
   "metal.scrollHint": "橫向滾動檢視更多關卡 →",
   "metal.details": "詳情",

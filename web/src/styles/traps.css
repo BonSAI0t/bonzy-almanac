@@ -33,6 +33,9 @@
 .trapsel ul { margin: 0; padding: 0; list-style: none; }
 .trapsel li { padding: 2px 0; }
 .trapsel li .sw { vertical-align: -1px; }
+.trapphoto { margin: var(--gap-1) 0 var(--gap-2); }
+.trapphoto img { display: block; width: 100%; max-width: 640px; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--map-bg); }
+.trapphotonote { margin: 0; font-size: 12.5px; }
 #trapleft { margin-top: var(--gap-4); }
 .traplist { min-width: 0; max-height: 80vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
 .traphead { display: flex; align-items: center; gap: var(--gap-2); padding: var(--gap-2) var(--gap-3); }

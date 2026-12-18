@@ -203,6 +203,8 @@
   "traps.mapHelp": "Fallenkarte. Ziehen oder Pfeiltasten zum Verschieben; Mausrad, Doppelklick oder Plus und Minus zum Zoomen.",
   "traps.near": "Bei",
   "traps.nearPlace": "bei {x}",
+  "traps.photoAlt": "{x} im Spiel, in der Bildmitte",
+  "traps.photoNote": "Bild der Stelle im Spiel, mit der Falle in der Mitte. Schatten sind ausgeschaltet, damit die ganze Stelle zu sehen ist. Klicken für volle Größe.",
   "metal.blockers": "Fortschrittsblocker",
   "metal.scrollHint": "Seitwärts scrollen für weitere Tore →",
   "metal.details": "Details",

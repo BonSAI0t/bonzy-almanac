@@ -203,6 +203,8 @@
   "traps.mapHelp": "Vallenkaart. Sleep of gebruik de pijltjestoetsen om te bewegen; gebruik het wieltje, dubbelklik of plus en min om te zoomen.",
   "traps.near": "Bij",
   "traps.nearPlace": "bij {x}",
+  "traps.photoAlt": "{x} in het spel, midden in de afbeelding",
+  "traps.photoNote": "Afbeelding van de plek in het spel, met de val in het midden. Schaduwen staan uit zodat de hele plek te zien is. Klik voor het volledige formaat.",
   "metal.blockers": "Voortgangsblokkades",
   "metal.scrollHint": "Scroll opzij voor meer poorten →",
   "metal.details": "Details",

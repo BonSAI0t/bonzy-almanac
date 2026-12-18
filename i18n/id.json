@@ -203,6 +203,8 @@
   "traps.mapHelp": "Peta perangkap. Seret atau pakai tombol panah untuk bergeser; pakai roda, klik dua kali, atau plus dan minus untuk memperbesar.",
   "traps.near": "Dekat",
   "traps.nearPlace": "dekat {x}",
+  "traps.photoAlt": "{x} di dalam game, di tengah gambar",
+  "traps.photoNote": "Gambar lokasi di dalam game, dengan perangkap di tengah. Bayangan dimatikan agar seluruh lokasi terlihat. Klik untuk ukuran penuh.",
   "metal.blockers": "Penghambat kemajuan",
   "metal.scrollHint": "Gulir ke samping untuk gerbang lain →",
   "metal.details": "Detail",

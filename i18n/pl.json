@@ -203,6 +203,8 @@
   "traps.mapHelp": "Mapa pułapek. Przeciągnij lub użyj strzałek, aby przesunąć; użyj kółka, podwójnego kliknięcia albo plusa i minusa, aby powiększyć.",
   "traps.near": "W pobliżu",
   "traps.nearPlace": "w pobliżu: {x}",
+  "traps.photoAlt": "{x} w grze, na środku obrazu",
+  "traps.photoNote": "Obraz miejsca w grze, z pułapką na środku. Cienie są wyłączone, żeby było widać całe miejsce. Kliknij, aby zobaczyć pełny rozmiar.",
   "metal.blockers": "Blokady postępu",
   "metal.scrollHint": "Przewiń w bok, by zobaczyć więcej bramek →",
   "metal.details": "Szczegóły",

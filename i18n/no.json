@@ -203,6 +203,8 @@
   "traps.mapHelp": "Fellekart. Dra eller bruk piltastene for å flytte; bruk hjulet, dobbeltklikk eller pluss og minus for å zoome.",
   "traps.near": "Nær",
   "traps.nearPlace": "nær {x}",
+  "traps.photoAlt": "{x} i spillet, midt i bildet",
+  "traps.photoNote": "Bilde av stedet i spillet, med fellen i midten. Skygger er slått av så hele stedet vises. Klikk for full størrelse.",
   "metal.blockers": "Fremdriftshindre",
   "metal.scrollHint": "Rull sidelengs for flere porter →",
   "metal.details": "Detaljer",
