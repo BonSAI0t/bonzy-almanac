@@ -1,10 +1,10 @@
 {
-  "game_build": "42.22.2",
+  "game_build": "42.23.0",
   "inputs": {
-    "lua": "sha256:fa257cdea88f5765196fe5cbf19c969b80ffed367101b1d3251529d296058419",
-    "scripts": "sha256:1ca9fbbf4c869a30a2d5c0116aeccc065fe5a78c8af98e3fdf86ead900a3adae",
-    "translate": "sha256:4fa21e675c3db64a88daee404be9852cae350a65ce22f3ed0d73ef084531cbd6"
+    "lua": "sha256:e5caa8fd912b68e7c2975bc6e557d9f1071e15bdd5c3052fe8dec528612e2350",
+    "scripts": "sha256:0a43cac1d3b4af045b966715719e14f87db478cf604efe00279025a8ef222abd",
+    "translate": "sha256:a9994f3e60ad1547a6be221759a4d7a25f674254343d112fe36c63aababd1857"
   },
-  "parsed_at": "2026-11-27",
+  "parsed_at": "2026-12-15",
   "schema": 1
 }

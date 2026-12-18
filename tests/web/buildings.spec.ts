@@ -1,7 +1,7 @@
 // Building: every build recipe, its filters, the opened build, and languages.
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { expectNoOverflow, open, watchErrors } from "./helpers";
+import { BUILD, expectNoOverflow, open, watchErrors } from "./helpers";
 
 const core = JSON.parse(readFileSync("data/core.json", "utf8")) as {
   recipes: Record<string, { kind: string; cat: string; skills: [string, number][]; literature: string[] }>;
@@ -85,7 +85,7 @@ for (const code of ["en", "de", "jp", "th", "ru", "ar"]) {
 
 test("each build shows the build menu's icon in the list and before its name, and none when the icon list can't be read", async ({ page }) => {
   await open(page, { lang: "en", hash: "#building:SandbagWall" });
-  const src = "https://bonsai0t.github.io/bonzy-almanac-static/icons/42.22.2/Build_SandbagWall.png";
+  const src = `https://bonsai0t.github.io/bonzy-almanac-static/icons/${BUILD}/Build_SandbagWall.png`;
   await expect(page.locator('#list a[href="#building:SandbagWall"] img.bicon')).toHaveAttribute("src", src);
   await expect(page.locator("#detail .r h3 img.bicon")).toHaveAttribute("src", src);
   await expect(page.locator("#detail .r h3 img.bicon")).toHaveAttribute("alt", "");

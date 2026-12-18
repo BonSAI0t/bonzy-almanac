@@ -1,7 +1,7 @@
 // The files for search engines and AI tools, and the view counter (PLAN.md, Phase 4; tools/seo.ts).
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { open, watchErrors } from "./helpers";
+import { PARSED_DAY, open, watchErrors } from "./helpers";
 
 const SITE = "https://bonsai0t.github.io/bonzy-almanac/";
 const meta = JSON.parse(readFileSync("data/meta.json", "utf8")) as { parsed_at: string; game_build: string };
@@ -13,7 +13,7 @@ test("the page head carries the description, canonical address, share tags and s
   expect(page).toContain(`<link rel="canonical" href="${SITE}">`);
   expect(page).toContain(`<meta property="og:image" content="${SITE}og-image.png">`);
   expect(page).toContain('<meta name="google-site-verification"');
-  expect(page).toContain("Read from the game files as of Nov 27, 2026.");
+  expect(page).toContain(`Read from the game files as of ${PARSED_DAY}.`);
   const ld = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(page)?.[1] ?? "{}") as { "@graph": { "@type": string; dateModified?: string }[] };
   expect(ld["@graph"].map((x) => x["@type"])).toEqual(["WebSite", "WebApplication", "Person", "FAQPage"]);
   expect(ld["@graph"][1]?.dateModified).toBe(meta.parsed_at);

@@ -23,6 +23,7 @@ DATA = os.path.join(ROOT, "data")
 CORE = json.load(open(os.path.join(DATA, "core.json"), encoding="utf-8"))
 META = json.load(open(os.path.join(DATA, "meta.json"), encoding="utf-8"))
 FIRST = json.load(open(os.path.join(DATA, "changes", "42.22.2.json"), encoding="utf-8"))
+PATCH = json.load(open(os.path.join(DATA, "changes", "42.23.0.json"), encoding="utf-8"))
 
 
 def dataset(core: dict | None = None, scripts: str | None = None, build: str = "42.22.2", lang: dict | None = None) -> dict:
@@ -37,6 +38,25 @@ def by_change(doc: dict) -> dict[tuple[str, str, str], dict]:
     return {(c["kind"], c["id"], c["change"]): c for c in doc["changes"]}
 
 
+class PatchChangelog(unittest.TestCase):
+    """data/changes/42.23.0.json: the 42.22.2 baseline against the Dec 15, 2026 patch. Every entry is a game change."""
+
+    def test_schema_and_steps(self) -> None:
+        self.assertEqual(schema.validate("Changes", PATCH), [])
+        self.assertEqual(PATCH["baseline"], "v2")
+        self.assertEqual(PATCH["from"], {"game_build": "42.22.2", "parsed_at": "2026-11-27"})
+        self.assertEqual(PATCH["to"], {"game_build": "42.23.0", "parsed_at": "2026-12-15"})
+        self.assertEqual({c["source"] for c in PATCH["changes"]}, {"game"})
+
+    def test_cases(self) -> None:
+        ch = by_change(PATCH)
+        self.assertIn(("item", "Base.NutritionistMag", "added"), ch)
+        self.assertEqual(ch[("trait", "nutritionist", "xp")]["after"], [["Cooking", 1]])
+        nails = ch[("recipe", "BarricadePlanks", "inputs")]
+        self.assertEqual([i["qty"] for i in nails["before"] if i.get("ids") == ["Base.Nails"]], [1])
+        self.assertEqual([i["qty"] for i in nails["after"] if i.get("ids") == ["Base.Nails"]], [2])
+
+
 class FirstChangelog(unittest.TestCase):
     """data/changes/42.22.2.json: v1's Nov 27, 2026 data against the committed baseline."""
 
@@ -46,7 +66,7 @@ class FirstChangelog(unittest.TestCase):
     def test_all_parser_corrections_against_v1(self) -> None:
         self.assertEqual(FIRST["baseline"], "v1")
         self.assertEqual(FIRST["from"], {"game_build": "42.22.2", "parsed_at": "2026-11-27"})
-        self.assertEqual(FIRST["to"]["game_build"], META["game_build"])
+        self.assertEqual(FIRST["to"]["game_build"], "42.22.2")
         self.assertEqual({c["source"] for c in FIRST["changes"]}, {"parser"})
         self.assertEqual(FIRST["summary"]["sources"], {"game": 0, "parser": len(FIRST["changes"])})
 

@@ -17,14 +17,14 @@ npm test                                      # browser tests (Playwright, Chrom
 npm run build                                 # dist/
 npm run serve                                 # build, then http://127.0.0.1:4173/
 npm run shots -- "#items"                     # screenshots/ at 420 and 1200 px, for Rob to look at
-python parser/run.py --game-build 42.22.2     # parse; default paths are in parser/config.json
-python parser/run.py --game-build 42.22.2 --force --parsed-at 2026-11-27   # re-parse the baseline
+python parser/run.py --scripts C:\temp\Recipies\archive\42.23.0\scripts --translate C:\temp\Recipies\archive\42.23.0\translate --lua C:\temp\Recipies\archive\42.23.0\lua --game-build 42.23.0 --parsed-at 2026-12-15   # parse the current build from its archive
+python parser/diff.py --from parser/out/prev/42.22.2   # rebuild data/changes/42.23.0.json (keeps its notes)
 python parser/traps.py --csv \\BON-PLAY-01\almanacexports\_found\map_traps.csv --game-build 42.22.2 --scanned-at 2026-12-05   # trap map data
 node tools/map-fetch.mjs http://127.0.0.1:8765 C:\dev\bonzy-almanac-static 42.22.2 C:\temp\map-42.22.2.json   # map tiles + labels from the lab dashboard
 python parser/map.py --map C:\temp\map-42.22.2.json --game-build 42.22.2   # -> data/map.json
-python parser/icons.py --game-build 42.22.2     # item, trait and build icons -> the static repo, and data/icons.json
+python parser/icons.py --game-build 42.23.0 --scripts C:\temp\Recipies\archive\42.23.0\scripts     # item, trait and build icons -> the static repo, and data/icons.json
 python parser/run.py --v1                     # v1's unchanged parser -> parser/out/v1/
-python tools/data-diff.py C:\temp\Recipies\build\almanac.json C:\temp\Recipies\build\sources.json
+python tools/data-diff.py C:\temp\Recipies\build\almanac.json C:\temp\Recipies\build\sources.json   # v1 parity; only meaningful on 42.22.2 data (later builds add game changes)
 python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Recipies\build\sources.json   # regenerate the first changelog
 ```
 
@@ -37,13 +37,13 @@ python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Reci
 
 | Input | Path |
 |---|---|
-| Script dump | `C:\temp\Recipies\generated`; the `Claude outputs` folder in it is excluded |
-| Translations | `C:\temp\Recipies\Translate` |
-| Game Lua | `C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media\lua` |
+| Archived inputs, per build | `C:\temp\Recipies\archive\<build>\{scripts,translate,lua}` plus `manifest.json` (DATA.md, Input archive). 42.23.0 is complete; 42.22.2 has scripts and translations, and only the farming Lua |
+| Live game | `C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid` (`media\scripts\generated`, `media\lua`, `media\lua\shared\Translate`); the build is in `%USERPROFILE%\Zomboid\console.txt` (`version=`) |
+| Decompiled Java | `C:\dev\ZomboidDecompiler\bin\output-42.23.0\source` (Vineflower 1.11.2: `ZomboidDecompiler.bat <game folder> <out>`); 42.22.2 in `...\bin\output\source` |
 | v1 data, for `data-diff.py` | `C:\temp\Recipies\build\almanac.json` and `sources.json` |
 | v1 site repo | `C:\dev\bonzy-almanac` (live at https://bonsai0t.github.io/bonzy-almanac/) |
 
-## State (6 Dec 2026)
+## State (18 Dec 2026)
 
 - **Data contract:** `docs/SCHEMA.md`, reviewed on 5 Dec 2026 with its four conditions applied, and kept in step with `parser/schema.py` since.
 - **Phase 0:** done.
@@ -67,10 +67,9 @@ python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Reci
   - Craft path (`web/src/pages/path`: `model.ts` holds the path rules, `index.ts` the page; `tests/web/path.spec.ts`, parity paths in `tests/parity/paths.json`);
   - Growing seasons (`web/src/pages/seasons`, `web/src/widgets/season-table.ts`, `tests/web/seasons.spec.ts`, parity numbers in `tests/parity/seasons.json`). Build a character uses the same season table.
 - **Trap map, done** (Rob approved it on Dec 6, 2026): `parser/traps.py` turns the lab's offline map scan into `data/traps.json` (79 placed traps; 8 in seeded basements and 13 decorative mouse traps left out), and `web/src/pages/traps` draws them over the game's map, in the lab dashboard's colors, with labels, a Near column, wheel and keyboard zoom, search, and the view kept in the address. Map tiles (6,577) are in the static repo, `C:\dev\bonzy-almanac-static`, on GitHub as BonSAI0t/bonzy-almanac-static with Pages on; labels and the tile index are in `data/map.json`. The Indie Stone's credit sentence shows under the map (D7). Tests: `tests/parser/test_traps.py`, `tests/parser/test_map.py`, `tests/web/traps.spec.ts`. Next for it: in-game photos of each trap from the lab (BACKLOG.md).
-- **Game code:** decompiled in `C:\dev\decompile`; Lua in the Steam Zomboid folder (Inputs table).
+- **Game code:** decompiled Java and archived Lua per build (Inputs table).
 - **Lab share:** `\\BON-PLAY-01\almanacexports` is `C:\claudebridge-lab\exports`, read-only. Its `_found` folder holds the trap scan.
-- **Committed `data/`** lists every item the scripts define (5,092), not only those recipes use. It is the 42.22.2 baseline, parsed with `--parsed-at 2026-11-27` because the inputs are the Nov 27 files.
-  - `data-diff.py` shows 0 unexpected differences from v1. Every difference is a listed correction.
+- **Committed `data/`** is build 42.23.0 (Steam patch of Dec 15, 2026), parsed with `--parsed-at 2026-12-15`: every item the scripts define (5,093), 1,166 recipes. `data/changes/42.23.0.json` lists its 45 game changes from 42.22.2, with notes. `data/traps.json` and `data/map.json` are still the 42.22.2 scan (allowed: never newer than the data).
   - Output is byte-identical whatever the Python hash seed, and the same on the cloud copy as on Rob's PC.
 - **Committed `data/changes/42.22.2.json`** is the first changelog: v1's Nov 27 data against the baseline. 1,910 entries, all `"source": "parser"`, each a listed correction.
 - **Waiting on the lab:** what the 38 `unknown`-output recipes do (the `RecipeCodeOnCreate` functions). The answer feeds a hand-written labels file (BACKLOG.md); nothing in Phase 1 depends on it.

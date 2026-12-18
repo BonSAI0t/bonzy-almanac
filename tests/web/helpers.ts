@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // Shared by the browser tests: deterministic network and a page that fails the test on any error.
 import { expect, type Page } from "@playwright/test";
 
@@ -55,3 +56,8 @@ export async function expectNoOverflow(page: Page): Promise<void> {
   const [scroll, client] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
   expect(scroll, "page is wider than the window").toBeLessThanOrEqual(client);
 }
+
+/** The committed data's game build and parse day ("Dec 15, 2026"), so tests follow a re-parse. */
+const META = JSON.parse(readFileSync("data/meta.json", "utf8")) as { game_build: string; parsed_at: string };
+export const BUILD = META.game_build;
+export const PARSED_DAY = new Date(`${META.parsed_at}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });

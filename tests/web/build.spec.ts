@@ -2,7 +2,7 @@
 // the build line both ways, trait conflicts, result filters and languages.
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { expectNoOverflow, open, watchErrors } from "./helpers";
+import { BUILD, expectNoOverflow, open, watchErrors } from "./helpers";
 
 type Fixture = {
   build: { name: string; prof: string; traits: string[] };
@@ -191,7 +191,7 @@ for (const code of ["en", "de", "jp", "th", "ru", "ar"]) {
 test("traits show their own icon in both lists and in the chosen chips, and none when the icon list can't be read", async ({ page }) => {
   await open(page, { lang: "en", hash: "#build" });
   const strong = page.locator('.trait:has(input[data-t="strong"])');
-  await expect(strong.locator("img.ticon")).toHaveAttribute("src", "https://bonsai0t.github.io/bonzy-almanac-static/icons/42.22.2/trait_strong.png");
+  await expect(strong.locator("img.ticon")).toHaveAttribute("src", `https://bonsai0t.github.io/bonzy-almanac-static/icons/${BUILD}/trait_strong.png`);
   await expect(strong.locator("img.ticon")).toHaveAttribute("alt", "");
   await expect(page.locator('.trait:has(input[data-t="smoker"]) img.ticon')).toBeVisible();
   await strong.locator("input").check();

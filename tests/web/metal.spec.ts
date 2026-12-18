@@ -2,7 +2,7 @@
 // lines, highlighting, the details box, the filter and languages.
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { expectNoOverflow, open, watchErrors } from "./helpers";
+import { PARSED_DAY, expectNoOverflow, open, watchErrors } from "./helpers";
 
 type Step = {
   id: string; gate: number; title: string; needs: string[]; unlocks: string[]; before: string[]; after: string[]; skills: string[];
@@ -37,7 +37,7 @@ test("the tree has v1's gates and steps, each with v1's needs, skills and badges
   await page.locator(".blk summary").click();
   await expect(page.locator("#blockers li")).toHaveCount(V1.blockers);
   await expect(page.locator("#mtintro a")).toHaveCount(3);
-  await expect(page.locator("#mtintro")).toContainText("Nov 27, 2026");
+  await expect(page.locator("#mtintro")).toContainText(PARSED_DAY);
 });
 
 test("a line is drawn for every need, and none on a phone", async ({ page }) => {
