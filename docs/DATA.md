@@ -4,11 +4,13 @@
 
 | Input | Default location | Used for |
 |---|---|---|
-| Script dump | `C:\temp\Recipies\generated` | Recipes, items, entities, characters (profs/traits) |
+| Script dump | `C:\temp\Recipies\archive\<build>\scripts` (the game's `media\scripts\generated`) | Recipes, items, entities, characters (profs/traits) |
 | Game media | `C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media` | Texture packs and UI skins, read only by the icons stage |
-| Translations | `C:\temp\Recipies\Translate\<LANG>` | Game names in 28 languages |
-| Game Lua | `C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media\lua` | Farming, loot distributions, foraging, animals, fishing, the skill book table |
-| Decompiled source | `C:\dev\ZomboidDecompiler\bin\output\source` | Reference only (research rules). Not parsed. |
+| Translations | `C:\temp\Recipies\archive\<build>\translate\<LANG>` (the game's `media\lua\shared\Translate`) | Game names in 28 languages |
+| Game Lua | `C:\temp\Recipies\archive\<build>\lua` (the game's `media\lua`) | Farming, loot distributions, foraging, animals, fishing, the skill book table |
+| Decompiled source | `C:\dev\ZomboidDecompiler\bin\output-<build>\source` (42.22.2: `...\output\source`) | Reference only (rules the site states). Not parsed. |
+
+Obtain flags (`parser/stages/sources.py`): **L** an item in the loot tables (`server/Items/*Distribution*.lua` and the vehicle tables `server/Vehicles/VehicleDistribution*.lua`); **F** in the foraging Lua; **A** in the animal definitions (parts, products, track items), except the items that lure an animal (`luredPossibleItems`); **S** what fishing brings up (`fishing_properties.lua`: each `FishConfig:new` fish, `trashItems`, `fishNet`, `fishNetWithBait`), not lures, lines, hooks or rods. **C** and **G** are derived from recipes and crops.
 
 Paths are CLI arguments to `parser/run.py`; defaults live in `parser/config.json` (JSON, so the parser stays stdlib-only on Python 3.10).
 

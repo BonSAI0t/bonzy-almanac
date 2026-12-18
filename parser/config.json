@@ -1,9 +1,11 @@
 {
-  "scripts": "C:\\temp\\Recipies\\generated",
-  "translate": "C:\\temp\\Recipies\\Translate",
-  "lua": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\ProjectZomboid\\media\\lua",
+  "scripts": "C:\\temp\\Recipies\\archive\\42.23.0\\scripts",
+  "translate": "C:\\temp\\Recipies\\archive\\42.23.0\\translate",
+  "lua": "C:\\temp\\Recipies\\archive\\42.23.0\\lua",
   "game_build": null,
   "v1_almanac": "C:\\temp\\Recipies\\build\\almanac.json",
   "v1_sources": "C:\\temp\\Recipies\\build\\sources.json",
-  "exclude_dirs": ["Claude outputs"]
+  "exclude_dirs": [
+    "Claude outputs"
+  ]
 }
