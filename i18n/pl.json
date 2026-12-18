@@ -344,6 +344,7 @@
   "bugs.sortNew": "Najnowsze",
   "bugs.showFixed": "Pokaż naprawione błędy ({n})",
   "bugs.empty": "Na liście nie ma jeszcze błędów.",
+  "bugs.allFixed": "Obecnie brak otwartych błędów: wszystkie błędy z listy są naprawione.",
   "bugs.loadError": "Nie udało się wczytać listy błędów. Sprawdź połączenie i odśwież stronę.",
   "bugs.votesDown": "Głosy są teraz niedostępne, więc liczby są ukryte.",
   "bugs.vote": "Głosuj",

@@ -344,6 +344,7 @@
   "bugs.sortNew": "最新",
   "bugs.showFixed": "显示已修复的 Bug（{n}）",
   "bugs.empty": "列表中还没有 Bug。",
+  "bugs.allFixed": "目前没有未修复的 Bug：列表上的 Bug 都已修复。",
   "bugs.loadError": "无法加载 Bug 列表。请检查网络连接并刷新页面。",
   "bugs.votesDown": "目前无法连接投票服务，因此隐藏票数。",
   "bugs.vote": "投票",

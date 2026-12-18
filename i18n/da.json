@@ -344,6 +344,7 @@
   "bugs.sortNew": "Nyeste",
   "bugs.showFixed": "Vis rettede fejl ({n})",
   "bugs.empty": "Der er ingen fejl på listen endnu.",
+  "bugs.allFixed": "Ingen åbne fejl lige nu: alle fejl på listen er rettet.",
   "bugs.loadError": "Fejllisten kunne ikke indlæses. Tjek din forbindelse, og genindlæs siden.",
   "bugs.votesDown": "Stemmerne kan ikke nås lige nu, så antallet er skjult.",
   "bugs.vote": "Stem",

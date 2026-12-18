@@ -344,6 +344,7 @@
   "bugs.sortNew": "Neueste",
   "bugs.showFixed": "Behobene Bugs zeigen ({n})",
   "bugs.empty": "Noch keine Bugs auf der Liste.",
+  "bugs.allFixed": "Gerade gibt es keine offenen Bugs: Alle Bugs auf der Liste sind behoben.",
   "bugs.loadError": "Die Bugliste konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.",
   "bugs.votesDown": "Die Abstimmung ist gerade nicht erreichbar, daher sind die Zahlen ausgeblendet.",
   "bugs.vote": "Abstimmen",

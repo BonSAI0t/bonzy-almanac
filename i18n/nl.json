@@ -344,6 +344,7 @@
   "bugs.sortNew": "Nieuwste",
   "bugs.showFixed": "Opgeloste bugs tonen ({n})",
   "bugs.empty": "Nog geen bugs op de lijst.",
+  "bugs.allFixed": "Op dit moment geen openstaande bugs: alle bugs op de lijst zijn opgelost.",
   "bugs.loadError": "De buglijst kon niet worden geladen. Controleer je verbinding en laad de pagina opnieuw.",
   "bugs.votesDown": "De stemmen zijn nu niet bereikbaar, dus de aantallen zijn verborgen.",
   "bugs.vote": "Stem",

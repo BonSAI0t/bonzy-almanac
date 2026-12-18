@@ -344,6 +344,7 @@
   "bugs.sortNew": "Les plus récents",
   "bugs.showFixed": "Afficher les bugs corrigés ({n})",
   "bugs.empty": "Aucun bug sur la liste pour l'instant.",
+  "bugs.allFixed": "Aucun bug ouvert pour le moment : tous les bugs de la liste sont corrigés.",
   "bugs.loadError": "Impossible de charger la liste des bugs. Vérifiez votre connexion et rechargez la page.",
   "bugs.votesDown": "Les votes sont injoignables pour le moment, les compteurs sont donc masqués.",
   "bugs.vote": "Voter",

@@ -344,6 +344,7 @@
   "bugs.sortNew": "최신순",
   "bugs.showFixed": "수정된 버그 보기 ({n})",
   "bugs.empty": "아직 목록에 버그가 없습니다.",
+  "bugs.allFixed": "현재 해결되지 않은 버그가 없습니다. 목록의 버그는 모두 수정되었습니다.",
   "bugs.loadError": "버그 목록을 불러오지 못했습니다. 연결을 확인하고 페이지를 새로 고치세요.",
   "bugs.votesDown": "지금은 투표 서버에 연결할 수 없어 투표 수를 숨겼습니다.",
   "bugs.vote": "투표",

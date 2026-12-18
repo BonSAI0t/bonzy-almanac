@@ -344,6 +344,7 @@
   "bugs.sortNew": "最新",
   "bugs.showFixed": "顯示已修復的 Bug（{n}）",
   "bugs.empty": "清單上還沒有 Bug。",
+  "bugs.allFixed": "目前沒有未修復的 Bug：清單上的 Bug 都已修復。",
   "bugs.loadError": "無法載入 Bug 清單。請檢查網路連線並重新整理頁面。",
   "bugs.votesDown": "目前無法連線到投票服務，因此隱藏票數。",
   "bugs.vote": "投票",

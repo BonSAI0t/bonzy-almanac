@@ -344,6 +344,7 @@
   "bugs.sortNew": "Terbaru",
   "bugs.showFixed": "Tampilkan bug yang sudah diperbaiki ({n})",
   "bugs.empty": "Belum ada bug di daftar.",
+  "bugs.allFixed": "Belum ada bug yang terbuka: semua bug di daftar sudah diperbaiki.",
   "bugs.loadError": "Daftar bug tidak bisa dimuat. Periksa koneksimu dan muat ulang halaman.",
   "bugs.votesDown": "Suara tidak bisa dijangkau saat ini, jadi jumlahnya disembunyikan.",
   "bugs.vote": "Beri suara",

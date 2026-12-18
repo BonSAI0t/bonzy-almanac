@@ -344,6 +344,7 @@
   "bugs.sortNew": "Uusimmat",
   "bugs.showFixed": "Näytä korjatut bugit ({n})",
   "bugs.empty": "Listalla ei ole vielä bugeja.",
+  "bugs.allFixed": "Avoimia bugeja ei ole juuri nyt: kaikki listan bugit on korjattu.",
   "bugs.loadError": "Bugilistaa ei voitu ladata. Tarkista yhteytesi ja lataa sivu uudelleen.",
   "bugs.votesDown": "Ääniin ei saada nyt yhteyttä, joten määrät on piilotettu.",
   "bugs.vote": "Äänestä",

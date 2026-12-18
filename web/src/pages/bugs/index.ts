@@ -128,7 +128,8 @@ export function bugsPage(): Page {
     if (!host || !ctx || !list) return;
     const box = qs(host, "#buglist");
     const bugs = shown();
-    setHtml(box, bugs.length ? html`${bugs.map(bugHtml)}` : html`<p class="note">${ctx.t("bugs.empty")}</p>`);
+    const none = list.bugs.length ? "bugs.allFixed" : "bugs.empty";
+    setHtml(box, bugs.length ? html`${bugs.map(bugHtml)}` : html`<p class="note">${ctx.t(none)}</p>`);
     const fixedCount = list.bugs.filter(isFixed).length;
     qs(host, "#bugfixedlabel").textContent = ctx.t("bugs.showFixed", { n: formatNumber(fixedCount, ctx.lang.html) });
     qs(host, "#bugvotesdown").hidden = !votesDown;

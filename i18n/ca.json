@@ -344,6 +344,7 @@
   "bugs.sortNew": "Més recents",
   "bugs.showFixed": "Mostra els bugs corregits ({n})",
   "bugs.empty": "Encara no hi ha cap bug a la llista.",
+  "bugs.allFixed": "Ara mateix no hi ha cap bug obert: tots els bugs de la llista estan arreglats.",
   "bugs.loadError": "No s'ha pogut carregar la llista de bugs. Comprova la connexió i torna a carregar la pàgina.",
   "bugs.votesDown": "Ara mateix no es pot accedir als vots, així que els recomptes estan amagats.",
   "bugs.vote": "Vota",

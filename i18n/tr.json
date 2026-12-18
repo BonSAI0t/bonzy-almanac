@@ -344,6 +344,7 @@
   "bugs.sortNew": "En yeni",
   "bugs.showFixed": "Düzeltilen hataları göster ({n})",
   "bugs.empty": "Listede henüz hata yok.",
+  "bugs.allFixed": "Şu an açık hata yok: listedeki tüm hatalar düzeltildi.",
   "bugs.loadError": "Hata listesi yüklenemedi. Bağlantını kontrol et ve sayfayı yenile.",
   "bugs.votesDown": "Oylara şu an ulaşılamıyor, bu yüzden sayılar gizlendi.",
   "bugs.vote": "Oy ver",

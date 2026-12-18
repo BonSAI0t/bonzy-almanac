@@ -344,6 +344,7 @@
   "bugs.sortNew": "Nejnovější",
   "bugs.showFixed": "Zobrazit opravené chyby ({n})",
   "bugs.empty": "Na seznamu zatím nejsou žádné chyby.",
+  "bugs.allFixed": "Momentálně nejsou žádné otevřené chyby: všechny chyby na seznamu jsou opravené.",
   "bugs.loadError": "Seznam chyb se nepodařilo načíst. Zkontrolujte připojení a načtěte stránku znovu.",
   "bugs.votesDown": "Hlasování je teď nedostupné, proto jsou počty skryté.",
   "bugs.vote": "Hlasovat",

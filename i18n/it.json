@@ -344,6 +344,7 @@
   "bugs.sortNew": "Più recenti",
   "bugs.showFixed": "Mostra i bug corretti ({n})",
   "bugs.empty": "Nessun bug nella lista per ora.",
+  "bugs.allFixed": "Nessun bug aperto al momento: tutti i bug della lista sono stati corretti.",
   "bugs.loadError": "Impossibile caricare la lista dei bug. Controlla la connessione e ricarica la pagina.",
   "bugs.votesDown": "Al momento i voti non sono raggiungibili, quindi i conteggi sono nascosti.",
   "bugs.vote": "Vota",

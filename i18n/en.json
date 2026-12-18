@@ -344,6 +344,7 @@
   "bugs.sortNew": "Newest",
   "bugs.showFixed": "Show fixed bugs ({n})",
   "bugs.empty": "No bugs on the list yet.",
+  "bugs.allFixed": "No open bugs right now: every bug on the list is fixed.",
   "bugs.loadError": "The bug list could not be loaded. Check your connection and reload the page.",
   "bugs.votesDown": "Votes can't be reached right now, so counts are hidden.",
   "bugs.vote": "Vote",

@@ -344,6 +344,7 @@
   "bugs.sortNew": "Cele mai noi",
   "bugs.showFixed": "Arată bugurile reparate ({n})",
   "bugs.empty": "Încă nu există buguri pe listă.",
+  "bugs.allFixed": "Momentan nu există buguri deschise: toate bugurile de pe listă sunt reparate.",
   "bugs.loadError": "Lista de buguri nu a putut fi încărcată. Verifică-ți conexiunea și reîncarcă pagina.",
   "bugs.votesDown": "Voturile nu pot fi accesate acum, așa că numerele sunt ascunse.",
   "bugs.vote": "Votează",

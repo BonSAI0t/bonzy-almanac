@@ -344,6 +344,7 @@
   "bugs.sortNew": "Legújabb",
   "bugs.showFixed": "Javított hibák mutatása ({n})",
   "bugs.empty": "Még nincs hiba a listán.",
+  "bugs.allFixed": "Jelenleg nincs nyitott hiba: a listán minden hiba javítva van.",
   "bugs.loadError": "A hibalistát nem sikerült betölteni. Ellenőrizd a kapcsolatot, és töltsd újra az oldalt.",
   "bugs.votesDown": "A szavazatok most nem érhetők el, ezért a számok rejtve vannak.",
   "bugs.vote": "Szavazok",

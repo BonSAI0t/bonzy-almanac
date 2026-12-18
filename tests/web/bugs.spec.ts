@@ -66,13 +66,22 @@ const titles = (page: Page) => page.locator(".bug h2");
 
 test("the committed list: the warning shows, and an empty list says so", async ({ page }) => {
   const noErrors = watchErrors(page);
-  const committed = JSON.parse(readFileSync("content/bugs.json", "utf8")) as { bugs: unknown[] };
+  type Committed = { bugs: { id: string; checks: { game_build: string; result: string }[] }[] };
+  const committed = JSON.parse(readFileSync("content/bugs.json", "utf8")) as Committed;
+  const latest = (b: Committed["bugs"][number]): string | undefined =>
+    [...b.checks].sort((x, y) => y.game_build.localeCompare(x.game_build, "en", { numeric: true }))[0]?.result;
+  const open_ = committed.bugs.filter((b) => latest(b) !== "fixed");
   await open(page, { lang: "en", hash: "#bugs" });
   await expect(page.locator("#page h1")).toHaveText(en["bugs.title"]!);
   await expect(page.locator(".bugwarn")).toContainText(en["bugs.warnTitle"]!);
   await expect(page.locator(".bugwarn")).toContainText("The Indie Stone has not confirmed them");
   if (committed.bugs.length === 0) await expect(page.locator("#buglist")).toHaveText(en["bugs.empty"]!);
-  else await expect(page.locator(".bug")).not.toHaveCount(0);
+  else if (open_.length === 0) await expect(page.locator("#buglist")).toHaveText(en["bugs.allFixed"]!);
+  else await expect(page.locator(".bug")).toHaveCount(open_.length);
+  // Every committed bug shows once fixed ones are asked for, with its title.
+  await page.locator("#bugfixed").check();
+  await expect(page.locator(".bug")).toHaveCount(committed.bugs.length);
+  await page.locator("#bugfixed").uncheck();
   noErrors();
 });
 
