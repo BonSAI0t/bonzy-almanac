@@ -54,7 +54,8 @@ class Committed(unittest.TestCase):
         text = open(os.path.join(DATA, "map.json"), encoding="utf-8").read()
         doc = json.loads(text)
         self.assertEqual(schema.validate("MapData", doc), [])
-        self.assertEqual(doc["game_build"], META["game_build"])
+        # a scan of the map files stays valid until the map changes; never newer than the data
+        self.assertLessEqual(schema._build_key(doc["game_build"]), schema._build_key(META["game_build"]))
         self.assertEqual(len([label for label in doc["labels"] if label["kind"] == "town"]), 12)
         self.assertEqual(text, mapstage.dump(doc))
 

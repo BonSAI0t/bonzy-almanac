@@ -23,6 +23,11 @@ ROOT = os.path.dirname(HERE)
 STR, NUM, INT, BOOL = ("str",), ("num",), ("int",), ("bool",)
 
 
+
+def _build_key(build: str) -> tuple[int, ...]:
+    """A game build such as "42.23.0" as numbers, for comparing builds."""
+    return tuple(int(n) for n in build.split(".") if n.isdigit())
+
 def L(t):  # list
     return ("list", t)
 
@@ -288,14 +293,14 @@ def main(argv: list[str]) -> int:
             items = json.load(open(core_p, encoding="utf-8"))["items"]
             build = json.load(open(meta_p, encoding="utf-8"))["game_build"]
             errs += [f"traps.json: {t['item']} is not an item" for t in traps["traps"] if t["item"] not in items]
-            if traps["game_build"] != build:
-                errs.append(f"traps.json is of {traps['game_build']}, meta.json is {build}")
+            if _build_key(traps["game_build"]) > _build_key(build):
+                errs.append(f"traps.json is of {traps['game_build']}, newer than meta.json's {build}")
     map_p = os.path.join(data, "map.json")
     if os.path.exists(map_p):
         mapdata = json.load(open(map_p, encoding="utf-8"))
         errs += validate("MapData", mapdata)
-        if os.path.exists(meta_p) and mapdata.get("game_build") != json.load(open(meta_p, encoding="utf-8"))["game_build"]:
-            errs.append("map.json is of another game build than meta.json")
+        if os.path.exists(meta_p) and _build_key(mapdata.get("game_build", "")) > _build_key(json.load(open(meta_p, encoding="utf-8"))["game_build"]):
+            errs.append("map.json is of a newer game build than meta.json")
     icons_p = os.path.join(data, "icons.json")
     if os.path.exists(icons_p):
         icons = json.load(open(icons_p, encoding="utf-8"))

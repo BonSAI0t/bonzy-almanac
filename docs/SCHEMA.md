@@ -245,7 +245,7 @@ Written by `parser/traps.py` from the lab's offline map scan (DATA.md, Map expor
 ```ts
 interface Traps {
   schema: number;
-  game_build: string;                 // must equal meta.json's
+  game_build: string;                 // the build whose map files were scanned; not newer than meta.json's (a patch that leaves the map alone keeps the scan)
   scanned_at: string;                 // the day the lab ran the scan
   scan: string;                       // "sha256:…" of the scan CSV
   left_out: { basement: number; decoration: number };   // rows not published, by reason
@@ -276,7 +276,7 @@ Written by `parser/map.py` from the lab dashboard's map data (DATA.md, Map expor
 ```ts
 interface MapData {
   schema: number;
-  game_build: string;                 // must equal meta.json's
+  game_build: string;                 // the build the tiles and labels were read from; not newer than meta.json's; tile addresses use it
   tile: number;                       // tile size in pixels (256)
   extent: { x: number; y: number };   // the hand-made map, in squares from 0,0
   labels: MapLabel[];                 // sorted by kind, name, x, y

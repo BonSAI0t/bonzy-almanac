@@ -54,7 +54,8 @@ class Committed(unittest.TestCase):
     def test_the_committed_file_is_valid_and_of_this_build(self) -> None:
         doc = json.load(open(os.path.join(DATA, "traps.json"), encoding="utf-8"))
         self.assertEqual(schema.validate("Traps", doc), [])
-        self.assertEqual(doc["game_build"], META["game_build"])
+        # a scan of the map files stays valid until the map changes; never newer than the data
+        self.assertLessEqual(schema._build_key(doc["game_build"]), schema._build_key(META["game_build"]))
         self.assertEqual(len(doc["traps"]), 79)
         self.assertEqual(doc["left_out"], {"basement": 8, "decoration": 13})
         self.assertTrue(all(t["item"] in CORE["items"] for t in doc["traps"]))
