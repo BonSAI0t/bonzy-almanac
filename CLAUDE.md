@@ -73,7 +73,7 @@ python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Reci
 - **Committed `data/`** is build 42.23.0 (Steam patch of Dec 15, 2026), parsed with `--parsed-at 2026-12-15`: every item the scripts define (5,093), 1,166 recipes. `data/changes/42.23.0.json` lists its 45 game changes from 42.22.2, with notes. `data/traps.json` is the lab's 42.23.0 rescan of Dec 18, 2026 (the map's traps are unchanged); `data/map.json` and its tiles stay 42.22.2, since the patch left the map images and labels alone (allowed: never newer than the data).
   - Output is byte-identical whatever the Python hash seed, and the same on the cloud copy as on Rob's PC.
 - **Committed `data/changes/42.22.2.json`** is the first changelog: v1's Nov 27 data against the baseline. 1,910 entries, all `"source": "parser"`, each a listed correction.
-- **Waiting on the lab:** in-game checks of the 38 effect labels (`oncreate.json` records move from "code" to "code+game"). Lab requests go to the lab's architect session (SendMessage); the overseer renews daily.
+- **Waiting on the lab:** in-game checks of the 38 effect labels (`oncreate.json` records move from "code" to "code+game"); the research_rule and mapper_outputs datasets (Rob confirmed Dec 18, 2026; expected values in `lab/expected/42.23.0.json`), whose files ingest with `--lab`. Lab requests go to the lab's architect session (SendMessage); the overseer renews daily.
 
 ## Next, in order
 
@@ -81,7 +81,7 @@ python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Reci
 
 Show Rob screenshots at 420 and 1200 px when a phase or a page is done; layout and wording are his call.
 Not yours to start:
-- `lab/sandbox-profile.json` and the fact-check specs come from the lab side. Until the profile exists, ingest rejects every lab file, by design.
+- The fact-check specs come from the lab side. `lab/sandbox-profile.json` (approved Dec 18, 2026) is the lab's file, committed byte-for-byte: never edit it.
 - The patch-day pipeline (D11).
 
 ## Rules that bite
