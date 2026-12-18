@@ -30,6 +30,7 @@
   "footer.license": "Oldalkód © 2026 BonSAI0t, {mit}. A receptadatok, nevek, ikonok és térképképek a Project Zomboid játékfájljaiból származnak, © The Indie Stone, és nem tartoznak e licenc alá. Ez rajongói projekt, nem kapcsolódik a The Indie Stone-hoz, és nem ők támogatják. Zászlók: flag-icons (MIT).",
   "footer.mit": "MIT-licenc",
   "footer.views": "{n} megtekintés",
+  "footer.build": "Oldal verziója {n} · {id}",
   "legend.inventiveAlt": "A Találékony tulajdonság ikonja",
   "legend.inventive": "Találékony: automatikus tanulás 1 szinttel előbb, kutatás 2 szinttel előbb",
   "legend.caveatLabel": "Megjegyzés:",

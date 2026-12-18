@@ -30,6 +30,7 @@
   "footer.license": "Sivun koodi © 2026 BonSAI0t, {mit}. Reseptitiedot, nimet, kuvakkeet ja karttakuvat ovat Project Zomboidin pelitiedostoista, © The Indie Stone, eikä tämä lisenssi koske niitä. Tämä on faniprojekti, joka ei liity The Indie Stoneen eikä ole sen hyväksymä. Liput: flag-icons (MIT).",
   "footer.mit": "MIT-lisenssi",
   "footer.views": "{n} katselukertaa",
+  "footer.build": "Sivuston koontiversio {n} · {id}",
   "legend.inventiveAlt": "Kekseliäs-ominaisuuden kuvake",
   "legend.inventive": "Kekseliäs: automaattinen oppiminen 1 tasoa aiemmin, tutkiminen 2 tasoa aiemmin",
   "legend.caveatLabel": "Huom:",

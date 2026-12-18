@@ -30,6 +30,7 @@
   "footer.license": "페이지 코드 © 2026 BonSAI0t, {mit}. 제작법 데이터, 이름, 아이콘, 지도 이미지은 Project Zomboid 게임 파일에서 가져왔으며 © The Indie Stone이고 이 라이선스에 포함되지 않습니다. 팬 프로젝트이며 The Indie Stone과 관련이 없고 승인받지 않았습니다. 국기 이미지: flag-icons (MIT).",
   "footer.mit": "MIT 라이선스",
   "footer.views": "조회수 {n}",
+  "footer.build": "사이트 빌드 {n} · {id}",
   "legend.inventiveAlt": "발명가 특성 아이콘",
   "legend.inventive": "발명가: 자동 습득 1단계 일찍, 연구 2단계 일찍",
   "legend.caveatLabel": "참고:",

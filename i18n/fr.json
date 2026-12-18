@@ -30,6 +30,7 @@
   "footer.license": "Code de la page © 2026 BonSAI0t, {mit}. Les données de recettes, les noms, les icônes et les images de la carte proviennent des fichiers de Project Zomboid, © The Indie Stone, et ne sont pas couverts par cette licence. Projet de fan, non affilié à The Indie Stone ni approuvé par eux. Drapeaux : flag-icons (MIT).",
   "footer.mit": "licence MIT",
   "footer.views": "{n} vues",
+  "footer.build": "Version du site {n} · {id}",
   "legend.inventiveAlt": "Icône du trait Inventif",
   "legend.inventive": "Inventif : apprentissage auto 1 niveau plus tôt, recherche 2 niveaux plus tôt",
   "legend.caveatLabel": "Attention :",

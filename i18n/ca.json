@@ -30,6 +30,7 @@
   "footer.license": "Codi de la pàgina © 2026 BonSAI0t, {mit}. Les dades de receptes, els noms, les icones i les imatges del mapa provenen dels fitxers de Project Zomboid, © The Indie Stone, i no estan coberts per aquesta llicència. És un projecte de fans, sense relació amb The Indie Stone ni avalat per ells. Banderes: flag-icons (MIT).",
   "footer.mit": "llicència MIT",
   "footer.views": "{n} visites",
+  "footer.build": "Versió del lloc {n} · {id}",
   "legend.inventiveAlt": "Icona del tret Inventiu",
   "legend.inventive": "Inventiu: aprenentatge automàtic 1 nivell abans, investigació 2 nivells abans",
   "legend.caveatLabel": "Avís:",

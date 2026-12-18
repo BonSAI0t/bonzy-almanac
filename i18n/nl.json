@@ -30,6 +30,7 @@
   "footer.license": "Paginacode © 2026 BonSAI0t, {mit}. Receptgegevens, namen, pictogrammen en kaartafbeeldingen komen uit de spelbestanden van Project Zomboid, © The Indie Stone, en vallen niet onder die licentie. Dit is een fanproject, niet verbonden aan of goedgekeurd door The Indie Stone. Vlaggen: flag-icons (MIT).",
   "footer.mit": "MIT-licentie",
   "footer.views": "{n} weergaven",
+  "footer.build": "Sitebuild {n} · {id}",
   "legend.inventiveAlt": "Pictogram van de eigenschap Inventief",
   "legend.inventive": "Inventief: automatisch leren 1 niveau eerder, onderzoeken 2 niveaus eerder",
   "legend.caveatLabel": "Let op:",

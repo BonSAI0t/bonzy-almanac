@@ -30,6 +30,7 @@
   "footer.license": "Kod strony © 2026 BonSAI0t, {mit}. Dane receptur, nazwy, ikony i obrazy mapy pochodzą z plików Project Zomboid, © The Indie Stone, i nie są objęte tą licencją. To projekt fanowski, niezwiązany z The Indie Stone ani przez nich niepopierany. Flagi: flag-icons (MIT).",
   "footer.mit": "licencja MIT",
   "footer.views": "Wyświetlenia: {n}",
+  "footer.build": "Wersja strony {n} · {id}",
   "legend.inventiveAlt": "Ikona cechy Pomysłowość",
   "legend.inventive": "Pomysłowość: automatyczna nauka 1 poziom wcześniej, badanie 2 poziomy wcześniej",
   "legend.caveatLabel": "Uwaga:",

@@ -30,6 +30,7 @@
   "footer.license": "Page code © 2026 BonSAI0t, {mit}. Recipe data, names, icons and map images come from Project Zomboid game files, © The Indie Stone, and are not covered by that license. This is a fan project, not affiliated with or endorsed by The Indie Stone. Flag images: flag-icons (MIT).",
   "footer.mit": "MIT License",
   "footer.views": "{n} views",
+  "footer.build": "Site build {n} · {id}",
   "legend.inventiveAlt": "Inventive trait icon",
   "legend.inventive": "Inventive trait: auto-learn 1 level lower, research 2 levels lower",
   "legend.caveatLabel": "Caveat:",

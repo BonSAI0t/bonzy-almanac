@@ -30,6 +30,7 @@
   "footer.license": "页面代码 © 2026 BonSAI0t，{mit}。配方数据、名称、图标和地图图片来自 Project Zomboid 游戏文件，© The Indie Stone，不受该许可约束。这是粉丝项目，与 The Indie Stone 无关，也未获其认可。旗帜图片：flag-icons（MIT）。",
   "footer.mit": "MIT 许可证",
   "footer.views": "浏览量 {n}",
+  "footer.build": "网站版本 {n} · {id}",
   "legend.inventiveAlt": "创新者特质图标",
   "legend.inventive": "创新者：自动学习低 1 级，研究低 2 级",
   "legend.caveatLabel": "注意：",

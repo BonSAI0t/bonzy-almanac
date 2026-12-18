@@ -30,6 +30,7 @@
   "footer.license": "Sidekode © 2026 BonSAI0t, {mit}. Oppskriftsdata, navn, ikoner og kartbilder kommer fra spillfilene til Project Zomboid, © The Indie Stone, og dekkes ikke av den lisensen. Dette er et fanprosjekt, ikke tilknyttet eller godkjent av The Indie Stone. Flagg: flag-icons (MIT).",
   "footer.mit": "MIT-lisens",
   "footer.views": "{n} visninger",
+  "footer.build": "Nettstedsversjon {n} · {id}",
   "legend.inventiveAlt": "Ikon for egenskapen Oppfinnsom",
   "legend.inventive": "Oppfinnsom: lærer automatisk 1 nivå tidligere, forsker 2 nivåer tidligere",
   "legend.caveatLabel": "Merk:",

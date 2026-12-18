@@ -30,6 +30,7 @@
   "footer.license": "Seitencode © 2026 BonSAI0t, {mit}. Rezeptdaten, Namen, Symbole und Kartenbilder stammen aus den Spieldateien von Project Zomboid, © The Indie Stone, und fallen nicht unter diese Lizenz. Dies ist ein Fanprojekt, nicht mit The Indie Stone verbunden oder von ihnen unterstützt. Flaggenbilder: flag-icons (MIT).",
   "footer.mit": "MIT-Lizenz",
   "footer.views": "{n} Aufrufe",
+  "footer.build": "Website-Build {n} · {id}",
   "legend.inventiveAlt": "Symbol der Eigenschaft Erfinderisch",
   "legend.inventive": "Erfinderisch: automatisch lernen 1 Stufe früher, erforschen 2 Stufen früher",
   "legend.caveatLabel": "Hinweis:",

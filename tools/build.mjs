@@ -1,8 +1,20 @@
 // Bundles web/src into dist/ and copies the static files, the data and the UI strings beside it.
 import { build } from "esbuild";
+import { execSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 
 const out = "dist";
+
+// The build stamp in every footer: how many commits the built repo has (rises with every push) and the commit's
+// short id. The deploy checks out the whole history so the count is right; without git both are "dev".
+const git = (args) => {
+  try {
+    return execSync(`git ${args}`, { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+  } catch {
+    return "dev";
+  }
+};
+const stamp = { n: git("rev-list --count HEAD"), id: git("rev-parse --short=7 HEAD"), full: git("rev-parse HEAD") };
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
@@ -13,6 +25,7 @@ await build({
   target: "es2020",
   outdir: out,
   sourcemap: true,
+  define: { __BUILD__: JSON.stringify(stamp) },
   logLevel: "info",
 });
 await build({

@@ -183,3 +183,14 @@ test("every page's footer carries The Indie Stone's credit, in English, with bot
     await expect(credit.locator("a").nth(1)).toHaveAttribute("href", "https://projectzomboid.com/blog/support/terms-conditions/");
   }
 });
+
+for (const [code, hash] of [["en", "#items"], ["de", "#traps"]] as const) {
+  test(`every footer shows the build number and commit of the built repo, linked to that commit (${code})`, async ({ page }) => {
+    const { execSync } = await import("node:child_process");
+    const n = execSync("git rev-list --count HEAD").toString().trim();
+    const full = execSync("git rev-parse HEAD").toString().trim();
+    await open(page, { lang: code, hash });
+    await expect(page.locator(".foot .build")).toHaveText((strings(code)["footer.build"] as string).replace("{n}", n).replace("{id}", full.slice(0, 7)));
+    await expect(page.locator(".foot .build a")).toHaveAttribute("href", `https://github.com/BonSAI0t/bonzy-almanac/commit/${full}`);
+  });
+}

@@ -30,6 +30,7 @@
   "footer.license": "Código da página © 2026 BonSAI0t, {mit}. Dados de receitas, nomes, ícones e imagens do mapa vêm dos arquivos do Project Zomboid, © The Indie Stone, e não são cobertos por essa licença. Projeto de fã, sem vínculo nem endosso da The Indie Stone. Bandeiras: flag-icons (MIT).",
   "footer.mit": "licença MIT",
   "footer.views": "{n} visualizações",
+  "footer.build": "Versão do site {n} · {id}",
   "legend.inventiveAlt": "Ícone da característica Inventor",
   "legend.inventive": "Inventor: aprende automaticamente 1 nível antes, pesquisa 2 níveis antes",
   "legend.caveatLabel": "Aviso:",

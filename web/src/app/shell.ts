@@ -93,6 +93,7 @@ export function mountShell(app: HTMLElement, options: ShellOptions): Shell {
         <p>${tHtml("footer.license", { mit: html`<a href="${config.mitUrl}" rel="noopener">${t("footer.mit")}</a>` })}</p>
         ${indieCreditHtml("indiecredit")}
         <p class="views" hidden></p>
+        <p class="build">${tHtml("footer.build", { n: __BUILD__.n, id: __BUILD__.full === "dev" ? __BUILD__.id : html`<a href="${config.repoUrl}/commit/${__BUILD__.full}" rel="noopener"><code>${__BUILD__.id}</code></a>` })}</p>
       </footer>`,
   );
 

@@ -30,6 +30,7 @@
   "footer.license": "โค้ดของหน้า © 2026 BonSAI0t, {mit} ข้อมูลสูตร ชื่อ ไอคอน และภาพแผนที่มาจากไฟล์เกม Project Zomboid © The Indie Stone และไม่อยู่ภายใต้สัญญาอนุญาตนั้น นี่เป็นโปรเจกต์ของแฟน ไม่ได้เกี่ยวข้องหรือได้รับการรับรองจาก The Indie Stone ภาพธง: flag-icons (MIT)",
   "footer.mit": "สัญญาอนุญาต MIT",
   "footer.views": "เข้าชม {n} ครั้ง",
+  "footer.build": "เวอร์ชันเว็บไซต์ {n} · {id}",
   "legend.inventiveAlt": "ไอคอนคุณลักษณะช่างคิดค้น",
   "legend.inventive": "ช่างคิดค้น: เรียนรู้อัตโนมัติเร็วขึ้น 1 ระดับ ค้นคว้าเร็วขึ้น 2 ระดับ",
   "legend.caveatLabel": "หมายเหตุ:",

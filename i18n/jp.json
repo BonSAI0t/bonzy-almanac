@@ -30,6 +30,7 @@
   "footer.license": "ページのコード © 2026 BonSAI0t、{mit}。レシピデータ、名前、アイコン、マップ画像は Project Zomboid のゲームファイル由来で © The Indie Stone であり、このライセンスの対象外です。これはファンプロジェクトで、The Indie Stone とは無関係であり、公認も受けていません。国旗画像：flag-icons（MIT）。",
   "footer.mit": "MIT ライセンス",
   "footer.views": "閲覧数 {n}",
+  "footer.build": "サイトのビルド {n} · {id}",
   "legend.inventiveAlt": "ひらめき特性のアイコン",
   "legend.inventive": "ひらめき：自動習得が 1 レベル早く、研究が 2 レベル早くなる",
   "legend.caveatLabel": "注意：",

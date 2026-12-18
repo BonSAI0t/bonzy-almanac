@@ -30,6 +30,7 @@
   "footer.license": "Код страницы © 2026 BonSAI0t, {mit}. Данные рецептов, названия, значки и изображения карты взяты из файлов Project Zomboid, © The Indie Stone, и не подпадают под эту лицензию. Это фанатский проект, не связанный с The Indie Stone и не одобренный ими. Флаги: flag-icons (MIT).",
   "footer.mit": "лицензия MIT",
   "footer.views": "Просмотров: {n}",
+  "footer.build": "Сборка сайта {n} · {id}",
   "legend.inventiveAlt": "Значок черты «Изобретательный»",
   "legend.inventive": "Изобретательный: автоизучение на 1 уровень раньше, исследование на 2 уровня раньше",
   "legend.caveatLabel": "Оговорка:",

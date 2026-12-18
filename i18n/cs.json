@@ -30,6 +30,7 @@
   "footer.license": "Kód stránky © 2026 BonSAI0t, {mit}. Data receptů, názvy, ikony a obrázky mapy pocházejí z herních souborů Project Zomboid, © The Indie Stone, a tato licence se na ně nevztahuje. Jde o fanouškovský projekt, který není spojen s The Indie Stone ani jimi schválen. Vlajky: flag-icons (MIT).",
   "footer.mit": "licence MIT",
   "footer.views": "Zobrazení: {n}",
+  "footer.build": "Sestavení webu {n} · {id}",
   "legend.inventiveAlt": "Ikona vlastnosti Vynalézavý",
   "legend.inventive": "Vynalézavý: automatické učení o 1 úroveň dřív, výzkum o 2 úrovně dřív",
   "legend.caveatLabel": "Upozornění:",

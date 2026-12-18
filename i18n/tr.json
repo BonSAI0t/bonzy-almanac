@@ -30,6 +30,7 @@
   "footer.license": "Sayfa kodu © 2026 BonSAI0t, {mit}. Tarif verileri, adlar, simgeler ve harita görselleri Project Zomboid oyun dosyalarından gelir, © The Indie Stone, ve bu lisansa dahil değildir. Bu bir hayran projesidir; The Indie Stone ile bağlantılı değildir ve onlarca onaylanmamıştır. Bayrak görselleri: flag-icons (MIT).",
   "footer.mit": "MIT Lisansı",
   "footer.views": "{n} görüntülenme",
+  "footer.build": "Site sürümü {n} · {id}",
   "legend.inventiveAlt": "Mucit özelliği simgesi",
   "legend.inventive": "Mucit: otomatik öğrenme 1 seviye önce, araştırma 2 seviye önce",
   "legend.caveatLabel": "Not:",

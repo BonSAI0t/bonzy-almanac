@@ -30,6 +30,7 @@
   "footer.license": "Codul paginii © 2026 BonSAI0t, {mit}. Datele rețetelor, numele, pictogramele și imaginile hărții provin din fișierele Project Zomboid, © The Indie Stone, și nu sunt acoperite de această licență. Este un proiect de fani, neafiliat și neaprobat de The Indie Stone. Steaguri: flag-icons (MIT).",
   "footer.mit": "licența MIT",
   "footer.views": "{n} vizualizări",
+  "footer.build": "Versiunea site-ului {n} · {id}",
   "legend.inventiveAlt": "Pictograma trăsăturii Inventiv",
   "legend.inventive": "Inventiv: învățare automată cu 1 nivel mai devreme, cercetare cu 2 niveluri mai devreme",
   "legend.caveatLabel": "Atenție:",
