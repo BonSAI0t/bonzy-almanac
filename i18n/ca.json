@@ -279,7 +279,6 @@
   "xp.noRecipes": "Cap recepta dona XP en aquesta habilitat.",
   "xp.books": "Llibres d'habilitat",
   "xp.bookLevels": "nivells {a}–{b}",
-  "xp.bookNote": "Llegit fins al final, un llibre multiplica l'XP que guanya aquesta habilitat mentre el teu nivell és dins dels nivells del llibre; llegit en part, en dona una part. El pots llegir quan el teu nivell és com a màxim un per sota del seu primer nivell.",
   "xp.levels": "XP necessària per nivell",
   "xp.level": "Nivell",
   "xp.forLevel": "Aquest nivell",
@@ -291,7 +290,6 @@
   "xp.mult.crafty": "Manyós ×1,3 en habilitats d'Elaboració.",
   "xp.mult.strength": "Força ×1,5 mentre la teva proteïna és entre 50 i 300, ×0,7 per sota de −300.",
   "xp.mult.fitness": "Estat físic: cap XP a partir del nivell 6 amb Xuclat, Obés o Raquític, ni a partir del nivell 9 amb Sobrepes.",
-  "xp.mult.book": "Llibre d'habilitat: el seu multiplicador, mentre el teu nivell és dins dels nivells del llibre.",
   "xp.mult.sandbox": "Configuració del servidor: el multiplicador d'XP del sandbox, un per a totes les habilitats o un per habilitat.",
   "xp.mult.asleep": "Cap XP mentre dorms, i cap més enllà del nivell 10.",
   "xp.amountsNote": "S'apliquen en aquest ordre: bonificació inicial, trets, llibre, configuració del servidor.",
@@ -312,7 +310,7 @@
   "xp.nothing": "res, només eines",
   "xp.drainUse": "{item}: {n} dels seus usos",
   "xp.noPick": "Encara no hi ha cap recepta: primer puja de nivell d'una altra manera.",
-  "xp.planNote": "Millor opció: el màxim d'XP per objecte gastat entre les receptes disponibles en aquest nivell. Les fabricacions s'arrodoneixen a l'alça, amb el multiplicador de dalt, sense llibres ni opcions del servidor.",
+  "xp.learnFirst": "aprèn-la primer",
   "xp.renew": "Renovable: tot el que es gasta es pot recol·lectar, conrear, pescar o obtenir d'animals, o és aigua",
   "xp.repairs": "Només quan un objecte ho necessita: reparacions i esmolada. No es poden repetir a voluntat.",
   "suggest.intro": "Una idea per al lloc, o alguna cosa que no està bé? Omple això i el botó ho obre a GitHub, a punt per publicar. Necessites un compte gratuït de GitHub, i el que hi publiquis és públic.",
@@ -327,5 +325,8 @@
   "suggest.send": "Obrir a GitHub",
   "suggest.existing": "Veure què han suggerit altres",
   "suggest.note": "Des d'aquesta pàgina no s'envia res: GitHub et mostra primer el text, i només es publica quan hi prems \"Submit\".",
-  "build.traits.comesWith": "De {x}"
+  "build.traits.comesWith": "De {x}",
+  "xp.planNote": "Millor opció: el màxim d'XP per objecte gastat entre les receptes disponibles en aquest nivell. Una recepta marcada amb «aprèn-la primer» s'ha d'aprendre (d'una revista, investigant o per un tret) abans de poder-la fer. Les fabricacions s'arrodoneixen a l'alça, amb el multiplicador de dalt, sense llibres ni opcions del servidor.",
+  "xp.bookNote": "Llegit fins al final, un llibre multiplica l'XP que guanya aquesta habilitat des d'un nivell per sota del seu primer nivell fins que arribes al seu últim; llegit en part, en dona una part. El pots llegir des d'un nivell per sota del seu primer nivell fins que arribes al seu últim.",
+  "xp.mult.book": "Llibre d'habilitat: el seu multiplicador, des d'un nivell per sota del primer nivell del llibre fins que arribes al seu últim."
 }

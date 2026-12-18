@@ -279,7 +279,6 @@
   "xp.noRecipes": "Bu beceride hiçbir tarif XP vermez.",
   "xp.books": "Beceri kitapları",
   "xp.bookLevels": "{a}–{b}. seviyeler",
-  "xp.bookNote": "Sonuna kadar okunan bir kitap, seviyen kitabın seviyeleri içindeyken bu becerinin kazandığı XP'yi çarpar; kısmen okunursa bunun bir kısmını verir. Seviyen kitabın ilk seviyesinin en fazla bir altındayken okuyabilirsin.",
   "xp.levels": "Seviye başına gereken XP",
   "xp.level": "Seviye",
   "xp.forLevel": "Bu seviye",
@@ -291,7 +290,6 @@
   "xp.mult.crafty": "Eli Yatkın ×1,3, Üretkenlik becerilerinde.",
   "xp.mult.strength": "Güç, proteinin 50 ile 300 arasındayken ×1,5, −300'ün altında ×0,7.",
   "xp.mult.fitness": "Fitness: Sıska, Obez veya Çok Zayıf iken 6. seviye ve üstünde, Şişman iken 9. seviye ve üstünde XP yok.",
-  "xp.mult.book": "Beceri kitabı: seviyen kitabın seviyeleri içindeyken kitabın çarpanı.",
   "xp.mult.sandbox": "Sunucu ayarları: sandbox XP çarpanı, tüm beceriler için bir tane ya da her beceri için ayrı.",
   "xp.mult.asleep": "Uyurken XP yok, 10. seviyenin üstünde de yok.",
   "xp.amountsNote": "Şu sırayla uygulanırlar: başlangıç bonusu, özellikler, kitap, sunucu ayarları.",
@@ -312,7 +310,7 @@
   "xp.nothing": "hiçbir şey, yalnızca aletler",
   "xp.drainUse": "{item}: kullanımlarından {n}",
   "xp.noPick": "Henüz tarif yok: önce başka bir yolla seviye atla.",
-  "xp.planNote": "En iyi seçim: o seviyede açık tarifler arasında tüketilen eşya başına en çok XP veren. Üretim sayısı yukarı yuvarlanır; yukarıdaki çarpanla, kitaplar ve sunucu ayarları olmadan hesaplanır.",
+  "xp.learnFirst": "önce öğren",
   "xp.renew": "Yenilenebilir: tüketilen her şey toplayarak, tarımla, balık tutarak ya da hayvanlardan elde edilebilir veya sudur",
   "xp.repairs": "Yalnızca bir eşya ihtiyaç duyduğunda: onarım ve bileme. İstenildiği kadar tekrarlanamaz.",
   "suggest.intro": "Site için bir fikrin mi var, yoksa yanlış bir şey mi gördün? Bunu doldur, düğme onu GitHub'da paylaşılmaya hazır şekilde açsın. Ücretsiz bir GitHub hesabına ihtiyacın var ve orada paylaştıkların herkese açıktır.",
@@ -327,5 +325,8 @@
   "suggest.send": "GitHub'da aç",
   "suggest.existing": "Başkalarının önerilerini gör",
   "suggest.note": "Bu sayfadan hiçbir şey gönderilmez: GitHub önce metnini gösterir ve ancak orada \"Submit\"e bastığında paylaşılır.",
-  "build.traits.comesWith": "{x} özelliğinden"
+  "build.traits.comesWith": "{x} özelliğinden",
+  "xp.planNote": "En iyi seçim: o seviyede açık tarifler arasında tüketilen eşya başına en çok XP veren. “önce öğren” işaretli bir tarifi yapabilmek için önce onu öğrenmen gerekir (bir dergiden, araştırmayla ya da bir özellikten). Üretim sayısı yukarı yuvarlanır; yukarıdaki çarpanla, kitaplar ve sunucu ayarları olmadan hesaplanır.",
+  "xp.bookNote": "Sonuna kadar okunan bir kitap, bu becerinin kazandığı XP'yi kitabın ilk seviyesinin bir altından son seviyesine ulaşana kadar çarpar; kısmen okunursa bunun bir kısmını verir. Kitabın ilk seviyesinin bir altından son seviyesine ulaşana kadar okuyabilirsin.",
+  "xp.mult.book": "Beceri kitabı: kitabın ilk seviyesinin bir altından son seviyesine ulaşana kadar kitabın çarpanı."
 }

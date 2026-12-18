@@ -110,7 +110,7 @@ Every run writes `parser/out/report.json` (and a readable `.md`), not committed 
 - Every `unknown` recipe with its reason.
 - Mapper blocks referenced but not found, and lines that didn't parse.
 - Per mapped recipe: ids the keyed input (the input line whose `mappers[...]` names the mapper) accepts that have no pair and no default; and pairs whose input the keyed line doesn't accept.
-- Duplicate item definitions (13 ids in 42.22.2; "later wins" is unverified and goes into the lab's first dataset).
+- Duplicate item definitions (13 ids in 42.22.2; "later wins" is read from the code, checked against 42.23.0, and unverified in game; it goes into the lab's first dataset).
 
 The run fails if `unknown` grows versus the previous run without a matching note.
 

@@ -279,7 +279,6 @@
   "xp.noRecipes": "Egy recept sem ad XP-t ebben a képességben.",
   "xp.books": "Képességkönyvek",
   "xp.bookLevels": "{a}–{b}. szint",
-  "xp.bookNote": "Végigolvasva a könyv megszorozza a képességben szerzett XP-t, amíg a szinted a könyv szintjein belül van; részben olvasva ennek egy részét adja. Akkor olvashatod el, ha a szinted legfeljebb eggyel kisebb a könyv első szintjénél.",
   "xp.levels": "Szintenként szükséges XP",
   "xp.level": "Szint",
   "xp.forLevel": "Ehhez a szinthez",
@@ -291,7 +290,6 @@
   "xp.mult.crafty": "Ezermester ×1,3 az Ügyesség képességeire.",
   "xp.mult.strength": "Erőnlét ×1,5, amíg a fehérjeszinted 50 és 300 között van, ×0,7 −300 alatt.",
   "xp.mult.fitness": "Állóképesség: nincs XP a 6. szinttől, ha Csont sovány, Elhízott vagy Nagyon sovány vagy, illetve a 9. szinttől, ha Túlsúlyos vagy.",
-  "xp.mult.book": "Képességkönyv: a szorzója, amíg a szinted a könyv szintjein belül van.",
   "xp.mult.sandbox": "Szerverbeállítások: a sandbox XP-szorzó, egy az összes képességre vagy képességenként egy.",
   "xp.mult.asleep": "Alvás közben nincs XP, és a 10. szint fölött sem.",
   "xp.amountsNote": "Ebben a sorrendben érvényesülnek: kezdő bónusz, tulajdonságok, könyv, szerverbeállítások.",
@@ -312,7 +310,7 @@
   "xp.nothing": "semmit, csak szerszámokat",
   "xp.drainUse": "{item}: {n} használat belőle",
   "xp.noPick": "Még nincs recept: előbb lépj szintet más módon.",
-  "xp.planNote": "Legjobb választás: az adott szinten elérhető receptek közül az, amelyik a legtöbb XP-t adja elhasznált tárgyanként. A készítések száma felfelé van kerekítve, a fenti szorzóval, könyvek és szerverbeállítások nélkül.",
+  "xp.learnFirst": "előbb tanuld meg",
   "xp.renew": "Megújuló: minden elhasznált dolog gyűjthető, termeszthető, kifogható vagy állatokból nyerhető, vagy víz",
   "xp.repairs": "Csak ha egy tárgynak szüksége van rá: javítás és élezés. Nem ismételhető tetszés szerint.",
   "suggest.intro": "Van egy ötleted az oldalhoz, vagy valami hibás? Töltsd ki ezt, és a gomb megnyitja a GitHubon, küldésre készen. Ingyenes GitHub-fiók kell hozzá, és amit ott közzéteszel, az nyilvános.",
@@ -327,5 +325,8 @@
   "suggest.send": "Megnyitás a GitHubon",
   "suggest.existing": "Mások javaslatai",
   "suggest.note": "Erről az oldalról semmi nem kerül elküldésre: a GitHub először megmutatja a szövegedet, és csak akkor teszi közzé, ha ott megnyomod a „Submit” gombot.",
-  "build.traits.comesWith": "A(z) {x} jellemzőből"
+  "build.traits.comesWith": "A(z) {x} jellemzőből",
+  "xp.planNote": "Legjobb választás: az adott szinten elérhető receptek közül az, amelyik a legtöbb XP-t adja elhasznált tárgyanként. Az „előbb tanuld meg” jelölésű receptet meg kell tanulnod (magazinból, kutatással vagy tulajdonságtól), mielőtt elkészíthetnéd. A készítések száma felfelé van kerekítve, a fenti szorzóval, könyvek és szerverbeállítások nélkül.",
+  "xp.bookNote": "Végigolvasva a könyv megszorozza a képességben szerzett XP-t az első szintje alatti egy szinttől addig, amíg el nem éred az utolsó szintjét; részben olvasva ennek egy részét adja. Az első szintje alatti egy szinttől olvashatod, amíg el nem éred az utolsó szintjét.",
+  "xp.mult.book": "Képességkönyv: a szorzója, a könyv első szintje alatti egy szinttől addig, amíg el nem éred az utolsó szintjét."
 }

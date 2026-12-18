@@ -279,7 +279,6 @@
   "xp.noRecipes": "Nessuna ricetta dà PE in questa abilità.",
   "xp.books": "Libri di abilità",
   "xp.bookLevels": "livelli {a}–{b}",
-  "xp.bookNote": "Letto fino in fondo, un libro moltiplica i PE guadagnati in questa abilità finché il tuo livello rientra nei livelli del libro; letto in parte, ne dà una parte. Puoi leggerlo quando il tuo livello è al massimo uno sotto il suo primo livello.",
   "xp.levels": "PE necessari per livello",
   "xp.level": "Livello",
   "xp.forLevel": "Questo livello",
@@ -291,7 +290,6 @@
   "xp.mult.crafty": "Ingegnoso ×1,3 sulle abilità di Creazione.",
   "xp.mult.strength": "Forza ×1,5 finché le tue proteine sono tra 50 e 300, ×0,7 sotto −300.",
   "xp.mult.fitness": "Forma fisica: nessun PE dal livello 6 in su se sei Emaciato, Obeso o Molto sottopeso, né dal livello 9 in su se sei Sovrappeso.",
-  "xp.mult.book": "Libro di abilità: il suo moltiplicatore, finché il tuo livello rientra nei livelli del libro.",
   "xp.mult.sandbox": "Impostazioni del server: il moltiplicatore PE della sandbox, uno per tutte le abilità o uno per abilità.",
   "xp.mult.asleep": "Nessun PE mentre dormi, né oltre il livello 10.",
   "xp.amountsNote": "Si applicano in questo ordine: bonus iniziale, tratti, libro, impostazioni del server.",
@@ -312,7 +310,7 @@
   "xp.nothing": "niente, solo attrezzi",
   "xp.drainUse": "{item}: {n} dei suoi usi",
   "xp.noPick": "Ancora nessuna ricetta: prima sali di livello in un altro modo.",
-  "xp.planNote": "Scelta migliore: il maggior numero di PE per oggetto consumato tra le ricette disponibili a quel livello. Le creazioni sono arrotondate per eccesso, con il moltiplicatore sopra, senza libri né impostazioni del server.",
+  "xp.learnFirst": "da imparare prima",
   "xp.renew": "Rinnovabile: tutto ciò che si consuma si può raccogliere, coltivare, pescare o ricavare dagli animali, oppure è acqua",
   "xp.repairs": "Solo quando un oggetto ne ha bisogno: riparazioni e affilatura. Non si possono ripetere a piacere.",
   "suggest.intro": "Un'idea per il sito, o qualcosa che non va? Compila qui e il pulsante lo apre su GitHub, pronto da pubblicare. Ti serve un account GitHub gratuito, e ciò che pubblichi lì è pubblico.",
@@ -327,5 +325,8 @@
   "suggest.send": "Apri su GitHub",
   "suggest.existing": "Vedi cosa hanno suggerito gli altri",
   "suggest.note": "Da questa pagina non viene inviato nulla: GitHub ti mostra prima il testo, che viene pubblicato solo quando premi \"Submit\" lì.",
-  "build.traits.comesWith": "Da {x}"
+  "build.traits.comesWith": "Da {x}",
+  "xp.planNote": "Scelta migliore: il maggior numero di PE per oggetto consumato tra le ricette disponibili a quel livello. Una ricetta segnata «da imparare prima» va imparata (da una rivista, con la ricerca o da un tratto) prima di poterla creare. Le creazioni sono arrotondate per eccesso, con il moltiplicatore sopra, senza libri né impostazioni del server.",
+  "xp.bookNote": "Letto fino in fondo, un libro moltiplica i PE guadagnati in questa abilità da un livello sotto il suo primo livello finché non raggiungi il suo ultimo; letto in parte, ne dà una parte. Puoi leggerlo da un livello sotto il suo primo livello finché non raggiungi il suo ultimo.",
+  "xp.mult.book": "Libro di abilità: il suo moltiplicatore, da un livello sotto il primo livello del libro finché non raggiungi il suo ultimo."
 }

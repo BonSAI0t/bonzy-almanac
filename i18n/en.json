@@ -279,7 +279,6 @@
   "xp.noRecipes": "No recipe gives XP in this skill.",
   "xp.books": "Skill books",
   "xp.bookLevels": "levels {a}–{b}",
-  "xp.bookNote": "Read to the end, a book multiplies the XP this skill earns while your level is within the book's levels; read partly, it gives part of that. You can read it when your level is at most one below its first level.",
   "xp.levels": "XP needed per level",
   "xp.level": "Level",
   "xp.forLevel": "This level",
@@ -291,7 +290,6 @@
   "xp.mult.crafty": "Crafty ×1.3 on Crafting skills.",
   "xp.mult.strength": "Strength ×1.5 while your protein is between 50 and 300, ×0.7 below −300.",
   "xp.mult.fitness": "Fitness: no XP at level 6 or above while Emaciated, Obese or Very Underweight, or at level 9 or above while Overweight.",
-  "xp.mult.book": "Skill book: its multiplier, while your level is within the book's levels.",
   "xp.mult.sandbox": "Server settings: the sandbox XP multiplier, one for all skills or one per skill.",
   "xp.mult.asleep": "No XP while asleep, and none past level 10.",
   "xp.amountsNote": "They apply in this order: starting bonus, traits, book, server settings.",
@@ -312,7 +310,7 @@
   "xp.nothing": "nothing, only tools",
   "xp.drainUse": "{item}: {n} of its uses",
   "xp.noPick": "No recipe yet: level up another way first.",
-  "xp.planNote": "Best pick: the most XP per item used up among the recipes open at that level. Crafts are rounded up, at the multiplier above, without books or server settings.",
+  "xp.learnFirst": "learn it first",
   "xp.renew": "Renewable: everything used up can be foraged, farmed, fished or taken from animals, or is water",
   "xp.repairs": "Only when an item needs it: repairs and sharpening. They can't be repeated at will.",
   "suggest.intro": "An idea for the site, or something that's wrong? Fill this in and the button opens it on GitHub, ready to post. You need a free GitHub account, and what you post there is public.",
@@ -327,5 +325,8 @@
   "suggest.send": "Open on GitHub",
   "suggest.existing": "See what others suggested",
   "suggest.note": "Nothing is sent from this page: GitHub shows your text first, and it is posted only when you press Submit there.",
-  "build.traits.comesWith": "From {x}"
+  "build.traits.comesWith": "From {x}",
+  "xp.planNote": "Best pick: the most XP per item used up among the recipes open at that level. A recipe marked “learn it first” must be learned (from a magazine, by research or from a trait) before you can make it. Crafts are rounded up, at the multiplier above, without books or server settings.",
+  "xp.bookNote": "Read to the end, a book multiplies the XP this skill earns from one level below its first level until you reach its last; read partly, it gives part of that. You can read it from one level below its first level until you reach its last.",
+  "xp.mult.book": "Skill book: its multiplier, from one level below the book's first level until you reach its last."
 }

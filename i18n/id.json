@@ -279,7 +279,6 @@
   "xp.noRecipes": "Tidak ada resep yang memberi XP untuk skill ini.",
   "xp.books": "Buku skill",
   "xp.bookLevels": "tingkat {a}–{b}",
-  "xp.bookNote": "Jika dibaca sampai habis, buku mengalikan XP yang didapat skill ini selama tingkatmu berada dalam rentang tingkat buku; jika dibaca sebagian, buku memberi sebagian dari efek itu. Kamu bisa membacanya jika tingkatmu paling banyak satu di bawah tingkat pertamanya.",
   "xp.levels": "XP yang dibutuhkan per tingkat",
   "xp.level": "Tingkat",
   "xp.forLevel": "Tingkat ini",
@@ -291,7 +290,6 @@
   "xp.mult.crafty": "Crafty ×1,3 pada skill Kerajinan.",
   "xp.mult.strength": "Kekuatan ×1,5 selama proteinmu antara 50 dan 300, ×0,7 di bawah −300.",
   "xp.mult.fitness": "Kebugaran: tanpa XP mulai tingkat 6 saat Sangat Kurus, Berat Badan Sangat Tinggi, atau Berat Badan Sangat Rendah, atau mulai tingkat 9 saat Berat Badan Tinggi.",
-  "xp.mult.book": "Buku skill: pengalinya, selama tingkatmu berada dalam rentang tingkat buku.",
   "xp.mult.sandbox": "Pengaturan server: pengali XP sandbox, satu untuk semua skill atau satu per skill.",
   "xp.mult.asleep": "Tidak ada XP saat tidur, dan tidak ada setelah tingkat 10.",
   "xp.amountsNote": "Urutan penerapannya: bonus awal, sifat, buku, pengaturan server.",
@@ -312,7 +310,7 @@
   "xp.nothing": "tidak ada, hanya alat",
   "xp.drainUse": "{item}: {n} dari pemakaiannya",
   "xp.noPick": "Belum ada resep: naikkan tingkat dengan cara lain dulu.",
-  "xp.planNote": "Pilihan terbaik: XP terbanyak per item yang dihabiskan di antara resep yang terbuka pada tingkat itu. Jumlah pembuatan dibulatkan ke atas, dengan pengali di atas, tanpa buku atau pengaturan server.",
+  "xp.learnFirst": "pelajari dulu",
   "xp.renew": "Terbarukan: semua yang dihabiskan bisa dicari, ditanam, dipancing, atau diambil dari hewan, atau berupa air",
   "xp.repairs": "Hanya saat item membutuhkannya: perbaikan dan pengasahan. Tidak bisa diulang sesuka hati.",
   "suggest.intro": "Punya ide untuk situs ini, atau ada yang salah? Isi ini dan tombolnya akan membukanya di GitHub, siap dikirim. Kamu perlu akun GitHub gratis, dan yang kamu kirim di sana bersifat publik.",
@@ -327,5 +325,8 @@
   "suggest.send": "Buka di GitHub",
   "suggest.existing": "Lihat saran orang lain",
   "suggest.note": "Tidak ada yang dikirim dari halaman ini: GitHub menampilkan teksmu dulu, dan baru dikirim saat kamu menekan \"Submit\" di sana.",
-  "build.traits.comesWith": "Dari {x}"
+  "build.traits.comesWith": "Dari {x}",
+  "xp.planNote": "Pilihan terbaik: XP terbanyak per item yang dihabiskan di antara resep yang terbuka pada tingkat itu. Resep bertanda “pelajari dulu” harus dipelajari (dari majalah, lewat riset, atau dari sifat) sebelum bisa dibuat. Jumlah pembuatan dibulatkan ke atas, dengan pengali di atas, tanpa buku atau pengaturan server.",
+  "xp.bookNote": "Jika dibaca sampai habis, buku mengalikan XP yang didapat skill ini mulai satu tingkat di bawah tingkat pertamanya sampai kamu mencapai tingkat terakhirnya; jika dibaca sebagian, buku memberi sebagian dari efek itu. Kamu bisa membacanya mulai satu tingkat di bawah tingkat pertamanya sampai kamu mencapai tingkat terakhirnya.",
+  "xp.mult.book": "Buku skill: pengalinya, mulai satu tingkat di bawah tingkat pertama buku sampai kamu mencapai tingkat terakhirnya."
 }

@@ -119,6 +119,9 @@ export function xpPage(): Page {
         const list = picks(core, skill);
         const mult = multiplier(skill, bonus, learner, crafty);
         const steps = climb(skill, list, mult);
+        const fastName = names.tr["fastlearner"]?.[0] ?? "Fast Learner";
+        const slowName = names.tr["slowlearner"]?.[0] ?? "Slow Learner";
+        const craftyName = names.tr["crafty"]?.[0] ?? "Crafty";
         const option = (value: string, label: string, chosen: boolean): Raw => html`<option value="${value}" ${chosen ? "selected" : null}>${label}</option>`;
         return html`<p class="alt">${t("xp.planIntro")}</p>
           <div class="planctl">
@@ -127,11 +130,12 @@ export function xpPage(): Page {
             </select></label>
             <label>${t("xp.learner")} <select data-plan="learner">
               ${option("", t("xp.noTrait"), learner === "")}
-              ${option("fast", names.tr["fastlearner"]?.[0] ?? "Fast Learner", learner === "fast")}
-              ${option("slow", names.tr["slowlearner"]?.[0] ?? "Slow Learner", learner === "slow")}
+              ${option("fast", fastName, learner === "fast")}
+              ${option("slow", slowName, learner === "slow")}
             </select></label>
             ${groupOf(skill) === "Crafting"
-              ? html`<label class="chk"><input type="checkbox" data-plan="crafty" ${crafty ? "checked" : null}> ${names.tr["crafty"]?.[0] ?? "Crafty"}</label>`
+              ? // Crafty rules out Fast and Slow Learner (character_traits.txt), so only one can be chosen
+                html`<label class="chk" title="${learner ? t("build.traits.conflicts", { x: learner === "fast" ? fastName : slowName }) : ""}"><input type="checkbox" data-plan="crafty" ${crafty ? "checked" : null} ${learner ? "disabled" : null}> ${craftyName}</label>`
               : null}
             <b class="mult" data-mult="${mult}">×${num(mult)}</b>
           </div>
@@ -140,7 +144,7 @@ export function xpPage(): Page {
             <thead><tr><th>${t("xp.from")}</th><th>${t("xp.pick")}</th><th class="amt">${t("xp.perCraft")}</th><th class="amt">${t("xp.crafts")}</th></tr></thead>
             <tbody>${steps.map((st) =>
               st.pick
-                ? html`<tr><td class="amt">${st.from} → ${st.from + 1}</td><td>${pickLink(st.pick)}<div class="uses">${t("xp.uses")}: ${usesHtml(st.pick)}</div></td><td class="amt">${num(st.pick.amount)}</td><td class="amt">${num(st.crafts)}</td></tr>`
+                ? html`<tr><td class="amt">${st.from} → ${st.from + 1}</td><td>${pickLink(st.pick)}${core.recipes[st.pick.id]?.learn ? html` <small class="learnfirst">${t("xp.learnFirst")}</small>` : null}<div class="uses">${t("xp.uses")}: ${usesHtml(st.pick)}</div></td><td class="amt">${num(st.pick.amount)}</td><td class="amt">${num(st.crafts)}</td></tr>`
                 : html`<tr><td class="amt">${st.from} → ${st.from + 1}</td><td colspan="3" class="alt">${t("xp.noPick")}</td></tr>`,
             )}</tbody>
           </table></div>
@@ -191,6 +195,7 @@ export function xpPage(): Page {
         if (which === "bonus") bonus = Number(el.value);
         if (which === "learner") learner = el.value as "" | "fast" | "slow";
         if (which === "crafty") crafty = (el as HTMLInputElement).checked;
+        if (learner) crafty = false;
         const skill = detail.querySelector<HTMLElement>(".xphead .id")?.textContent as SkillId | undefined;
         const body = detail.querySelector<HTMLElement>("#planbody");
         if (skill && body) setHtml(body, planBody(skill));

@@ -279,7 +279,6 @@
   "xp.noRecipes": "Nenhuma receita dá XP nesta habilidade.",
   "xp.books": "Livros de habilidade",
   "xp.bookLevels": "níveis {a}–{b}",
-  "xp.bookNote": "Lido até o fim, um livro multiplica o XP que esta habilidade ganha enquanto seu nível estiver dentro dos níveis do livro; lido em parte, dá parte disso. Você pode lê-lo quando seu nível for no máximo um abaixo do primeiro nível dele.",
   "xp.levels": "XP necessário por nível",
   "xp.level": "Nível",
   "xp.forLevel": "Este nível",
@@ -291,7 +290,6 @@
   "xp.mult.crafty": "Engenhoso ×1,3 nas habilidades de Fabricação.",
   "xp.mult.strength": "Força ×1,5 enquanto sua proteína estiver entre 50 e 300, ×0,7 abaixo de −300.",
   "xp.mult.fitness": "Aptidão Física: nenhum XP a partir do nível 6 com Emaciação, Muito Acima do Peso ou Muito Abaixo do Peso, ou a partir do nível 9 com Acima do Peso.",
-  "xp.mult.book": "Livro de habilidade: o multiplicador dele, enquanto seu nível estiver dentro dos níveis do livro.",
   "xp.mult.sandbox": "Configurações do servidor: o multiplicador de XP do sandbox, um para todas as habilidades ou um por habilidade.",
   "xp.mult.asleep": "Nenhum XP enquanto dorme, e nenhum acima do nível 10.",
   "xp.amountsNote": "Eles se aplicam nesta ordem: bônus inicial, traços, livro, configurações do servidor.",
@@ -312,7 +310,7 @@
   "xp.nothing": "nada, só ferramentas",
   "xp.drainUse": "{item}: {n} dos seus usos",
   "xp.noPick": "Ainda sem receita: suba de nível de outro jeito primeiro.",
-  "xp.planNote": "Melhor escolha: o máximo de XP por item consumido entre as receitas disponíveis nesse nível. As fabricações são arredondadas para cima, com o multiplicador acima, sem livros nem configurações do servidor.",
+  "xp.learnFirst": "aprenda primeiro",
   "xp.renew": "Renovável: tudo o que é consumido pode ser coletado, cultivado, pescado ou obtido de animais, ou é água",
   "xp.repairs": "Só quando um item precisa: reparos e afiação. Não dá para repetir à vontade.",
   "suggest.intro": "Uma ideia para o site, ou algo que está errado? Preencha isto e o botão abre no GitHub, pronto para publicar. Você precisa de uma conta gratuita no GitHub, e o que publicar lá é público.",
@@ -327,5 +325,8 @@
   "suggest.send": "Abrir no GitHub",
   "suggest.existing": "Ver o que outros sugeriram",
   "suggest.note": "Nada é enviado desta página: o GitHub mostra seu texto primeiro, e ele só é publicado quando você clica em \"Submit\" lá.",
-  "build.traits.comesWith": "De {x}"
+  "build.traits.comesWith": "De {x}",
+  "xp.planNote": "Melhor escolha: o máximo de XP por item consumido entre as receitas disponíveis nesse nível. Uma receita marcada “aprenda primeiro” precisa ser aprendida (em uma revista, por pesquisa ou por uma característica) antes que você possa fabricá-la. As fabricações são arredondadas para cima, com o multiplicador acima, sem livros nem configurações do servidor.",
+  "xp.bookNote": "Lido até o fim, um livro multiplica o XP que esta habilidade ganha desde um nível abaixo do primeiro nível dele até você atingir o último; lido em parte, dá parte disso. Você pode lê-lo desde um nível abaixo do primeiro nível dele até atingir o último.",
+  "xp.mult.book": "Livro de habilidade: o multiplicador dele, desde um nível abaixo do primeiro nível do livro até você atingir o último."
 }

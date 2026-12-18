@@ -279,7 +279,6 @@
   "xp.noRecipes": "Žádný recept nedává XP v této dovednosti.",
   "xp.books": "Knihy dovedností",
   "xp.bookLevels": "úrovně {a}–{b}",
-  "xp.bookNote": "Kniha přečtená do konce násobí XP této dovednosti, dokud je vaše úroveň v rozsahu knihy; přečtená zčásti dává část toho. Číst ji můžete, když je vaše úroveň nejvýš o jednu nižší než její první úroveň.",
   "xp.levels": "Potřebné XP na úroveň",
   "xp.level": "Úroveň",
   "xp.forLevel": "Tato úroveň",
@@ -291,7 +290,6 @@
   "xp.mult.crafty": "Šikovný ×1,3 u dovedností Výroby.",
   "xp.mult.strength": "Síla ×1,5, dokud máte bílkoviny mezi 50 a 300, ×0,7 pod −300.",
   "xp.mult.fitness": "Kondice: žádné XP od úrovně 6 s vlastností Vyhublý, Velmi vysoká váha nebo Velmi nízká váha, ani od úrovně 9 s vlastností Vysoká váha.",
-  "xp.mult.book": "Kniha dovednosti: její násobitel, dokud je vaše úroveň v rozsahu knihy.",
   "xp.mult.sandbox": "Nastavení serveru: násobitel XP v sandboxu, jeden pro všechny dovednosti nebo jeden pro každou.",
   "xp.mult.asleep": "Ve spánku žádné XP a nad úroveň 10 také ne.",
   "xp.amountsNote": "Uplatňují se v tomto pořadí: počáteční bonus, vlastnosti, kniha, nastavení serveru.",
@@ -312,7 +310,7 @@
   "xp.nothing": "nic, jen nástroje",
   "xp.drainUse": "{item}: {n} jeho použití",
   "xp.noPick": "Zatím žádný recept: nejdřív postupte o úroveň jinak.",
-  "xp.planNote": "Nejlepší volba: nejvíc XP na spotřebovaný předmět mezi recepty dostupnými na dané úrovni. Počet výrob je zaokrouhlen nahoru, s násobitelem výše, bez knih a nastavení serveru.",
+  "xp.learnFirst": "nejdřív se ho naučte",
   "xp.renew": "Obnovitelné: vše spotřebované lze nasbírat, vypěstovat, chytit na udici nebo získat ze zvířat, nebo je to voda",
   "xp.repairs": "Jen když to předmět potřebuje: opravy a broušení. Nedají se opakovat libovolně.",
   "suggest.intro": "Máte nápad pro web, nebo je něco špatně? Vyplňte tohle a tlačítko to otevře na GitHubu, připravené k odeslání. Potřebujete bezplatný účet na GitHubu a to, co tam zveřejníte, je veřejné.",
@@ -327,5 +325,8 @@
   "suggest.send": "Otevřít na GitHubu",
   "suggest.existing": "Podívat se, co navrhli ostatní",
   "suggest.note": "Z této stránky se nic neodesílá: GitHub vám nejdřív ukáže váš text a zveřejní se, až tam stisknete „Submit“.",
-  "build.traits.comesWith": "Z rysu {x}"
+  "build.traits.comesWith": "Z rysu {x}",
+  "xp.planNote": "Nejlepší volba: nejvíc XP na spotřebovaný předmět mezi recepty dostupnými na dané úrovni. Recept označený „nejdřív se ho naučte“ se musíte naučit (z časopisu, výzkumem nebo z vlastnosti), než ho budete moci vyrobit. Počet výrob je zaokrouhlen nahoru, s násobitelem výše, bez knih a nastavení serveru.",
+  "xp.bookNote": "Kniha přečtená do konce násobí XP této dovednosti od úrovně o jednu nižší, než je její první úroveň, dokud nedosáhnete její poslední; přečtená zčásti dává část toho. Číst ji můžete od úrovně o jednu nižší, než je její první úroveň, dokud nedosáhnete její poslední.",
+  "xp.mult.book": "Kniha dovednosti: její násobitel, od úrovně o jednu nižší, než je první úroveň knihy, dokud nedosáhnete její poslední."
 }

@@ -279,7 +279,6 @@
   "xp.noRecipes": "Mikään resepti ei anna XP:tä tähän taitoon.",
   "xp.books": "Taitokirjat",
   "xp.bookLevels": "tasot {a}–{b}",
-  "xp.bookNote": "Loppuun luettuna kirja kertoo taidon saaman XP:n, kun tasosi on kirjan tasojen sisällä; osittain luettuna se antaa osan siitä. Voit lukea kirjan, kun tasosi on enintään yhden alempi kuin sen ensimmäinen taso.",
   "xp.levels": "Tarvittava XP tasoittain",
   "xp.level": "Taso",
   "xp.forLevel": "Tämä taso",
@@ -291,7 +290,6 @@
   "xp.mult.crafty": "Nikkaroija ×1,3 Käsityöt-taitoihin.",
   "xp.mult.strength": "Vahvuus ×1,5, kun proteiinisi on 50 ja 300 välillä, ×0,7 alle −300:n.",
   "xp.mult.fitness": "Kunto: ei XP:tä tasolla 6 tai yli, kun olet Kuihtunut, Liikalihava tai Erittäin alipainoinen, eikä tasolla 9 tai yli, kun olet Ylipainoinen.",
-  "xp.mult.book": "Taitokirja: sen kerroin, kun tasosi on kirjan tasojen sisällä.",
   "xp.mult.sandbox": "Palvelimen asetukset: hiekkalaatikon XP-kerroin, yksi kaikille taidoille tai yksi taitoa kohden.",
   "xp.mult.asleep": "Ei XP:tä nukkuessa eikä tason 10 jälkeen.",
   "xp.amountsNote": "Ne vaikuttavat tässä järjestyksessä: aloitusbonus, ominaisuudet, kirja, palvelimen asetukset.",
@@ -312,7 +310,7 @@
   "xp.nothing": "ei mitään, vain työkaluja",
   "xp.drainUse": "{item}: {n} sen käyttökerroista",
   "xp.noPick": "Ei vielä reseptiä: nosta tasoa ensin muulla tavalla.",
-  "xp.planNote": "Paras valinta: eniten XP:tä kulutettua esinettä kohden niistä resepteistä, jotka ovat auki sillä tasolla. Valmistuskerrat on pyöristetty ylöspäin, yllä olevalla kertoimella, ilman kirjoja tai palvelinasetuksia.",
+  "xp.learnFirst": "opettele ensin",
   "xp.renew": "Uusiutuva: kaiken kulutetun voi kerätä, kasvattaa, kalastaa tai saada eläimistä, tai se on vettä",
   "xp.repairs": "Vain kun esine sitä tarvitsee: korjaukset ja teroitus. Niitä ei voi toistaa mielin määrin.",
   "suggest.intro": "Onko sinulla idea sivustolle, tai onko jokin pielessä? Täytä tämä, niin painike avaa sen GitHubissa valmiina julkaistavaksi. Tarvitset ilmaisen GitHub-tilin, ja siellä julkaisemasi teksti on julkinen.",
@@ -327,5 +325,8 @@
   "suggest.send": "Avaa GitHubissa",
   "suggest.existing": "Katso muiden ehdotukset",
   "suggest.note": "Tältä sivulta ei lähetetä mitään: GitHub näyttää tekstisi ensin, ja se julkaistaan vasta, kun painat siellä \"Submit\".",
-  "build.traits.comesWith": "Piirteestä {x}"
+  "build.traits.comesWith": "Piirteestä {x}",
+  "xp.planNote": "Paras valinta: eniten XP:tä kulutettua esinettä kohden niistä resepteistä, jotka ovat auki sillä tasolla. ”Opettele ensin” -merkitty resepti on opittava (lehdestä, tutkimalla tai ominaisuudesta) ennen kuin voit valmistaa sen. Valmistuskerrat on pyöristetty ylöspäin, yllä olevalla kertoimella, ilman kirjoja tai palvelinasetuksia.",
+  "xp.bookNote": "Loppuun luettuna kirja kertoo taidon saaman XP:n tasolta, joka on yhden alempi kuin sen ensimmäinen taso, kunnes saavutat sen viimeisen tason; osittain luettuna se antaa osan siitä. Voit lukea kirjan tasolta, joka on yhden alempi kuin sen ensimmäinen taso, kunnes saavutat sen viimeisen tason.",
+  "xp.mult.book": "Taitokirja: sen kerroin tasolta, joka on yhden alempi kuin kirjan ensimmäinen taso, kunnes saavutat sen viimeisen."
 }

@@ -279,7 +279,6 @@
   "xp.noRecipes": "Geen enkel recept geeft XP in deze vaardigheid.",
   "xp.books": "Vaardigheidsboeken",
   "xp.bookLevels": "niveaus {a}–{b}",
-  "xp.bookNote": "Helemaal uitgelezen vermenigvuldigt een boek de XP die deze vaardigheid verdient zolang je niveau binnen de niveaus van het boek valt; deels gelezen geeft het een deel daarvan. Je kunt het lezen als je niveau hoogstens één onder het eerste niveau van het boek is.",
   "xp.levels": "Benodigde XP per niveau",
   "xp.level": "Niveau",
   "xp.forLevel": "Dit niveau",
@@ -291,7 +290,6 @@
   "xp.mult.crafty": "Handig ×1,3 op Handwerk-vaardigheden.",
   "xp.mult.strength": "Kracht ×1,5 zolang je eiwit tussen 50 en 300 ligt, ×0,7 onder −300.",
   "xp.mult.fitness": "Conditie: geen XP vanaf niveau 6 met Mager, Overgewicht (obesitas) of Hevig ondergewicht, of vanaf niveau 9 met Overgewicht.",
-  "xp.mult.book": "Vaardigheidsboek: zijn vermenigvuldiger, zolang je niveau binnen de niveaus van het boek valt.",
   "xp.mult.sandbox": "Serverinstellingen: de XP-vermenigvuldiger uit de sandbox, één voor alle vaardigheden of één per vaardigheid.",
   "xp.mult.asleep": "Geen XP tijdens het slapen, en geen boven niveau 10.",
   "xp.amountsNote": "Ze gelden in deze volgorde: startbonus, eigenschappen, boek, serverinstellingen.",
@@ -312,7 +310,7 @@
   "xp.nothing": "niets, alleen gereedschap",
   "xp.drainUse": "{item}: {n} van de keren gebruik",
   "xp.noPick": "Nog geen recept: stijg eerst op een andere manier een niveau.",
-  "xp.planNote": "Beste keuze: de meeste XP per verbruikt voorwerp onder de recepten die op dat niveau open zijn. Het aantal keer maken is naar boven afgerond, met de vermenigvuldiger hierboven, zonder boeken of serverinstellingen.",
+  "xp.learnFirst": "eerst leren",
   "xp.renew": "Hernieuwbaar: alles wat verbruikt wordt, kan verzameld, verbouwd, gevist of van dieren gehaald worden, of is water",
   "xp.repairs": "Alleen als een voorwerp het nodig heeft: reparaties en slijpen. Niet naar believen te herhalen.",
   "suggest.intro": "Een idee voor de site, of klopt er iets niet? Vul dit in en de knop opent het op GitHub, klaar om te plaatsen. Je hebt een gratis GitHub-account nodig, en wat je daar plaatst is openbaar.",
@@ -327,5 +325,8 @@
   "suggest.send": "Openen op GitHub",
   "suggest.existing": "Bekijk wat anderen voorstelden",
   "suggest.note": "Er wordt niets verstuurd vanaf deze pagina: GitHub toont eerst je tekst, en die wordt pas geplaatst als je daar op \"Submit\" drukt.",
-  "build.traits.comesWith": "Van {x}"
+  "build.traits.comesWith": "Van {x}",
+  "xp.planNote": "Beste keuze: de meeste XP per verbruikt voorwerp onder de recepten die op dat niveau open zijn. Een recept gemarkeerd met ‘eerst leren’ moet je eerst leren (uit een tijdschrift, door onderzoek of via een eigenschap) voordat je het kunt maken. Het aantal keer maken is naar boven afgerond, met de vermenigvuldiger hierboven, zonder boeken of serverinstellingen.",
+  "xp.bookNote": "Helemaal uitgelezen vermenigvuldigt een boek de XP die deze vaardigheid verdient vanaf één niveau onder het eerste niveau van het boek tot je het laatste bereikt; deels gelezen geeft het een deel daarvan. Je kunt het lezen vanaf één niveau onder het eerste niveau van het boek tot je het laatste bereikt.",
+  "xp.mult.book": "Vaardigheidsboek: zijn vermenigvuldiger, vanaf één niveau onder het eerste niveau van het boek tot je het laatste bereikt."
 }

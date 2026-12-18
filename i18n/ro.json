@@ -279,7 +279,6 @@
   "xp.noRecipes": "Nicio rețetă nu dă XP la această abilitate.",
   "xp.books": "Cărți de abilitate",
   "xp.bookLevels": "nivelurile {a}–{b}",
-  "xp.bookNote": "Citită până la capăt, o carte înmulțește XP-ul câștigat la această abilitate cât timp nivelul tău este în intervalul cărții; citită parțial, dă o parte din bonus. O poți citi când nivelul tău este cel mult cu unu sub primul ei nivel.",
   "xp.levels": "XP necesar pe nivel",
   "xp.level": "Nivel",
   "xp.forLevel": "Acest nivel",
@@ -291,7 +290,6 @@
   "xp.mult.crafty": "Meșter ×1,3 la abilitățile de Meșteșugărit.",
   "xp.mult.strength": "Forță ×1,5 cât timp proteinele tale sunt între 50 și 300, ×0,7 sub −300.",
   "xp.mult.fitness": "Fitness: fără XP de la nivelul 6 în sus dacă ești Slăbit, Obez sau Foarte Subponderal, ori de la nivelul 9 în sus dacă ești Supraponderal.",
-  "xp.mult.book": "Carte de abilitate: multiplicatorul ei, cât timp nivelul tău este în intervalul cărții.",
   "xp.mult.sandbox": "Setările serverului: multiplicatorul de XP din sandbox, unul pentru toate abilitățile sau câte unul pe abilitate.",
   "xp.mult.asleep": "Fără XP cât dormi și deloc peste nivelul 10.",
   "xp.amountsNote": "Se aplică în această ordine: bonus de start, trăsături, carte, setările serverului.",
@@ -312,7 +310,7 @@
   "xp.nothing": "nimic, doar unelte",
   "xp.drainUse": "{item}: {n} din utilizările sale",
   "xp.noPick": "Încă nicio rețetă: urcă mai întâi un nivel în alt mod.",
-  "xp.planNote": "Cea mai bună alegere: cel mai mult XP per obiect consumat dintre rețetele disponibile la acel nivel. Fabricările sunt rotunjite în sus, cu multiplicatorul de mai sus, fără cărți sau setări de server.",
+  "xp.learnFirst": "învaț-o mai întâi",
   "xp.renew": "Regenerabil: tot ce se consumă poate fi cules, cultivat, pescuit sau obținut de la animale, ori este apă",
   "xp.repairs": "Doar când un obiect are nevoie: reparații și ascuțire. Nu se pot repeta după bunul plac.",
   "suggest.intro": "O idee pentru site sau ceva greșit? Completează aici și butonul o deschide pe GitHub, gata de postat. Ai nevoie de un cont GitHub gratuit, iar ce postezi acolo este public.",
@@ -327,5 +325,8 @@
   "suggest.send": "Deschide pe GitHub",
   "suggest.existing": "Vezi ce au sugerat alții",
   "suggest.note": "Nu se trimite nimic de pe această pagină: GitHub îți arată mai întâi textul, care este postat doar când apeși acolo „Submit”.",
-  "build.traits.comesWith": "Din {x}"
+  "build.traits.comesWith": "Din {x}",
+  "xp.planNote": "Cea mai bună alegere: cel mai mult XP per obiect consumat dintre rețetele disponibile la acel nivel. O rețetă marcată „învaț-o mai întâi” trebuie învățată (dintr-o revistă, prin cercetare sau de la o trăsătură) înainte s-o poți face. Fabricările sunt rotunjite în sus, cu multiplicatorul de mai sus, fără cărți sau setări de server.",
+  "xp.bookNote": "Citită până la capăt, o carte înmulțește XP-ul câștigat la această abilitate de la un nivel sub primul ei nivel până când ajungi la ultimul; citită parțial, dă o parte din bonus. O poți citi de la un nivel sub primul ei nivel până când ajungi la ultimul.",
+  "xp.mult.book": "Carte de abilitate: multiplicatorul ei, de la un nivel sub primul nivel al cărții până când ajungi la ultimul."
 }

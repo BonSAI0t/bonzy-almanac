@@ -119,11 +119,20 @@ test("the training plan picks a recipe for each level and counts crafts at the c
   // no starting bonus: crafting skills get a quarter of the XP
   await expect(page.locator(".planctl .mult")).toHaveText("×0.25");
   await check(0.25);
-  // +3 with Fast Learner and Crafty: 1.66 × 1.3 × 1.3
+  // +3 with Crafty: 1.66 × 1.3
   await page.locator("[data-plan=bonus]").selectOption("3");
-  await page.locator("[data-plan=learner]").selectOption("fast");
   await page.locator("[data-plan=crafty]").check();
-  await check(1.66 * 1.3 * 1.3);
+  await check(1.66 * 1.3);
+  // Crafty rules out Fast and Slow Learner: picking one clears Crafty and greys it out
+  await page.locator("[data-plan=learner]").selectOption("fast");
+  await expect(page.locator("[data-plan=crafty]")).not.toBeChecked();
+  await expect(page.locator("[data-plan=crafty]")).toBeDisabled();
+  await check(1.66 * 1.3);
+  // a pick that must be learned first says so
+  const marked = await rows.evaluateAll((trs) =>
+    trs.filter((tr) => tr.querySelector("a")).map((tr) => [decodeURIComponent(tr.querySelector("a")!.getAttribute("href")!.replace(/^#(recipe|building):/, "")), !!tr.querySelector(".learnfirst")] as const),
+  );
+  for (const [id, mark] of marked) expect(mark, id).toBe((core.recipes[id] as unknown as { learn: boolean }).learn);
   // each pick needs no more than the level it is picked for, and the choice is kept for the next skill
   for (let i = 0; i < 10; i++) {
     const href = (await rows.nth(i).locator("a").getAttribute("href"))!;
