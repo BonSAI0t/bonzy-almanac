@@ -263,6 +263,8 @@ The engine functions behind the learn/research checks (assumed names `canLearn` 
    Variable-quantity recipes: one `craft` check with `flags[ItemCount] mode:destroy` on the input and one without (Basil, Sage or Thyme).
 3. Everything else (loot, forage, animals, locations).
 
+The expected value of every fact in datasets 1 and 2 is in `lab/expected/<game_build>.json`, written by `tools/lab-expected.py` with the ingest stage's own `expected_value`; the lab copies these into its records' `expected`.
+
 ### Scheduling and rules
 - Almanac ops enter the lab's queue as ordinary spec-to-mod tasks after the lab's first pipeline mod. They are not a parallel project.
 - Debug mode, the repo's sandbox profile, throwaway saves only; never a stream save.
