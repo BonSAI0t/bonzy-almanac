@@ -16,6 +16,26 @@ const node = (page: Page, id: string) => page.locator(`#tree [data-node="${id}"]
 const withClass = (page: Page, cls: string): Promise<string[]> =>
   page.locator(`#tree .tn.${cls}`).evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.node ?? "").sort());
 const step = (id: string): Step => V1.nodes.find((n) => n.id === id) as Step;
+// Redrawn after the 42.23.0 check (TESTING.md, Rob's call on Dec 18, 2026): knapping, carving and the wooden
+// tongs need no Maintenance; the stone maul (in Level Masonry) and assembling the smithing hammer need Maintenance 1.
+// The page must show these needs; unlocks and highlight sets follow from them as the page computes them.
+const REDRAWN: Record<string, string[]> = { knap: [], carve: [], tongs0: [], masonry: ["maint"], shammer: ["punch", "maint"] };
+for (const [id, needs] of Object.entries(REDRAWN)) step(id).needs = needs;
+{
+  const unlocks = new Map(V1.nodes.map((n) => [n.id, [] as string[]]));
+  V1.nodes.forEach((n) => n.needs.forEach((need) => unlocks.get(need)?.push(n.id)));
+  const closure = (id: string, next: (x: string) => string[]): string[] => {
+    const seen = new Set<string>();
+    const walk = (x: string): void => next(x).forEach((y) => (seen.has(y) ? null : (seen.add(y), walk(y))));
+    walk(id);
+    return [...seen].sort();
+  };
+  for (const n of V1.nodes) {
+    n.unlocks = unlocks.get(n.id) ?? [];
+    n.before = closure(n.id, (x) => step(x).needs);
+    n.after = closure(n.id, (x) => unlocks.get(x) ?? []);
+  }
+}
 const LINES = V1.nodes.reduce((sum, n) => sum + n.needs.length, 0);
 
 test("the tree has v1's gates and steps, each with v1's needs, skills and badges", async ({ page }) => {

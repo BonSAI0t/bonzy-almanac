@@ -641,9 +641,7 @@
     {
       "id": "knap",
       "gate": 0,
-      "needs": [
-        "maint"
-      ],
+      "needs": [],
       "recipes": [
         "MakeStoneChisel",
         "MakeStoneBladeSaw"
@@ -712,9 +710,7 @@
     {
       "id": "carve",
       "gate": 0,
-      "needs": [
-        "maint"
-      ],
+      "needs": [],
       "recipes": [
         "CarveTrowel",
         "CarveWoodenSpade",
@@ -821,9 +817,7 @@
     {
       "id": "tongs0",
       "gate": 0,
-      "needs": [
-        "maint"
-      ],
+      "needs": [],
       "recipes": [
         "MakeCrudeWoodenTongs"
       ],
@@ -891,7 +885,9 @@
     {
       "id": "masonry",
       "gate": 0,
-      "needs": [],
+      "needs": [
+        "maint"
+      ],
       "recipes": [
         "Make_Stones_from_Large_Stone",
         "MakeStoneMaulHead",
@@ -1784,7 +1780,8 @@
       "id": "shammer",
       "gate": 2,
       "needs": [
-        "punch"
+        "punch",
+        "maint"
       ],
       "recipes": [
         "Forge_Smithing_Hammer_Head"
