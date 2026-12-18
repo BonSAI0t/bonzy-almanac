@@ -37,9 +37,15 @@ export async function stubViews(page: Page, count: string | null = "12 345"): Pr
   );
 }
 
+/** The bug tracker's vote Worker is never called from tests: every workers.dev request gets an empty count. */
+export async function stubVotes(page: Page): Promise<void> {
+  await page.route("https://*.workers.dev/**", (route) => route.fulfill({ json: { day: "2026-12-18", counts: {}, mine: [] } }));
+}
+
 export async function open(page: Page, options: { lang?: string; hash?: string; live?: readonly string[]; views?: string | null } = {}): Promise<void> {
   await stubTwitch(page, options.live);
   await stubStatic(page);
+  await stubVotes(page);
   await stubViews(page, options.views === undefined ? "12 345" : options.views);
   if (options.lang) {
     const lang = options.lang;

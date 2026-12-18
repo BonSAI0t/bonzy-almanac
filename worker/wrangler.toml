@@ -14,7 +14,7 @@ BUGS_URL = "https://bonsai0t.github.io/bonzy-almanac/content/bugs.json"
 binding = "DB"
 database_name = "bonzy-almanac-votes"
 # Filled in from "npx wrangler@4 d1 create bonzy-almanac-votes".
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "3f05f8c9-8b74-48a5-a594-a147ceb36a9c"
 
 [triggers]
 # Daily, just after midnight UTC: fold yesterday's ballots into totals and delete them.

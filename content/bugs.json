@@ -1,4 +1,4 @@
 {
-  "votes_api": null,
+  "votes_api": "https://bonzy-almanac-votes.bonzy-almanac-v2.workers.dev",
   "bugs": []
 }
