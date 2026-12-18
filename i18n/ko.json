@@ -326,5 +326,6 @@
   "suggest.detailsHint": "무엇을 왜 바꿔야 하는지. 오류라면: 사이트에 적힌 내용과 게임에서 실제로 일어나는 일.",
   "suggest.send": "GitHub에서 열기",
   "suggest.existing": "다른 사람의 제안 보기",
-  "suggest.note": "이 페이지에서는 아무것도 전송되지 않습니다. GitHub가 먼저 내용을 보여 주며, 그곳에서 \"Submit\"을 눌러야만 게시됩니다."
+  "suggest.note": "이 페이지에서는 아무것도 전송되지 않습니다. GitHub가 먼저 내용을 보여 주며, 그곳에서 \"Submit\"을 눌러야만 게시됩니다.",
+  "build.traits.comesWith": "{x}에서"
 }

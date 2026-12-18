@@ -326,5 +326,6 @@
   "suggest.detailsHint": "Qué debería cambiar y por qué. Para un error: qué dice el sitio y qué hace el juego.",
   "suggest.send": "Abrir en GitHub",
   "suggest.existing": "Ver lo que sugirieron otros",
-  "suggest.note": "Desde esta página no se envía nada: GitHub te muestra primero tu texto, y solo se publica cuando presionas \"Submit\" ahí."
+  "suggest.note": "Desde esta página no se envía nada: GitHub te muestra primero tu texto, y solo se publica cuando presionas \"Submit\" ahí.",
+  "build.traits.comesWith": "Por {x}"
 }

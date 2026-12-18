@@ -326,5 +326,6 @@
   "suggest.detailsHint": "Què hauria de canviar i per què. Per a un error: què diu el lloc i què fa el joc.",
   "suggest.send": "Obrir a GitHub",
   "suggest.existing": "Veure què han suggerit altres",
-  "suggest.note": "Des d'aquesta pàgina no s'envia res: GitHub et mostra primer el text, i només es publica quan hi prems \"Submit\"."
+  "suggest.note": "Des d'aquesta pàgina no s'envia res: GitHub et mostra primer el text, i només es publica quan hi prems \"Submit\".",
+  "build.traits.comesWith": "De {x}"
 }

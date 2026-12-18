@@ -326,5 +326,6 @@
   "suggest.detailsHint": "Ne değişmeli ve neden. Bir hata için: sitede ne yazıyor ve oyun ne yapıyor.",
   "suggest.send": "GitHub'da aç",
   "suggest.existing": "Başkalarının önerilerini gör",
-  "suggest.note": "Bu sayfadan hiçbir şey gönderilmez: GitHub önce metnini gösterir ve ancak orada \"Submit\"e bastığında paylaşılır."
+  "suggest.note": "Bu sayfadan hiçbir şey gönderilmez: GitHub önce metnini gösterir ve ancak orada \"Submit\"e bastığında paylaşılır.",
+  "build.traits.comesWith": "{x} özelliğinden"
 }

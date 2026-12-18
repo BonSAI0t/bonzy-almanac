@@ -326,5 +326,6 @@
   "suggest.detailsHint": "Co powinno się zmienić i dlaczego. Przy błędzie: co podaje strona, a co robi gra.",
   "suggest.send": "Otwórz na GitHubie",
   "suggest.existing": "Zobacz, co zasugerowali inni",
-  "suggest.note": "Z tej strony nic nie jest wysyłane: GitHub najpierw pokazuje twój tekst, a publikuje go dopiero, gdy klikniesz tam „Submit”."
+  "suggest.note": "Z tej strony nic nie jest wysyłane: GitHub najpierw pokazuje twój tekst, a publikuje go dopiero, gdy klikniesz tam „Submit”.",
+  "build.traits.comesWith": "Z cechy {x}"
 }

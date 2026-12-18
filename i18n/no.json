@@ -326,5 +326,6 @@
   "suggest.detailsHint": "Hva bør endres, og hvorfor. Ved en feil: hva siden sier og hva spillet gjør.",
   "suggest.send": "Åpne på GitHub",
   "suggest.existing": "Se hva andre har foreslått",
-  "suggest.note": "Ingenting sendes fra denne siden: GitHub viser teksten din først, og den publiseres bare når du trykker \"Submit\" der."
+  "suggest.note": "Ingenting sendes fra denne siden: GitHub viser teksten din først, og den publiseres bare når du trykker \"Submit\" der.",
+  "build.traits.comesWith": "Fra {x}"
 }

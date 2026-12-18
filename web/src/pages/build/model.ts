@@ -25,12 +25,26 @@ export type Result = {
 /** The traits an occupation brings with it. */
 export const grantedTraits = (core: Core, prof: string): string[] => core.profs[prof]?.traits ?? [];
 
-/** The id of an active trait that rules this one out, or null. */
+/** Traits the picked traits bring with them (GrantedTraits: Weight Gain gives Overweight), each with its giver. */
+export function givenTraits(core: Core, picked: readonly string[]): [string, string][] {
+  return picked.flatMap((id) => (core.traits[id]?.traits ?? []).filter((given) => core.traits[given]).map((given): [string, string] => [given, id]));
+}
+
+/** Everything a build has: the occupation's traits, the picked ones and the traits those bring. */
+export const activeTraits = (core: Core, build: Build): string[] => [
+  ...grantedTraits(core, build.prof),
+  ...build.traits,
+  ...givenTraits(core, build.traits).map(([given]) => given),
+];
+
+/** The id of an active trait that rules this one out, or null. A trait also clashes through the traits it would
+ *  bring (Weight Gain with Athletic, through Overweight; CharacterTraitDefinition). */
 export function excludedBy(core: Core, id: string, active: Iterable<string>): string | null {
-  const trait = core.traits[id];
+  const mine = [id, ...(core.traits[id]?.traits ?? [])];
   for (const other of active) {
     const o = core.traits[other];
-    if (o && (o.excludes.includes(id) || trait?.excludes.includes(other))) return other;
+    if (!o || mine.includes(other)) continue;
+    if (mine.some((m) => o.excludes.includes(m) || core.traits[m]?.excludes.includes(other))) return other;
   }
   return null;
 }
@@ -66,7 +80,7 @@ export function evaluate(ctx: Ctx, build: Build): Result {
   const core = ctx.data.core;
   const prof = core.profs[build.prof];
   const granted = grantedTraits(core, build.prof);
-  const traits = [...granted, ...build.traits].filter((id) => core.traits[id]);
+  const traits = activeTraits(core, build).filter((id) => core.traits[id]);
   const points = (prof?.cost ?? 0) - build.traits.reduce((sum, id) => sum + (core.traits[id]?.cost ?? 0), 0);
 
   const levels: Record<string, number> = { Fitness: 5, Strength: 5 };

@@ -326,5 +326,6 @@
   "suggest.detailsHint": "何をどう変えるべきか、その理由。間違いの場合は、サイトの記載とゲームでの実際の動作。",
   "suggest.send": "GitHub で開く",
   "suggest.existing": "ほかの人の提案を見る",
-  "suggest.note": "このページからは何も送信されません。GitHub がまず入力内容を表示し、そこで「Submit」を押したときにだけ投稿されます。"
+  "suggest.note": "このページからは何も送信されません。GitHub がまず入力内容を表示し、そこで「Submit」を押したときにだけ投稿されます。",
+  "build.traits.comesWith": "{x} から"
 }

@@ -140,7 +140,9 @@ v1 stored up to 40 member display names (with repeats). v2 stores every member i
 
 ```ts
 interface Prof  { cost: number; xp: SkillLevel[]; traits: TraitId[]; recipes: RecipeId[] }
-interface Trait { cost: number; profOnly: boolean; mpDisabled: boolean; xp: SkillLevel[]; recipes: RecipeId[]; excludes: TraitId[];
+interface Trait { cost: number; profOnly: boolean; mpDisabled: boolean; xp: SkillLevel[]; recipes: RecipeId[];
+                  traits: TraitId[];   // traits it brings with it (GrantedTraits: Weight Gain gives Overweight)
+                  excludes: TraitId[];
                   icon: string }   // the icon texture the game draws: "trait_" + the id, lowercased
 interface Crop  { recipe: string; produce: ItemId; seeds: ItemId[]; literature: ItemId[];
                   sow: number[]; best: number[]; risk: number[]; bad: number[];   // months 1-12

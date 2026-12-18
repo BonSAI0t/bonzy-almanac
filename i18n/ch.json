@@ -326,5 +326,6 @@
   "suggest.detailsHint": "應該改什麼、為什麼。如果是錯誤：網站上寫的是什麼，遊戲裡實際是怎樣。",
   "suggest.send": "在 GitHub 上開啟",
   "suggest.existing": "查看其他人的建議",
-  "suggest.note": "這個頁面不會傳送任何內容：GitHub 會先顯示你的文字，只有在那裡按下「Submit」後才會發布。"
+  "suggest.note": "這個頁面不會傳送任何內容：GitHub 會先顯示你的文字，只有在那裡按下「Submit」後才會發布。",
+  "build.traits.comesWith": "來自 {x}"
 }

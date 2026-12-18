@@ -326,5 +326,6 @@
   "suggest.detailsHint": "Mitä pitäisi muuttaa ja miksi. Virheen kohdalla: mitä sivusto sanoo ja mitä peli tekee.",
   "suggest.send": "Avaa GitHubissa",
   "suggest.existing": "Katso muiden ehdotukset",
-  "suggest.note": "Tältä sivulta ei lähetetä mitään: GitHub näyttää tekstisi ensin, ja se julkaistaan vasta, kun painat siellä \"Submit\"."
+  "suggest.note": "Tältä sivulta ei lähetetä mitään: GitHub näyttää tekstisi ensin, ja se julkaistaan vasta, kun painat siellä \"Submit\".",
+  "build.traits.comesWith": "Piirteestä {x}"
 }

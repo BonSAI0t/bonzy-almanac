@@ -7,7 +7,7 @@ import { recipeIndex, type IndexedRecipe } from "../../core/recipe-index";
 import { highlight } from "../../core/text";
 import { traitIcon } from "../../widgets/item-icon";
 import { seasonSectionHtml, seasonSources } from "../../widgets/season-table";
-import { buildLine, evaluate, excludedBy, grantedTraits, NO_BUILD, parseLine, type Build } from "./model";
+import { activeTraits, buildLine, evaluate, excludedBy, givenTraits, grantedTraits, NO_BUILD, parseLine, type Build } from "./model";
 
 type Sort = "name" | "lvl" | "cat";
 type Filters = { q: string; sort: Sort; now: boolean; all: boolean; crops: boolean };
@@ -115,7 +115,7 @@ export function buildPage(): Page {
 
       const renderTraits = (): void => {
         const granted = grantedTraits(core, build.prof);
-        const active = [...granted, ...build.traits];
+        const active = activeTraits(core, build);
         const find = el.tq.value.trim().toLowerCase();
         // Picked traits first, then those a pick or the occupation rules out (so players see why they are greyed
         // out without scrolling), then the rest (Regnum_Caelorum's suggestion, credits).
@@ -153,6 +153,7 @@ const blocked = clash ? t("build.traits.conflicts", { x: traitName(clash) }) : "
         const mine = [...build.traits].sort((a, b) => (core.traits[a]?.cost ?? 0) - (core.traits[b]?.cost ?? 0) || collate(traitName(a), traitName(b)));
         const chips = [
           ...granted.filter((id) => core.traits[id]).map((id) => html`<span class="chip job" title="${t("build.traits.fromOccupation")}">${traitIcon(ctx, id)}${traitName(id)}</span>`),
+          ...givenTraits(core, build.traits).map(([id, from]) => html`<span class="chip job" data-given="${id}" title="${t("build.traits.comesWith", { x: traitName(from) })}">${traitIcon(ctx, id)}${traitName(id)}</span>`),
           ...mine.map(
             (id) => html`<button type="button" class="chip ${(core.traits[id]?.cost ?? 0) > 0 ? "pos" : "neg"}" data-rm="${id}" title="${t("build.traits.remove")}">${traitIcon(ctx, id)}${traitName(id)} ${signed(core.traits[id]?.cost ?? 0)}</button>`,
           ),

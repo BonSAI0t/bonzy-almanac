@@ -326,5 +326,6 @@
   "suggest.detailsHint": "Co by se mělo změnit a proč. U chyby: co uvádí web a co dělá hra.",
   "suggest.send": "Otevřít na GitHubu",
   "suggest.existing": "Podívat se, co navrhli ostatní",
-  "suggest.note": "Z této stránky se nic neodesílá: GitHub vám nejdřív ukáže váš text a zveřejní se, až tam stisknete „Submit“."
+  "suggest.note": "Z této stránky se nic neodesílá: GitHub vám nejdřív ukáže váš text a zveřejní se, až tam stisknete „Submit“.",
+  "build.traits.comesWith": "Z rysu {x}"
 }

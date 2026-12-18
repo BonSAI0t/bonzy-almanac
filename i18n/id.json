@@ -326,5 +326,6 @@
   "suggest.detailsHint": "Apa yang perlu diubah, dan mengapa. Untuk kesalahan: apa yang tertulis di situs dan apa yang terjadi di game.",
   "suggest.send": "Buka di GitHub",
   "suggest.existing": "Lihat saran orang lain",
-  "suggest.note": "Tidak ada yang dikirim dari halaman ini: GitHub menampilkan teksmu dulu, dan baru dikirim saat kamu menekan \"Submit\" di sana."
+  "suggest.note": "Tidak ada yang dikirim dari halaman ini: GitHub menampilkan teksmu dulu, dan baru dikirim saat kamu menekan \"Submit\" di sana.",
+  "build.traits.comesWith": "Dari {x}"
 }

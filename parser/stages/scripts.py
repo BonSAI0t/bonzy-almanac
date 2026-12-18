@@ -221,6 +221,7 @@ def run(scripts_dir: str, exclude_dirs: list[str], report: Report) -> dict[str, 
                     "mpDisabled": k.get("DisabledInMultiplayer", "false").lower() == "true",
                     "xp": skill_levels(k.get("XPBoosts"), "="),
                     "recipes": split_list(k.get("GrantedRecipes")),
+                    "traits": [strip_base(x) for x in split_list(k.get("GrantedTraits"))],
                     "excludes": [strip_base(x) for x in split_list(k.get("MutuallyExclusiveTraits"))],
                 }
 

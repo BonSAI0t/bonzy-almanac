@@ -120,6 +120,22 @@ test("conflicting traits are disabled and say why; chips and Clear traits remove
   await expect(page.locator("#pts")).toHaveText("8");
 });
 
+test("a trait that brings another (Weight Gain, \"Slow Metabolism\", gives Overweight) counts it for skills and conflicts", async ({ page }) => {
+  await open(page, { lang: "en", hash: "#build" });
+  const fitness = page.locator('#startsk .sk[data-skill="Fitness"]');
+  await expect(fitness).toHaveText(/ 5$/);
+  await page.locator('input[data-t="weightgain"]').check();
+  await expect(page.locator('#chosen .chip.job[data-given="overweight"]')).toHaveAttribute("title", `From ${(JSON.parse(readFileSync("data/lang/en.json", "utf8")) as { tr: Record<string, string[]> }).tr["weightgain"]![0]}`);
+  await expect(fitness).toHaveText(/ 4$/);
+  // Overweight rules out Athletic and Fit, so Weight Gain does too
+  for (const id of ["athletic", "fit"]) await expect(page.locator(`input[data-t="${id}"]`)).toBeDisabled();
+  await expect(page.locator("label.trait", { has: page.locator('input[data-t="athletic"]') }).locator(".tclash")).toHaveText(`conflicts with ${(JSON.parse(readFileSync("data/lang/en.json", "utf8")) as { tr: Record<string, string[]> }).tr["overweight"]![0]}`);
+  await page.locator('#chosen button[data-rm="weightgain"]').click();
+  await page.locator('input[data-t="athletic"]').check();
+  await expect(page.locator('input[data-t="weightgain"]')).toBeDisabled();
+  await expect(page.locator('input[data-t="weightloss"]')).toBeEnabled();
+});
+
 test("the trait filter narrows both lists, and points below zero are marked", async ({ page }) => {
   await open(page, { lang: "en", hash: "#build" });
   await page.locator("#tq").fill("smoker");

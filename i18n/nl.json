@@ -326,5 +326,6 @@
   "suggest.detailsHint": "Wat er moet veranderen, en waarom. Bij een fout: wat de site zegt en wat het spel doet.",
   "suggest.send": "Openen op GitHub",
   "suggest.existing": "Bekijk wat anderen voorstelden",
-  "suggest.note": "Er wordt niets verstuurd vanaf deze pagina: GitHub toont eerst je tekst, en die wordt pas geplaatst als je daar op \"Submit\" drukt."
+  "suggest.note": "Er wordt niets verstuurd vanaf deze pagina: GitHub toont eerst je tekst, en die wordt pas geplaatst als je daar op \"Submit\" drukt.",
+  "build.traits.comesWith": "Van {x}"
 }

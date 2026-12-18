@@ -36,7 +36,7 @@ KINDS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
     "recipe": ("recipes", RECIPE_FIELDS, RECIPE_FIELDS),
     "item": ("items", ("cat", "type", "tags", "obtain"), ("obtain",)),
     "prof": ("profs", ("cost", "xp", "traits", "recipes"), ("cost", "xp", "traits", "recipes")),
-    "trait": ("traits", ("cost", "profOnly", "mpDisabled", "xp", "recipes", "excludes"),
+    "trait": ("traits", ("cost", "profOnly", "mpDisabled", "xp", "recipes", "traits", "excludes"),
               ("cost", "profOnly", "mpDisabled", "xp", "recipes", "excludes")),
     "crop": ("crops", ("recipe", "produce", "seeds", "literature", "sow", "best", "risk", "bad", "hours", "cold"),
              ("produce", "literature", "sow", "best", "risk", "bad", "hours", "cold")),
@@ -262,6 +262,8 @@ def diff(old: dict[str, Any], new: dict[str, Any], v1: bool = False) -> dict[str
         for a, b in pairs:
             hit = False
             for f in fields:
+                if not v1 and f.split(".")[0] not in O[a]:
+                    continue  # a field the older data didn't have yet is new data, not a change
                 before, after = _get(O[a], f), _get(N[b], f)
                 if (_v1_view(f, before) != _v1_view(f, after)) if v1 else (before != after):
                     entry(kind, b, f, before, after, N[b])

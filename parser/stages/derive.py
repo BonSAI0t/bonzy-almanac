@@ -169,7 +169,7 @@ def run(scripts: dict[str, Any], farming: dict[str, Any], sources: dict[str, Any
 
     core_recipes = {rid: {k: v for k, v in r.items() if not k.startswith("_")} for rid, r in recipes.items()}
     profs = {k: {f: v[f] for f in ("cost", "xp", "traits", "recipes")} for k, v in scripts["profs"].items()}
-    traits = {k: {**{f: v[f] for f in ("cost", "profOnly", "mpDisabled", "xp", "recipes", "excludes")}, "icon": _trait_icon(k)}
+    traits = {k: {**{f: v[f] for f in ("cost", "profOnly", "mpDisabled", "xp", "recipes", "traits", "excludes")}, "icon": _trait_icon(k)}
               for k, v in scripts["traits"].items()}
 
     # Counts for the report.

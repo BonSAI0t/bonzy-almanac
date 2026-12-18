@@ -326,5 +326,6 @@
   "suggest.detailsHint": "Ce ar trebui schimbat și de ce. Pentru o eroare: ce spune site-ul și ce face jocul.",
   "suggest.send": "Deschide pe GitHub",
   "suggest.existing": "Vezi ce au sugerat alții",
-  "suggest.note": "Nu se trimite nimic de pe această pagină: GitHub îți arată mai întâi textul, care este postat doar când apeși acolo „Submit”."
+  "suggest.note": "Nu se trimite nimic de pe această pagină: GitHub îți arată mai întâi textul, care este postat doar când apeși acolo „Submit”.",
+  "build.traits.comesWith": "Din {x}"
 }

@@ -326,5 +326,6 @@
   "suggest.detailsHint": "Mit kellene megváltoztatni, és miért. Hiba esetén: mit ír az oldal, és mit csinál a játék.",
   "suggest.send": "Megnyitás a GitHubon",
   "suggest.existing": "Mások javaslatai",
-  "suggest.note": "Erről az oldalról semmi nem kerül elküldésre: a GitHub először megmutatja a szövegedet, és csak akkor teszi közzé, ha ott megnyomod a „Submit” gombot."
+  "suggest.note": "Erről az oldalról semmi nem kerül elküldésre: a GitHub először megmutatja a szövegedet, és csak akkor teszi közzé, ha ott megnyomod a „Submit” gombot.",
+  "build.traits.comesWith": "A(z) {x} jellemzőből"
 }
