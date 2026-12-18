@@ -20,7 +20,9 @@ class ResearchLevel(unittest.TestCase):
 
     def test_no_craft_skill_uses_two_thirds_of_auto_learn(self):
         self.assertEqual(rules.research_level(recipe(auto_any=[("Electricity", 8)])), 5)
-        self.assertEqual(rules.research_level(recipe(auto_all=[("Fishing", 7), ("Spear", 2)])), 5)
+        # AutoLearnAll counts only next to AutoLearnAny (CraftRecipe.getHighestSkillRequirement's null check)
+        self.assertEqual(rules.research_level(recipe(auto_all=[("Fishing", 7), ("Spear", 2)])), 0)
+        self.assertEqual(rules.research_level(recipe(auto_all=[("Fishing", 7)], auto_any=[("Spear", 2)])), 5)
 
     def test_craft_skill_wins_over_a_higher_auto_learn(self):
         self.assertEqual(rules.research_level(recipe(skills=[("Electricity", 2)], auto_any=[("Electricity", 8)])), 1)
@@ -35,6 +37,9 @@ class ResearchLevel(unittest.TestCase):
     def test_script_level_and_cannot(self):
         self.assertEqual(rules.research_level(recipe(skills=[("Carpentry", 9)], level=2)), 2)
         self.assertIsNone(rules.research_level(recipe(skills=[("Carpentry", 9)], mode="cannot")))
+        self.assertEqual(rules.research_level(recipe(skills=[("Carpentry", 9)], mode="always")), 0)
+        # a recipe nobody has to learn is never researched (CraftRecipe.canBeResearched)
+        self.assertIsNone(rules.research_level({**recipe(skills=[("Carpentry", 2)]), "learn": False}))
 
     def test_rounding_is_half_up(self):
         # 4 * 2/3 = 2.67 -> 3; 7 * 2/3 = 4.67 -> 5; 10 * 2/3 = 6.67 -> 7

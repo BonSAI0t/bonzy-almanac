@@ -30,7 +30,8 @@ export function recipeLine(core: Core, names: LangPack, id: string, recipe: Reci
   const autoText = [auto.all.map(([s, l]) => `${skillName(names, s)} ${l}`).join(" and "), auto.any.map(([s, l]) => `${skillName(names, s)} ${l}`).join(" or ")].filter(Boolean).join("; ");
   parts.push(`auto-learn: ${autoText || "none"}`);
   const level = researchLevel(recipe);
-  if (level === null) parts.push("cannot be researched");
+  if (!recipe.learn) parts.push("known to everyone");
+  else if (level === null) parts.push("cannot be researched");
   else {
     const from = sorted([...recipe.research.items, ...recipe.research.fromOutput].map((i) => itemName(names, i)));
     parts.push(`research at ${level === 0 ? "any level" : level}${from.length ? ` from: ${from.join(", ")}` : ""}`);

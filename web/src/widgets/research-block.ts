@@ -12,9 +12,9 @@ export function researchNeeds(ctx: Ctx, recipe: Recipe): Raw | null {
   const { t, names } = ctx;
   const mode = recipe.research.mode;
   if (mode === "cannot") return html`<span class="pill no">${t("recipe.status.noResearch")}</span>`;
-  if (!recipe.learn && mode !== "always") return null;
+  if (!recipe.learn) return null;
   const level = researchLevel(recipe);
-  if (mode === "always" || level === null || level === 0) return html`<span class="pill ok">${t("research.anyLevel")}</span>`;
+  if (level === null || level === 0) return html`<span class="pill ok">${t("research.anyLevel")}</span>`;
   const lower = researchLevel(recipe, true);
   const inventive = names.tr["inventive"]?.[0] ?? "Inventive";
   const { mode: join, skills } = researchSkills(recipe);

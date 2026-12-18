@@ -115,12 +115,14 @@ The run fails if `unknown` grows versus the previous run without a matching note
 ### Research items (per variant)
 - The parser keeps research items **per variant id** and never merges them by display name. Variants that share a display name do not all teach the same recipes, even within one class of item.
 - The site groups them by display name for display only (see ARCHITECTURE.md, Layout); a group's count on a recipe covers only the variants that teach that recipe.
-- Each item variant gets its own "Researching this teaches" list.
+- Each item variant gets its own "Researching this teaches" list. The page shows only recipes the game lets it teach (`Item.getResearchableRecipes` keeps those `CraftRecipe.canResearch` allows), so recipes nobody has to learn are left out.
 
 ### Research rule
-Read from the decompiled `CraftRecipe.java`, **unverified** in game; the lab's first dataset checks it (Dataset order, below):
+Read from the decompiled `CraftRecipe.java` (checked again against 42.23.0), **unverified** in game; the lab's first dataset checks it (Dataset order, below):
+- Only a recipe that has to be learned can be researched (`canBeResearched`); one everyone knows never is.
 - Research level = round(highest craft skill level × 2/3), minimum 1.
-- With no craft skill, the same two thirds of the highest auto-learn level. With neither, the level is 0: anyone can research it.
+- With no craft skill, the same two thirds of the highest auto-learn level. With neither, the level is 0: anyone can research it. `getHighestSkillRequirement` reads the AutoLearnAll levels only when the recipe also has AutoLearnAny (its loop sits behind a null check of the AutoLearnAny list), so a recipe with only AutoLearnAll and no craft skill is researched at 0 (Forge_Spoons in 42.23.0).
+- The `CanAlwaysBeResearched` tag means level 0.
 - Inventive lowers the research level by 2 and the auto-learn level by 1.
 - Meeting the level in any one of the recipe's skills is enough.
 

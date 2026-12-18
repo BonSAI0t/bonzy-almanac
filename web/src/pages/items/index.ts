@@ -6,6 +6,7 @@ import { html, qs, setHtml, type Raw } from "../../core/dom";
 import { recipeHref } from "../../core/links";
 import { itemName, recipeName, skillName } from "../../core/names";
 import { recipeIndex } from "../../core/recipe-index";
+import { researchLevel } from "../../core/rules";
 import { highlight } from "../../core/text";
 import type { Recipe } from "../../types/data";
 import { itemObtain, obtainLegend } from "../../widgets/obtain";
@@ -100,7 +101,8 @@ export function itemsPage(): Page {
         const item = core.items[id];
         const made = [...(idx.madeBy.get(id) ?? [])].sort((a, b) => collate(recipeName(names, a), recipeName(names, b)));
         const reads = idx.readTeaches.get(id) ?? [];
-        const researches = (item?.researches ?? []).filter((recipe) => core.recipes[recipe]);
+        // only recipes the game lets this item teach (Item.getResearchableRecipes -> CraftRecipe.canResearch)
+        const researches = (item?.researches ?? []).filter((recipe) => core.recipes[recipe] && researchLevel(core.recipes[recipe]!) !== null);
         const used = idx.usedIn.get(id) ?? [];
         return html`<div class="itemhead" data-item="${id}">
             <h2>${itemIcon(ctx, id)}${itemName(names, id)}${itemObtain(ctx, [id])}</h2>

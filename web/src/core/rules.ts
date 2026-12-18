@@ -5,14 +5,19 @@ import type { Recipe, SkillLevel } from "../types/data";
 /** Skill level needed to research the recipe, or null if it can't be researched. */
 export function researchLevel(recipe: Recipe, inventive = false): number | null {
   const r = recipe.research;
-  if (r.mode === "cannot") return null;
+  // CraftRecipe.canBeResearched: never with CannotBeResearched, and never for a recipe nobody has to learn.
+  if (r.mode === "cannot" || !recipe.learn) return null;
+  // CraftRecipe.canAlwaysBeResearched: the CanAlwaysBeResearched tag means at any level.
+  if (r.mode === "always") return 0;
   // CraftRecipe.getResearchSkillLevel: two thirds of the highest craft skill; with none, of the highest skill
-  // including auto-learn; with neither, 0 (anyone can research it). Kept within 0..10.
+  // including auto-learn; with neither, 0 (anyone can research it). Kept within 0..10. getHighestSkillRequirement
+  // reads AutoLearnAll only when the recipe also has AutoLearnAny (a null check), so AutoLearnAll alone counts for nothing.
   let level: number;
   if (r.level !== null) level = Math.trunc(r.level);
   else {
     const craft = Math.max(0, ...recipe.skills.map(([, l]) => l));
-    const every = Math.max(craft, ...[...recipe.autoLearn.all, ...recipe.autoLearn.any].map(([, l]) => l));
+    const auto = [...recipe.autoLearn.any, ...(recipe.autoLearn.any.length ? recipe.autoLearn.all : [])];
+    const every = Math.max(craft, ...auto.map(([, l]) => l));
     const highest = craft || every;
     level = highest > 0 ? Math.max(1, Math.floor((highest * 2) / 3 + 0.5)) : 0;
   }
