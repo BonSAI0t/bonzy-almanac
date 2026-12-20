@@ -11,7 +11,7 @@ const strings = (code: string): Record<string, string> => JSON.parse(readFileSyn
 test("shows v1's entries, links and ideas", async ({ page }) => {
   await open(page, { lang: "en", hash: "#credits" });
   const cards = page.locator(".credit");
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(CREDITS.length);
 
   const retanaru = cards.nth(0);
   await expect(retanaru.locator("h2")).toHaveText("Retanaru");
@@ -79,7 +79,7 @@ test("leaving the page and coming back shows it again", async ({ page }) => {
   await page.locator('.tabs a[data-page="build"]').click();
   await expect(page.locator(".credit")).toHaveCount(0);
   await page.locator('.tabs a[data-page="credits"]').click();
-  await expect(page.locator(".credit")).toHaveCount(3);
+  await expect(page.locator(".credit")).toHaveCount(CREDITS.length);
 });
 
 test("a Reddit credit links the profile and the suggestion", async ({ page }) => {

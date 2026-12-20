@@ -62,7 +62,7 @@ python parser/diff.py --from-v1 C:\temp\Recipies\build\almanac.json C:\temp\Reci
   - tests in `tests/parser` and `tests/lab`;
   - UI strings in `i18n/<code>.json` (28 languages, 255 keys), imported once from v1 with `tools/i18n-import.mjs` and the mapping table `tools/i18n-map.json`;
   - `tools/i18n-check.mjs`, with tests in `tests/i18n`.
-- **Hand-written content:** `content/credits.json` (6 texts), `content/metal.json` (118 texts: gates, steps, blockers), `content/xp.json` and `content/effects.json` (labels for the 38 recipes whose result the game's code decides, from the lab's code reading of Dec 18, 2026), each in 28 languages; credits and metal were imported from v1 by `tools/content-import.mjs`. Nothing is left in v1's language packs.
+- **Hand-written content:** `content/credits.json` (7 texts), `content/metal.json` (118 texts: gates, steps, blockers), `content/xp.json` and `content/effects.json` (labels for the 38 recipes whose result the game's code decides, from the lab's code reading of Dec 18, 2026), each in 28 languages; credits and metal were imported from v1 by `tools/content-import.mjs`. Nothing is left in v1's language packs.
 - **Phase 2, done:** the shell (`web/src/app`), the shared modules (`web/src/core`), and browser tests in `tests/web` covering all 28 languages at 420, 1200 and 1650 px.
 - **Phase 3, done:** all six pages.
   - Metalworking path (`web/src/pages/metal`, `content/metal.json`, the shared tree parts in `web/src/widgets/tree` and `web/src/widgets/popup.ts`, `tests/web/metal.spec.ts`, parity tree in `tests/parity/metal.json`);
