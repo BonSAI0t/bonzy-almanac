@@ -21,6 +21,9 @@
 .t-sheep { --c: var(--rug-sheep); }
 .t-pig { --c: var(--rug-pig); }
 .t-rabbit { --c: var(--rug-rabbit); }
+.t-glass-small { --c: var(--glass-small); }
+.t-glass-medium { --c: var(--glass-medium); }
+.t-glass-large { --c: var(--glass-large); }
 .trapcols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--gap-4); align-items: start; }
 .trapmap { min-width: 0; }
 .trapframe { position: relative; }

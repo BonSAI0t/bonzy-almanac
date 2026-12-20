@@ -77,6 +77,8 @@ Parity cases are recorded as fixtures in `tests/parity/` from v1 once, each by a
 
 **Leather map:** `tests/parser/test_leather.py` (one entry per whole rug at its anchor, in order; basement rugs counted by rug and loose pieces by tile; a rug with a missing tile, mixed items, no anchor row, an unknown item or kind refused; byte-stable; photos matched to rugs, the hidden one left out, and refused on another square, item, size, hash or a repeat; the committed file) and `tests/web/leather.spec.ts` (the committed rugs; a dot at each rug's middle and a row; animal filters in the dots' colors; the popup's photo from the static repo, none for the rug without one; the Maps tab shared with the trap map, the switch between them and the view in the address; load failure; six languages at two widths). The map mechanics are tested once, in `traps.spec.ts`.
 
+**Greenhouse map:** `tests/parser/test_greenhouses.py` (one entry per room at its middle, in order; basement rooms counted; a room not named greenhouse, an unknown source, a middle outside the room, squares that don't fit and two rooms with one middle refused; byte-stable; photos matched to rooms and refused on another square, size, hash or a repeat; the committed file) and `tests/web/greenhouses.spec.ts` (a dot at each middle square and a row named by size, with no item link; size filters in the dots' colors; the crop rules under the intro; the popup's photo from the static repo; the Maps tab and the three-way switch, with the view in the address; load failure; six languages at two widths).
+
 ## CI gates (GitHub Actions, D8)
 
 Pull request: `npm run check` and `npm test`. Main branch: the same, then build and deploy. Deploy never runs if any test fails.

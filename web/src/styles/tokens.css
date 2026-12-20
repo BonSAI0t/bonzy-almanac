@@ -19,6 +19,8 @@
   --trap-snare: #E69F00; --trap-box: #0072B2; --trap-cage: #D55E00; --trap-crate: #009E73; --trap-stick: #CC79A7; --trap-mouse: #56B4E9;
   /* Leather rugs, by animal: the same Okabe-Ito set. */
   --rug-deer: #E69F00; --rug-cow: #0072B2; --rug-sheep: #CC79A7; --rug-pig: #D55E00; --rug-rabbit: #009E73;
+  /* Greenhouses, by size. */
+  --glass-small: #56B4E9; --glass-medium: #009E73; --glass-large: #0072B2;
   /* How-to-get markers (v1's colors). */
   --obtain-loot: #B07D2A; --obtain-forage: #5E9A4C; --obtain-farm: #7FA83C; --obtain-animals: #A0645A; --obtain-fishing: #4B86A8;
 

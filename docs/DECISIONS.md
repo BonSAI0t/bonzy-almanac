@@ -88,7 +88,7 @@ The map is a full tile pyramid, because it needs tile-level zoom. Every feature 
 
 ## D16: Static assets repo
 **Decision:** Game images live in their own public repo, `bonzy-almanac-static`, published by GitHub Pages at `https://bonsai0t.github.io/bonzy-almanac-static/` (a repo name can't contain a slash, so not `/bonzy-almanac/static/`). The site repo holds no game images. Layout: `map/tiles/<game_build>/<level>/tile<x>x<y>.png`, later `icons/<kind>/<game_build>/…`; its README carries the credit sentence and link. The site has one setting, `staticBase`, from which all image URLs are built. The v2 build never fetches or copies the static repo. The lab's offline map scan becomes `data/traps.json` through `parser/traps.py`. Map tiles and labels are copied from the lab dashboard by `tools/map-fetch.mjs`: the tiles into a checkout of the static repo at `C:\dev\bonzy-almanac-static` (Rob pushes it), the labels and tile index into `data/map.json`. The Trap map page draws the tiles under the traps and still works with none (D7). Seeded basement traps are excluded.
-Today it holds the map tiles (`map/tiles/`), the item, trait and build icons (`icons/`, from `parser/icons.py`), the trap and rug photos (`traps/photos/`, `leather/photos/`) and the bug tracker's stills (`bugs/<id>.jpg`).
+Today it holds the map tiles (`map/tiles/`), the item, trait and build icons (`icons/`, from `parser/icons.py`), the trap, rug and greenhouse photos (`traps/photos/`, `leather/photos/`, `greenhouses/photos/`) and the bug tracker's stills (`bugs/<id>.jpg`).
 **Why:** Keeps licensed game art physically outside the MIT-licensed site repo, keeps ~56 MB of tiles out of the site's history, and makes moving the images a one-line change.
 **Status:** accepted.
 
@@ -107,9 +107,9 @@ Today it holds the map tiles (`map/tiles/`), the item, trait and build icons (`i
 **Why:** Rob's call on Dec 18, 2026, after Facepunch's public board (only the team adds, everyone votes). GitHub Pages can't see IPs or keep votes, so the votes need a small server; a plain hash of an IP can be reversed by trying all addresses, a keyed one can't.
 **Status:** accepted. The Worker runs on Rob's Cloudflare account (Dec 18, 2026). The upload app is the Google Cloud project "Bonzy Almanac Lab" on his account, published to production without verification (testing-mode sign-ins expire after 7 days), with `https://bonsai0t.github.io/bonzy-almanac/privacy/` as its privacy link. He greenlit the lab's uploader and patch checks on Dec 18, 2026, with a lab rule exception for these clips. On Dec 19, 2026 he chose the same route (YouTube unlisted, through the uploader, embedded from `youtube-nocookie.com` on Watch) for the planned Combat page's demo clips, starting with push-dodging; he gave the lab that wider exception in its own chat the same day.
 
-## D20: Leather map, sharing a Maps tab with the trap map
+## D20: Leather and greenhouse maps, sharing a Maps tab with the trap map
 
-**Decision:** A Leather map page shows the animal-skin rugs placed in the world's map files, each of which picks up as one tanned fur leather (a Reddit request, Dec 2026), as a copy of the trap map: the lab's offline scan, in-game photos, and the same map widget. It filters by animal, not by each of its 15 leathers. The trap and leather maps share one tab, Maps, with a switch at the top of each page.
+**Decision:** A Leather map page shows the animal-skin rugs placed in the world's map files, each of which picks up as one tanned fur leather (a Reddit request, Dec 2026), as a copy of the trap map: the lab's offline scan, in-game photos, and the same map widget. It filters by animal, not by each of its 15 leathers. A Greenhouse map page shows the map's rooms named "greenhouse", where the farming code spares indoor crops (Rob's request, Dec 20, 2026), the same way, filtered by size. The three maps share one tab, Maps, with a switch at the top of each page.
 **Why:** Rob's calls on Dec 19 and 20, 2026. An eleventh tab didn't fit on one row at 1200 px; 15 leather chips took a phone screen.
 **Status:** accepted.
 

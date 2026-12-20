@@ -278,6 +278,26 @@ interface Rug { x: number; y: number; z: number; item: ItemId; tiles: 1 | 4 | 9;
 
 A rug covers √tiles squares each way from its corner. Its photo is at `<staticBase>leather/photos/<photos>/<x>_<y>_<z>.jpg` (1280×720 JPG, the rug at its center).
 
+## data/greenhouses.json
+
+Written by `parser/greenhouses.py` from the lab's greenhouse scan (DATA.md, Map export). The site's Greenhouse map page reads it.
+
+```ts
+interface Greenhouses {
+  schema: number;
+  game_build: string;                 // as traps.json
+  scanned_at: string;
+  scan: string;                       // "sha256:…" of the scan CSV
+  left_out: { basement: number };     // greenhouse rooms in seeded basements
+  photos: string | null;              // the game build of the lab's photos, or null when there are none
+  greenhouses: Greenhouse[];          // sorted by x, y, z; one per room
+}
+interface Greenhouse { x: number; y: number; z: number; x1: number; y1: number; x2: number; y2: number; squares: number; photo: boolean; }
+// x, y, z: a floor square of the room near its middle (inside the room); x1..y2: the room's bounds; squares: its floor squares
+```
+
+Its photo is at `<staticBase>greenhouses/photos/<photos>/<x>_<y>_<z>.jpg` (1280×720 JPG, the room's middle at its center).
+
 ## data/icons.json
 
 Written by `parser/icons.py` (DATA.md, Icons).

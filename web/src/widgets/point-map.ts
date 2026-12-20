@@ -24,22 +24,31 @@ const NEAR_PX = 12;
 const SVG = "http://www.w3.org/2000/svg";
 type View = { x: number; y: number; w: number };
 
-/** One thing on the map: the world square of its north corner, its floor and item, its size in squares
- *  (a rug of 4 or 9 tiles; 1 for a trap), and whether the lab photographed it. */
-export type MapPoint = { x: number; y: number; z: number; item: string; tiles: number; photo: boolean };
+/** One thing on the map: the world square of its north corner, its floor and item (or group, for a greenhouse),
+ *  its size in tiles (a rug of 4 or 9; 1 for a trap or a greenhouse's middle square), whether the lab
+ *  photographed it, and a greenhouse's floor squares. */
+export type MapPoint = { x: number; y: number; z: number; item: string; tiles: number; photo: boolean; squares?: number };
+
+/** The map pages, in the order of the switch at the top of each. */
+export const MAP_ROUTES = ["traps", "leather", "greenhouses"] as const;
+export type MapRoute = (typeof MAP_ROUTES)[number];
+const TITLES: Record<MapRoute, Key> = { traps: "nav.traps", leather: "nav.leather", greenhouses: "nav.greenhouses" };
 
 export type PointMapConfig = {
   /** The page's route; its view is kept as #<route>:<x>,<y>,<width>. */
-  route: "traps" | "leather";
+  route: MapRoute;
   load: () => Promise<{ photos: string | null; points: MapPoint[] }>;
   /** Photos are at <staticBase><photoDir>/<photos>/<x>_<y>_<z>.jpg. */
   photoDir: string;
   /** The color class of an item (t-<color>, tokens.css). */
   color: (item: string) => string;
+  /** A point's name when it is not an item (a greenhouse); without it the name is the item's, linked to its page. */
+  name?: (point: MapPoint, t: Ctx["t"]) => string;
   /** The filter chips: by item when absent; else each item's group and the group's label (the leather map's animals). */
   groups?: { of: (item: string) => string; label: (group: string) => Key };
   keys: {
-    title: Key; intro: Key; leftOut: Key; all: Key; count: Key; name: Key;
+    /** more: a second paragraph under the intro; leftOut: what the list leaves out, under the map, if anything. */
+    title: Key; intro: Key; more?: Key; leftOut?: Key; all: Key; count: Key; name: Key;
     search: Key; here: Key; mapHelp: Key; photoAlt: Key; photoNote: Key;
   };
 };
@@ -65,8 +74,8 @@ export function pointMapPage(cfg: PointMapConfig): Page {
     mount(root: HTMLElement, ctx: Ctx, route: Route) {
       host = root;
       const { t, names } = ctx;
-      setHtml(root, html`<nav class="mapswitch" aria-label="${t("nav.maps")}">${(["traps", "leather"] as const).map((id) => html`<a href="#${id}" class="chipbtn" ${id === cfg.route ? raw('aria-current="page"') : null}>${t(id === "traps" ? "nav.traps" : "nav.leather")}</a>`)}</nav>
-          <h1>${t(keys.title)}</h1><p class="note" id="trapintro">${t(keys.intro)}</p><div id="trapbody"></div>`);
+      setHtml(root, html`<nav class="mapswitch" aria-label="${t("nav.maps")}">${MAP_ROUTES.map((id) => html`<a href="#${id}" class="chipbtn" ${id === cfg.route ? raw('aria-current="page"') : null}>${t(TITLES[id])}</a>`)}</nav>
+          <h1>${t(keys.title)}</h1><p class="note" id="trapintro">${t(keys.intro)}</p>${keys.more ? html`<p class="note" id="trapmore">${t(keys.more)}</p>` : null}<div id="trapbody"></div>`);
       const body = qs(root, "#trapbody");
       let cleanup: (() => void) | null = null;
       stop = (): void => cleanup?.();
@@ -87,7 +96,9 @@ export function pointMapPage(cfg: PointMapConfig): Page {
           return [trap.x + half, trap.y + half];
         };
         const near = all.map((trap) => (map ? nearPlace(map, trap.x, trap.y) : ""));
-        const name = (trap: Trap): string => itemName(names, trap.item);
+        const name = (trap: Trap): string => (cfg.name ? cfg.name(trap, t) : itemName(names, trap.item));
+        /** The name, linked to the item's page when it is an item. */
+        const linked = (trap: Trap): Raw => (cfg.name ? html`${name(trap)}` : html`<a href="#item:${encodeURIComponent(trap.item)}">${name(trap)}</a>`);
         /** The lab's in-game photo of a spot, in the static repo (SCHEMA.md). */
         const photo = (trap: Trap): string | null =>
           trap.photo && data.photos ? `${config.staticBase}${cfg.photoDir}/${data.photos}/${trap.x}_${trap.y}_${trap.z}.jpg` : null;
@@ -140,7 +151,7 @@ export function pointMapPage(cfg: PointMapConfig): Page {
                 </table>
               </div>
             </div>
-            <p class="note" id="trapleft">${t(keys.leftOut)}</p>`,
+            ${keys.leftOut ? html`<p class="note" id="trapleft">${t(keys.leftOut)}</p>` : null}`,
         );
         const svg = qs<SVGSVGElement>(body, "#trapsvg");
         const grid = qs<SVGGElement>(svg, "#trapgrid");
@@ -254,7 +265,7 @@ export function pointMapPage(cfg: PointMapConfig): Page {
               <ul>
                 ${ids.map((i) => {
                   const trap = all[i] as Trap;
-                  return html`<li><span class="sw t-${color(trap.item)}" aria-hidden="true"></span><a href="#item:${encodeURIComponent(trap.item)}">${name(trap)}</a>${near[i] ? ` · ${t("traps.nearPlace", { x: near[i] as string })}` : ""} · ${t("traps.square")} ${trap.x}, ${trap.y} · ${t("traps.floor")} ${trap.z}</li>`;
+                  return html`<li><span class="sw t-${color(trap.item)}" aria-hidden="true"></span>${linked(trap)}${near[i] ? ` · ${t("traps.nearPlace", { x: near[i] as string })}` : ""} · ${t("traps.square")} ${trap.x}, ${trap.y} · ${t("traps.floor")} ${trap.z}</li>`;
                 })}
               </ul>`,
           );
@@ -267,7 +278,7 @@ export function pointMapPage(cfg: PointMapConfig): Page {
           const trap = all[active] as Trap;
           const src = photo(trap);
           popup.open(
-            html`<h3><span class="sw t-${color(trap.item)}" aria-hidden="true"></span><a href="#item:${encodeURIComponent(trap.item)}">${name(trap)}</a></h3>
+            html`<h3><span class="sw t-${color(trap.item)}" aria-hidden="true"></span>${linked(trap)}</h3>
               <p class="trapwhere">${[near[active] ? t("traps.nearPlace", { x: near[active] as string }) : "", `${t("traps.square")} ${trap.x}, ${trap.y}`, `${t("traps.floor")} ${trap.z}`].filter(Boolean).join(" · ")}</p>
               ${ids.length > 1
                 ? html`<div class="trappick" role="group" aria-label="${t(keys.here, { n: ids.length })}"><b>${t(keys.here, { n: ids.length })}</b>${ids.map((i) => {

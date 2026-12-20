@@ -42,7 +42,7 @@ for (const code of CODES) {
 test("page links route, mark the current page and set the title", async ({ page }) => {
   await open(page, { lang: "en" });
   const en = strings("en");
-  // The trap map's tab is Maps, shared with the leather map.
+  // The trap map's tab is Maps, shared with the leather and greenhouse maps.
   for (const [id, key] of [["build", "nav.build"], ["seasons", "nav.seasons"], ["metal", "nav.metal"], ["traps", "nav.traps"], ["credits", "nav.credits"], ["items", "nav.items"]] as const) {
     await page.locator(`.tabs a[data-page="${id}"]`).click();
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
