@@ -123,6 +123,9 @@ TYPES: dict[str, Any] = {
     "Trap": O(x=INT, y=INT, z=INT, item=R("ItemId"), photo=BOOL),
     "Traps": O(schema=INT, game_build=STR, scanned_at=STR, scan=STR, left_out=O(basement=INT, decoration=INT),
                photos=N(STR), traps=L(R("Trap"))),
+    "Rug": O(x=INT, y=INT, z=INT, item=R("ItemId"), tiles=E(1, 4, 9), photo=BOOL),
+    "Rugs": O(schema=INT, game_build=STR, scanned_at=STR, scan=STR, left_out=O(basement=INT, decoration=INT),
+              photos=N(STR), rugs=L(R("Rug"))),
     "MapLabel": O(name=STR, kind=E("town", "place", "building", "forest", "water"), x=INT, y=INT),
     "MapData": O(schema=INT, game_build=STR, tile=INT, extent=O(x=INT, y=INT), labels=L(R("MapLabel")),
                  tiles=M(L(T(INT, INT)))),
@@ -295,6 +298,16 @@ def main(argv: list[str]) -> int:
             errs += [f"traps.json: {t['item']} is not an item" for t in traps["traps"] if t["item"] not in items]
             if _build_key(traps["game_build"]) > _build_key(build):
                 errs.append(f"traps.json is of {traps['game_build']}, newer than meta.json's {build}")
+    leather_p = os.path.join(data, "leather.json")
+    if os.path.exists(leather_p):
+        leather = json.load(open(leather_p, encoding="utf-8"))
+        errs += validate("Rugs", leather)
+        if os.path.exists(core_p) and os.path.exists(meta_p) and not errs:
+            items = json.load(open(core_p, encoding="utf-8"))["items"]
+            build = json.load(open(meta_p, encoding="utf-8"))["game_build"]
+            errs += [f"leather.json: {r['item']} is not an item" for r in leather["rugs"] if r["item"] not in items]
+            if _build_key(leather["game_build"]) > _build_key(build):
+                errs.append(f"leather.json is of {leather['game_build']}, newer than meta.json's {build}")
     map_p = os.path.join(data, "map.json")
     if os.path.exists(map_p):
         mapdata = json.load(open(map_p, encoding="utf-8"))

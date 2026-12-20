@@ -7,7 +7,7 @@ import { expectNoOverflow, open, watchErrors } from "./helpers";
 const CODES = readdirSync("i18n").map((f) => f.slice(0, -5)).sort();
 const WIDTHS = [420, 1200, 1650];
 const strings = (code: string): Record<string, string> => JSON.parse(readFileSync(`i18n/${code}.json`, "utf8"));
-const NAV = ["nav.items", "nav.buildings", "nav.build", "nav.xp", "nav.seasons", "nav.metal", "nav.traps", "nav.bugs", "nav.credits", "nav.suggest"];
+const NAV = ["nav.items", "nav.buildings", "nav.build", "nav.xp", "nav.seasons", "nav.metal", "nav.maps", "nav.bugs", "nav.credits", "nav.suggest"];
 
 test("there are 28 languages", () => {
   expect(CODES).toHaveLength(28);
@@ -42,10 +42,11 @@ for (const code of CODES) {
 test("page links route, mark the current page and set the title", async ({ page }) => {
   await open(page, { lang: "en" });
   const en = strings("en");
+  // The trap map's tab is Maps, shared with the leather map.
   for (const [id, key] of [["build", "nav.build"], ["seasons", "nav.seasons"], ["metal", "nav.metal"], ["traps", "nav.traps"], ["credits", "nav.credits"], ["items", "nav.items"]] as const) {
     await page.locator(`.tabs a[data-page="${id}"]`).click();
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
-    await expect(page.locator('.tabs a[aria-current="page"]')).toHaveText(en[key] as string);
+    await expect(page.locator('.tabs a[aria-current="page"]')).toHaveText(en[id === "traps" ? "nav.maps" : key] as string);
     await expect(page.locator("#page h1")).toHaveText(en[key] as string);
     await expect(page).toHaveTitle(`${en[key]} · The Bonzy Almanac`);
   }

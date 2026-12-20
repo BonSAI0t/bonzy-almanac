@@ -259,6 +259,25 @@ interface Trap { x: number; y: number; z: number; item: ItemId; photo: boolean; 
 
 A trap's photo is at `<staticBase>traps/photos/<photos>/<x>_<y>_<z>.jpg` (1280×720 JPG, the trap at its center).
 
+## data/leather.json
+
+Written by `parser/leather.py` from the lab's offline rug scan (DATA.md, Map export). The site's Leather map page reads it.
+
+```ts
+interface Rugs {
+  schema: number;
+  game_build: string;                 // as traps.json
+  scanned_at: string;
+  scan: string;                       // "sha256:…" of the scan CSV
+  left_out: { basement: number; decoration: number };   // rugs in seeded basements; loose floor tiles that are no whole rug
+  photos: string | null;              // the game build of the lab's rug photos, or null when there are none
+  rugs: Rug[];                        // sorted by x, y, z; one per rug
+}
+interface Rug { x: number; y: number; z: number; item: ItemId; tiles: 1 | 4 | 9; photo: boolean; }   // the rug's north corner tile and floor; item: what picking it up gives, in core.json
+```
+
+A rug covers √tiles squares each way from its corner. Its photo is at `<staticBase>leather/photos/<photos>/<x>_<y>_<z>.jpg` (1280×720 JPG, the rug at its center).
+
 ## data/icons.json
 
 Written by `parser/icons.py` (DATA.md, Icons).

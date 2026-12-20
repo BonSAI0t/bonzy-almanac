@@ -80,7 +80,7 @@ export function mountShell(app: HTMLElement, options: ShellOptions): Shell {
           </div>
         </div>
         <nav class="tabs" aria-label="${t("nav.label")}">
-          ${PAGE_IDS.map((id) => html`<a href="#${id}" data-page="${id}" ${id === "path" || id === "privacy" ? raw("hidden") : null}>${t(PAGE_LABELS[id])}</a>`)}
+          ${PAGE_IDS.map((id) => html`<a href="#${id}" data-page="${id}" ${id === "path" || id === "privacy" || id === "leather" ? raw("hidden") : null}>${t(id === "traps" ? "nav.maps" : PAGE_LABELS[id])}</a>`)}
         </nav>
       </header>
       <p class="banner" role="alert" hidden></p>
@@ -138,7 +138,9 @@ export function mountShell(app: HTMLElement, options: ShellOptions): Shell {
     pageRoot: qs(app, "#page"),
     setRoute(route) {
       app.querySelectorAll<HTMLAnchorElement>(".tabs a").forEach((a) => {
-        if (a.dataset.page === route.page) a.setAttribute("aria-current", "page");
+        // The trap and leather maps share one tab, Maps (the pages switch between them).
+        const page = route.page === "leather" ? "traps" : route.page;
+        if (a.dataset.page === page) a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
         // The craft path link appears once a path has been opened, and keeps pointing at it.
         if (a.dataset.page === "path" && route.view === "path") {

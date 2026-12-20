@@ -1,7 +1,7 @@
 // Hash routes (ARCHITECTURE.md, Router): #items, #item:<id>, #recipe:<id>, #buildings, #building:<id>, #path:<id>, #build, #xp, #xp:<skill>, #seasons, #metal,
-// #traps (or #traps:<x>,<y>,<width>), #bugs, #bug:<id>, #credits, #suggest, #privacy.
+// #traps (or #traps:<x>,<y>,<width>), #leather (the same), #bugs, #bug:<id>, #credits, #suggest, #privacy.
 
-export const PAGE_IDS = ["items", "buildings", "build", "xp", "seasons", "metal", "path", "traps", "bugs", "credits", "suggest", "privacy"] as const;
+export const PAGE_IDS = ["items", "buildings", "build", "xp", "seasons", "metal", "path", "traps", "leather", "bugs", "credits", "suggest", "privacy"] as const;
 export type PageId = (typeof PAGE_IDS)[number];
 
 export type Route = {
@@ -36,8 +36,8 @@ export function parseHash(hash: string): Route {
   if (id && head === "xp") return { page: "xp", view: "skill", id, hash: `#xp:${encodeURIComponent(id)}` };
   if (id && head === "bug") return { page: "bugs", view: "bug", id, hash: `#bug:${encodeURIComponent(id)}` };
   if (id && head === "building") return { page: "buildings", view: "building", id, hash: `#building:${encodeURIComponent(id)}` };
-  // The trap map keeps its view in the address: #traps:<x>,<y>,<width>.
-  if (head === "traps" && id) return { page: "traps", view: null, id, hash: `#traps:${encodeURIComponent(id).replace(/%2C/gi, ",")}` };
+  // The trap and leather maps keep their view in the address: #traps:<x>,<y>,<width>.
+  if ((head === "traps" || head === "leather") && id) return { page: head, view: null, id, hash: `#${head}:${encodeURIComponent(id).replace(/%2C/gi, ",")}` };
   if (head === "path") return id ? { page: "path", view: "path", id, hash: `#path:${encodeURIComponent(id)}` } : HOME;
   const page = V1_PAGES[head] ?? (PAGE_IDS as readonly string[]).find((p) => p === head);
   if (!page || colon >= 0) return HOME;
