@@ -122,8 +122,14 @@ export function head(f: Facts): string {
         about: { "@type": "VideoGame", name: "Project Zomboid", author: { "@type": "Organization", name: "The Indie Stone" }, url: "https://projectzomboid.com/" },
         featureList: ["Every item and recipe with unlock routes", "Research level rules from the game code", "Inventive trait adjustments", "Character builder with saved_builds.txt import and export", "Crop growing season calendar", "Metalworking tech tree", "Craft paths", "Map of pre-placed traps", "Map of leather rugs"],
         author: { "@id": `${SITE}#author` },
-        // A CreativeWork, not a VideoObject: the page has no video of its own, and Google checks every VideoObject as a video result.
-        isBasedOn: { "@type": "CreativeWork", name: "From Stone To Steel In B42.8.1 Project Zomboid", url: "https://www.youtube.com/watch?v=MElOC7Krygc", creator: { "@type": "Person", name: "Retanaru", url: "https://www.youtube.com/@Retanaru", sameAs: ["https://www.youtube.com/@Retanaru", "https://www.twitch.tv/retanaru"] } },
+        // Retanaru's video, with the fields Google requires of every VideoObject (uploadDate, thumbnailUrl); the date,
+        // length and thumbnail are the ones YouTube's own page gives (read Dec 20, 2026).
+        isBasedOn: {
+          "@type": "VideoObject", name: "From Stone To Steel In B42.8.1 Project Zomboid", url: "https://www.youtube.com/watch?v=MElOC7Krygc",
+          description: "Retanaru's guide to metalworking in Project Zomboid Build 42.8.1, from stone tools to steel; the basis of the Almanac's Metalworking path.",
+          uploadDate: "2025-05-29T12:05:01-07:00", duration: "PT14M7S", thumbnailUrl: "https://i.ytimg.com/vi/MElOC7Krygc/hqdefault.jpg",
+          embedUrl: "https://www.youtube.com/embed/MElOC7Krygc",
+          creator: { "@type": "Person", name: "Retanaru", url: "https://www.youtube.com/@Retanaru", sameAs: ["https://www.youtube.com/@Retanaru", "https://www.twitch.tv/retanaru"] } },
         license: config.mitUrl,
       },
       { "@type": "Person", "@id": `${SITE}#author`, name: "BonSAI0t", url: config.twitchUrl, sameAs: [config.twitchUrl, "https://github.com/BonSAI0t"] },
