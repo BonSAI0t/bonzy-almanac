@@ -15,6 +15,7 @@ Features for after parity (Phase 5), from `suggestions-to-add.txt` in v1. Cheape
 | Foraging: floor-item bonuses (wood finds sticks more often, etc.) | Bonzy | Research in decompiled source first, then parser stage |
 | Genes and propane spawns | bringr | Two parser stages (animal genetics, propane in loot tables) |
 | Guides: combat, how to play, with YouTube links | SoGoodBonzy | `content/guides/` Markdown + renderer, D6 decision |
+| Credits: no space after an opening bracket before a link ("The Leather map ( r/projectzomboid)", also Regnum_Caelorum's) | Bonzy | `ideaHtml` in `pages/credits/index.ts` always puts a space before the link; skip it when the text ends in "(" or "（" |
 
 ## Parked
 
