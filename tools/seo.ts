@@ -122,7 +122,8 @@ export function head(f: Facts): string {
         about: { "@type": "VideoGame", name: "Project Zomboid", author: { "@type": "Organization", name: "The Indie Stone" }, url: "https://projectzomboid.com/" },
         featureList: ["Every item and recipe with unlock routes", "Research level rules from the game code", "Inventive trait adjustments", "Character builder with saved_builds.txt import and export", "Crop growing season calendar", "Metalworking tech tree", "Craft paths", "Map of pre-placed traps", "Map of leather rugs"],
         author: { "@id": `${SITE}#author` },
-        isBasedOn: { "@type": "VideoObject", name: "From Stone To Steel In B42.8.1 Project Zomboid", url: "https://www.youtube.com/watch?v=MElOC7Krygc", creator: { "@type": "Person", name: "Retanaru", sameAs: ["https://www.youtube.com/@Retanaru", "https://www.twitch.tv/retanaru"] } },
+        // A CreativeWork, not a VideoObject: the page has no video of its own, and Google checks every VideoObject as a video result.
+        isBasedOn: { "@type": "CreativeWork", name: "From Stone To Steel In B42.8.1 Project Zomboid", url: "https://www.youtube.com/watch?v=MElOC7Krygc", creator: { "@type": "Person", name: "Retanaru", url: "https://www.youtube.com/@Retanaru", sameAs: ["https://www.youtube.com/@Retanaru", "https://www.twitch.tv/retanaru"] } },
         license: config.mitUrl,
       },
       { "@type": "Person", "@id": `${SITE}#author`, name: "BonSAI0t", url: config.twitchUrl, sameAs: [config.twitchUrl, "https://github.com/BonSAI0t"] },
