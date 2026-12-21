@@ -21,6 +21,8 @@
   --rug-deer: #E69F00; --rug-cow: #0072B2; --rug-sheep: #CC79A7; --rug-pig: #D55E00; --rug-rabbit: #009E73;
   /* Greenhouses, by size. */
   --glass-small: #56B4E9; --glass-medium: #009E73; --glass-large: #0072B2;
+  /* The Maps page's layers, when more than one is on. */
+  --layer-traps: #D55E00; --layer-leather: #CC79A7; --layer-greenhouses: #56B4E9;
   /* How-to-get markers (v1's colors). */
   --obtain-loot: #B07D2A; --obtain-forage: #5E9A4C; --obtain-farm: #7FA83C; --obtain-animals: #A0645A; --obtain-fishing: #4B86A8;
 

@@ -6,15 +6,13 @@ import { bugsPage } from "./bugs";
 import { buildPage } from "./build";
 import { buildingsPage } from "./buildings";
 import { creditsPage } from "./credits";
-import { greenhousesPage } from "./greenhouses";
 import { itemsPage } from "./items";
-import { leatherPage } from "./leather";
+import { mapsPage } from "./maps";
 import { metalPage } from "./metal";
 import { pathPage } from "./path";
 import { privacyPage } from "./privacy";
 import { seasonsPage } from "./seasons";
 import { suggestPage } from "./suggest";
-import { trapsPage } from "./traps";
 import { xpPage } from "./xp";
 
 export const PAGE_LABELS: Record<PageId, Key> = {
@@ -25,9 +23,7 @@ export const PAGE_LABELS: Record<PageId, Key> = {
   seasons: "nav.seasons",
   metal: "nav.metal",
   path: "nav.path",
-  traps: "nav.traps",
-  leather: "nav.leather",
-  greenhouses: "nav.greenhouses",
+  maps: "nav.maps",
   bugs: "nav.bugs",
   credits: "nav.credits",
   suggest: "nav.suggest",
@@ -42,9 +38,7 @@ export const PAGES: Record<PageId, Page> = {
   seasons: seasonsPage(),
   metal: metalPage(),
   path: pathPage(),
-  traps: trapsPage(),
-  leather: leatherPage(),
-  greenhouses: greenhousesPage(),
+  maps: mapsPage(),
   bugs: bugsPage(),
   credits: creditsPage(),
   suggest: suggestPage(),

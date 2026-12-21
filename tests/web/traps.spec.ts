@@ -48,10 +48,10 @@ test("every trap is a dot at its square and a row with its square and floor", as
     const [cx, cy] = [b.x + b.width / 2, b.y + b.height / 2];
     expect(cx >= box.x && cx <= box.x + box.width && cy >= box.y && cy <= box.y + box.height).toBe(true);
   }
-  await expect(page.locator("#trapleft")).toHaveText(en["traps.leftOut"] as string);
+  await expect(page.locator(".mapnote[data-layer=\"traps\"] p").last()).toHaveText(en["traps.leftOut"] as string);
 });
 
-test("a type button shows only that trap, and the choice is kept until the logo link", async ({ page }) => {
+test("a type button shows only that trap, and the choice and layer are kept until the logo link", async ({ page }) => {
   await open(page, { lang: "en", hash: "#traps" });
   const snares = DATA.traps.filter((trap) => trap.item === "Base.TrapSnare").length;
   await page.locator('#traptypes [data-type="Base.TrapSnare"]').click();
@@ -60,11 +60,14 @@ test("a type button shows only that trap, and the choice is kept until the logo 
   await expect(page.locator("#trapsvg circle")).toHaveCount(snares);
   await expect(page.locator("#trapcount")).toHaveText(`${snares} traps`);
   await page.locator('.tabs a[data-page="credits"]').click();
-  await page.locator('.tabs a[data-page="traps"]').click();
+  await page.locator('.tabs a[data-page="maps"]').click();
   await expect(page.locator("#traprows tr")).toHaveCount(snares);
   await page.locator(".home").click();
-  await page.locator('.tabs a[data-page="traps"]').click();
-  await expect(page.locator("#traprows tr")).toHaveCount(DATA.traps.length);
+  await page.locator('.tabs a[data-page="maps"]').click();
+  // The logo link starts over: every layer on, no filter.
+  await expect(page).toHaveURL(/#maps$/);
+  await expect(page.locator('#maplayers [aria-pressed="true"]')).toHaveCount(3);
+  await expect(page.locator("#traptypes")).toBeHidden();
 });
 
 test("a row and its dot select each other; the caption links to the item", async ({ page }) => {
@@ -136,8 +139,8 @@ for (const code of ["en", "de", "jp", "th", "ru", "ar"]) {
       const noErrors = watchErrors(page);
       await open(page, { lang: code, hash: "#traps" });
       const s = strings(code);
-      await expect(page.locator("#page h1")).toHaveText(s["nav.traps"] as string);
-      await expect(page.locator("#trapintro")).toHaveText(s["traps.intro"] as string);
+      await expect(page.locator("#page h1")).toHaveText(s["nav.maps"] as string);
+      await expect(page.locator(".mapnote[data-layer=\"traps\"] p").first()).toHaveText(s["traps.intro"] as string);
       await expect(page.locator("#traprows tr")).toHaveCount(DATA.traps.length);
       await expect(page.locator("#traprows tr").first().locator("button")).toHaveText((names(code)[DATA.traps[0]!.item] ?? names("en")[DATA.traps[0]!.item]) as string);
       await expect(page.locator("html")).not.toHaveAttribute("data-i18n-missing", /.*/);
@@ -196,7 +199,7 @@ test("the view is kept in the address, so a link opens the same place, also afte
   await closePopup(page);
   await page.locator("#trapin").click();
   await page.locator("#trapin").click();
-  await expect(page).toHaveURL(/#traps:\d+,\d+,\d+$/);
+  await expect(page).toHaveURL(/#maps:traps:\d+,\d+,\d+$/);
   const url = page.url();
   const viewBox = await page.locator("#trapsvg").getAttribute("viewBox");
   const other = await page.context().newPage();
@@ -207,10 +210,10 @@ test("the view is kept in the address, so a link opens the same place, also afte
   await other.close();
   await page.locator(".langbtn").click();
   await page.locator('.langlist [data-lang="de"]').click();
-  await expect(page.locator("#page h1")).toHaveText(strings("de")["nav.traps"] as string);
+  await expect(page.locator("#page h1")).toHaveText(strings("de")["nav.maps"] as string);
   expect(Math.abs((await viewWidth(page)) - a[2]!)).toBeLessThan(1);
   await page.locator("#trapfit").click();
-  await expect(page).toHaveURL(/#traps$/);
+  await expect(page).toHaveURL(/#maps:traps$/);
 });
 
 test("a press on traps drawn over each other lists them all", async ({ page }) => {

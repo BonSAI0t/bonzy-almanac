@@ -1,6 +1,8 @@
-// A map of things placed in the world's map files (the Trap map, the Leather map): dots on a grid of world
-// squares and a list. The game's map lies under the dots when its tiles load (map-layer.ts), but the page works
-// as data alone (D7). The view is kept in the address (#<page>:<x>,<y>,<width>) so a link opens the same place.
+// The Maps page: things placed in the world's map files (traps, leather rugs, greenhouses), each kind a layer that
+// can be turned on and off, as dots on a grid of world squares and a list. The game's map lies under the dots when
+// its tiles load (map-layer.ts), but the page works as data alone (D7). The layers on and the view are kept in the
+// address (#maps:<layer>+<layer>:<x>,<y>,<width>; either part left out when it is the default), so a link opens
+// the same thing.
 import type { Ctx, Page } from "../app/context";
 import type { Route } from "../app/router";
 import { config } from "../config";
@@ -29,31 +31,29 @@ type View = { x: number; y: number; w: number };
  *  photographed it, and a greenhouse's floor squares. */
 export type MapPoint = { x: number; y: number; z: number; item: string; tiles: number; photo: boolean; squares?: number };
 
-/** The map pages, in the order of the switch at the top of each. */
-export const MAP_ROUTES = ["traps", "leather", "greenhouses"] as const;
-export type MapRoute = (typeof MAP_ROUTES)[number];
-const TITLES: Record<MapRoute, Key> = { traps: "nav.traps", leather: "nav.leather", greenhouses: "nav.greenhouses" };
-
-export type PointMapConfig = {
-  /** The page's route; its view is kept as #<route>:<x>,<y>,<width>. */
-  route: MapRoute;
+/** One kind of thing on the map. */
+export type MapLayer = {
+  /** Its name in the address. */
+  id: string;
   load: () => Promise<{ photos: string | null; points: MapPoint[] }>;
   /** Photos are at <staticBase><photoDir>/<photos>/<x>_<y>_<z>.jpg. */
   photoDir: string;
-  /** The color class of an item (t-<color>, tokens.css). */
+  /** The color class of an item (t-<color>, tokens.css), used when the layer is the only one on; with several
+   *  on, each layer has one color (t-layer-<id>). */
   color: (item: string) => string;
   /** A point's name when it is not an item (a greenhouse); without it the name is the item's, linked to its page. */
   name?: (point: MapPoint, t: Ctx["t"]) => string;
-  /** The filter chips: by item when absent; else each item's group and the group's label (the leather map's animals). */
+  /** The filter chips shown when the layer is the only one on: by item when absent; else each item's group and
+   *  the group's label (the leather map's animals). */
   groups?: { of: (item: string) => string; label: (group: string) => Key };
   keys: {
-    /** more: a second paragraph under the intro; leftOut: what the list leaves out, under the map, if anything. */
-    title: Key; intro: Key; more?: Key; leftOut?: Key; all: Key; count: Key; name: Key;
-    search: Key; here: Key; mapHelp: Key; photoAlt: Key; photoNote: Key;
+    /** label: the layer's button; intro, more and leftOut: its notes. The rest are used when it is the only one on. */
+    label: Key; intro: Key; more?: Key; leftOut?: Key; all: Key; count: Key; name: Key;
+    search: Key; here: Key; photoAlt: Key; photoNote: Key;
   };
 };
 
-/** "#<route>:<x>,<y>,<width>" -> a view, or null. */
+/** "<x>,<y>,<width>" -> a view, or null. */
 export function parseView(id: string | null): View | null {
   const parts = (id ?? "").split(",").map(Number);
   if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) return null;
@@ -61,11 +61,28 @@ export function parseView(id: string | null): View | null {
   return { x, y, w };
 }
 
-export function pointMapPage(cfg: PointMapConfig): Page {
-  const { keys, color } = cfg;
-  const groupOf = (item: string): string => cfg.groups?.of(item) ?? item;
+/** A map id ("traps+leather:1200,7000,800", either part optional) -> the layers named (none when the id names
+ *  none it knows) and the view (null for the whole map). */
+export function parseMapId(id: string | null, layers: readonly string[]): { on: string[]; view: View | null } {
+  let on: string[] = [];
+  let view: View | null = null;
+  for (const part of (id ?? "").split(":")) {
+    const asked = parseView(part);
+    if (asked) view = asked;
+    else {
+      const names = part.split("+");
+      on = layers.filter((layer) => names.includes(layer));
+    }
+  }
+  return { on, view };
+}
+
+export function pointMapPage(layers: MapLayer[]): Page {
+  const ids = layers.map((layer) => layer.id);
   let type = "";
   let query = "";
+  /** The layers last on, kept like the filters: the Maps tab (#maps, no layers named) opens them again. */
+  let lastOn: string[] | null = null;
   let stop: (() => void) | null = null;
   let goTo: ((route: Route) => void) | null = null;
   let host: HTMLElement | null = null;
@@ -74,38 +91,55 @@ export function pointMapPage(cfg: PointMapConfig): Page {
     mount(root: HTMLElement, ctx: Ctx, route: Route) {
       host = root;
       const { t, names } = ctx;
-      setHtml(root, html`<nav class="mapswitch" aria-label="${t("nav.maps")}">${MAP_ROUTES.map((id) => html`<a href="#${id}" class="chipbtn" ${id === cfg.route ? raw('aria-current="page"') : null}>${t(TITLES[id])}</a>`)}</nav>
-          <h1>${t(keys.title)}</h1><p class="note" id="trapintro">${t(keys.intro)}</p>${keys.more ? html`<p class="note" id="trapmore">${t(keys.more)}</p>` : null}<div id="trapbody"></div>`);
+      setHtml(root, html`<h1>${t("nav.maps")}</h1><p class="note" id="mapintro">${t("maps.intro")}</p><div id="trapbody"></div>`);
       const body = qs(root, "#trapbody");
       let cleanup: (() => void) | null = null;
       stop = (): void => cleanup?.();
       // A route that arrives before the data is kept until it is there. The address is read too: the page
       // rewrites it as the view moves, so after a language switch it is newer than the router's route.
-      const here = new RegExp(`^#${cfg.route}:(.+)$`).exec(window.location.hash)?.[1];
+      const here = /^#maps:(.+)$/.exec(window.location.hash)?.[1];
       let pending: Route = here ? { ...route, id: decodeURIComponent(here) } : route;
       goTo = (next: Route): void => {
         pending = next;
       };
 
-      const show = (data: { photos: string | null; points: MapPoint[] }, map: MapData | null): void => {
-        type Trap = MapPoint;
-        const all = data.points;
+      type Loaded = { photos: string | null; points: MapPoint[] } | null;
+      const show = (loaded: Loaded[], map: MapData | null): void => {
+        type Trap = MapPoint & { layer: number };
+        const all: Trap[] = loaded.flatMap((data, layer) => (data ? data.points.map((point) => ({ ...point, layer })) : []));
+        const failed = layers.filter((_, i) => !loaded[i]).map((layer) => layer.id);
+        const ready = ids.filter((id) => !failed.includes(id));
+        const layerOf = (trap: Trap): MapLayer => layers[trap.layer] as MapLayer;
+        /** The layers a route asks for: those it names, else the ones last on, else all. */
+        const wanted = (next: Route): string[] => {
+          const named = parseMapId(next.id, ready).on;
+          const kept = (lastOn ?? []).filter((id) => ready.includes(id));
+          return named.length ? named : kept.length ? kept : ready;
+        };
+        let on: string[] = wanted(pending);
+        lastOn = on;
+        /** The layer on, when only one is: its own colors, filters and words are used. */
+        const single = (): MapLayer | null => (on.length === 1 ? (layers.find((layer) => layer.id === on[0]) ?? null) : null);
+        const groupOf = (trap: Trap): string => layerOf(trap).groups?.of(trap.item) ?? trap.item;
+        const colorOf = (trap: Trap): string => (single() ? layerOf(trap).color(trap.item) : `layer-${layerOf(trap).id}`);
         /** The middle of a thing, in world squares: a 3 by 3 rug's is 1.5 squares in from its north corner. */
         const mid = (trap: Trap): [number, number] => {
           const half = Math.sqrt(trap.tiles) / 2;
           return [trap.x + half, trap.y + half];
         };
         const near = all.map((trap) => (map ? nearPlace(map, trap.x, trap.y) : ""));
-        const name = (trap: Trap): string => (cfg.name ? cfg.name(trap, t) : itemName(names, trap.item));
+        const name = (trap: Trap): string => {
+          const layer = layerOf(trap);
+          return layer.name ? layer.name(trap, t) : itemName(names, trap.item);
+        };
         /** The name, linked to the item's page when it is an item. */
-        const linked = (trap: Trap): Raw => (cfg.name ? html`${name(trap)}` : html`<a href="#item:${encodeURIComponent(trap.item)}">${name(trap)}</a>`);
+        const linked = (trap: Trap): Raw => (layerOf(trap).name ? html`${name(trap)}` : html`<a href="#item:${encodeURIComponent(trap.item)}">${name(trap)}</a>`);
         /** The lab's in-game photo of a spot, in the static repo (SCHEMA.md). */
-        const photo = (trap: Trap): string | null =>
-          trap.photo && data.photos ? `${config.staticBase}${cfg.photoDir}/${data.photos}/${trap.x}_${trap.y}_${trap.z}.jpg` : null;
-        const label = (group: string): string => (cfg.groups ? t(cfg.groups.label(group)) : itemName(names, group));
-        const types = [...new Set(all.map((trap) => groupOf(trap.item)))].sort((a, b) => label(a).localeCompare(label(b), ctx.lang.html));
-        if (!types.includes(type)) type = "";
-        // The world shown: the hand-made map when there is one, else every trap with a margin, on whole grid lines.
+        const photo = (trap: Trap): string | null => {
+          const photos = loaded[trap.layer]?.photos;
+          return trap.photo && photos ? `${config.staticBase}${layerOf(trap).photoDir}/${photos}/${trap.x}_${trap.y}_${trap.z}.jpg` : null;
+        };
+        // The world shown: the hand-made map when there is one, else every thing with a margin, on whole grid lines.
         const lo = (values: number[]): number => Math.floor((Math.min(...values) - PAD) / COARSE) * COARSE;
         const hi = (values: number[]): number => Math.ceil((Math.max(...values) + PAD) / COARSE) * COARSE;
         const [x0, x1] = map ? [0, map.extent.x] : [lo(all.map((trap) => trap.x)), hi(all.map((trap) => trap.x))];
@@ -117,13 +151,15 @@ export function pointMapPage(cfg: PointMapConfig): Page {
 
         setHtml(
           body,
-          html`<div class="trapbar" id="traptypes">
-              ${["", ...types].map((id) => {
-                const members = all.filter((trap) => groupOf(trap.item) === id);
-                const n = id ? members.length : all.length;
-                return html`<button type="button" class="chipbtn" data-type="${id}" aria-pressed="false">${id ? html`<span class="sw t-${color((members[0] as MapPoint).item)}" aria-hidden="true"></span>` : null}${id ? label(id) : t(keys.all)} <b>${n}</b></button>`;
+          html`<div class="trapbar maplayers" id="maplayers" role="group" aria-label="${t("maps.layers")}">
+              ${layers.map((layer) => {
+                const n = all.filter((trap) => layerOf(trap) === layer).length;
+                return html`<button type="button" class="chipbtn" data-layer="${layer.id}" aria-pressed="false" ${failed.includes(layer.id) ? raw("disabled") : null}><span class="sw t-layer-${layer.id}" aria-hidden="true"></span>${t(layer.keys.label)} <b>${n}</b></button>`;
               })}
             </div>
+            ${failed.length ? html`<p class="note" id="traperror">${t("shell.error.load")}</p>` : null}
+            <div id="mapnotes"></div>
+            <div class="trapbar" id="traptypes"></div>
             <div class="trapcols">
               <div class="trapmap">
                 <div class="trapzoom">
@@ -132,7 +168,7 @@ export function pointMapPage(cfg: PointMapConfig): Page {
                   <button type="button" id="trapfit" title="${t("traps.fit")} (0)">${t("traps.fit")}</button>
                 </div>
                 <div class="trapframe">
-                  <svg id="trapsvg" class="${map ? "hasmap" : ""}" tabindex="0" role="img" aria-label="${t(keys.mapHelp)}" style="aspect-ratio: ${String(1 / ratio)}"
+                  <svg id="trapsvg" class="${map ? "hasmap" : ""}" tabindex="0" role="img" aria-label="${t("maps.mapHelp")}" style="aspect-ratio: ${String(1 / ratio)}"
                     ><g id="maptiles"></g><g id="trapgrid"></g><g id="maplabels"></g><g id="trapdots"></g
                   ></svg>
                   <span class="trapxy" id="trapxy" aria-hidden="true"></span>
@@ -142,16 +178,15 @@ export function pointMapPage(cfg: PointMapConfig): Page {
               </div>
               <div class="traplist">
                 <div class="traphead">
-                  <input type="search" id="trapq" placeholder="${t(keys.search)}" aria-label="${t(keys.search)}" />
+                  <input type="search" id="trapq" />
                   <span class="trapcount" id="trapcount"></span>
                 </div>
                 <table>
-                  <thead><tr><th>${t(keys.name)}</th>${map ? html`<th>${t("traps.near")}</th>` : null}<th>${t("traps.square")}</th><th>${t("traps.floor")}</th></tr></thead>
+                  <thead><tr><th id="trapnamecol"></th>${map ? html`<th>${t("traps.near")}</th>` : null}<th>${t("traps.square")}</th><th>${t("traps.floor")}</th></tr></thead>
                   <tbody id="traprows"></tbody>
                 </table>
               </div>
-            </div>
-            ${keys.leftOut ? html`<p class="note" id="trapleft">${t(keys.leftOut)}</p>` : null}`,
+            </div>`,
         );
         const svg = qs<SVGSVGElement>(body, "#trapsvg");
         const grid = qs<SVGGElement>(svg, "#trapgrid");
@@ -164,11 +199,12 @@ export function pointMapPage(cfg: PointMapConfig): Page {
         search.value = query;
         const matches = (i: number): boolean => {
           const trap = all[i] as Trap;
-          if (type && groupOf(trap.item) !== type) return false;
+          if (!on.includes(layerOf(trap).id)) return false;
+          if (type && groupOf(trap) !== type) return false;
           const q = query.trim().toLowerCase();
           return !q || `${name(trap)} ${near[i]} ${trap.x},${trap.y} ${trap.x}, ${trap.y}`.toLowerCase().includes(q);
         };
-        // With place names the list goes by place, then trap, then square; without, in the data's order.
+        // With place names the list goes by place, then name, then square; without, in the data's order.
         const order = all.map((_, i) => i);
         if (map) {
           const by = (a: number, b: number): number => {
@@ -178,6 +214,43 @@ export function pointMapPage(cfg: PointMapConfig): Page {
           order.sort(by);
         }
         const shown = (): number[] => order.filter(matches);
+        /** A word of the layer on when there is only one, else the page's own. */
+        const word = (pick: (keys: MapLayer["keys"]) => Key, own: Key): Key => {
+          const one = single();
+          return one ? pick(one.keys) : own;
+        };
+
+        /** The layer buttons, the notes of the layers on, and the filters of the layer on when only one is. */
+        const controls = (): void => {
+          body.querySelectorAll<HTMLElement>("#maplayers [data-layer]").forEach((b) => b.setAttribute("aria-pressed", String(on.includes(b.dataset["layer"] ?? ""))));
+          const one = single();
+          setHtml(
+            qs(body, "#mapnotes"),
+            html`${layers
+              .filter((l) => on.includes(l.id))
+              .map(
+                (l) => html`<details class="mapnote" data-layer="${l.id}" ${one ? raw("open") : null}><summary>${t(l.keys.label)}</summary>
+                  <p class="note">${t(l.keys.intro)}</p>${l.keys.more ? html`<p class="note">${t(l.keys.more)}</p>` : null}${l.keys.leftOut ? html`<p class="note">${t(l.keys.leftOut)}</p>` : null}</details>`,
+              )}`,
+          );
+          const members = all.filter((trap) => one && layerOf(trap) === one);
+          const label = (group: string): string => (one?.groups ? t(one.groups.label(group)) : itemName(names, group));
+          const types = [...new Set(members.map(groupOf))].sort((a, b) => label(a).localeCompare(label(b), ctx.lang.html));
+          if (!types.includes(type)) type = "";
+          setHtml(
+            qs(body, "#traptypes"),
+            html`${one
+              ? ["", ...types].map((id) => {
+                  const these = members.filter((trap) => groupOf(trap) === id);
+                  return html`<button type="button" class="chipbtn" data-type="${id}" aria-pressed="${String(id === type)}">${id ? html`<span class="sw t-${one.color((these[0] as Trap).item)}" aria-hidden="true"></span>` : null}${id ? label(id) : t(one.keys.all)} <b>${id ? these.length : members.length}</b></button>`;
+                })
+              : null}`,
+          );
+          qs(body, "#traptypes").hidden = !one;
+          qs(body, "#trapnamecol").textContent = t(word((k) => k.name, "maps.name"));
+          search.placeholder = t(word((k) => k.search, "maps.search"));
+          search.setAttribute("aria-label", search.placeholder);
+        };
 
         /** Squares one screen pixel covers. From the SVG's own transform, which allows for letterboxing
          *  when the map is capped by the window's height. */
@@ -189,10 +262,11 @@ export function pointMapPage(cfg: PointMapConfig): Page {
           const w = Math.min(full.w, Math.max(MIN_WIDTH, v.w));
           return { w, x: Math.min(x1 - w, Math.max(x0, v.x)), y: Math.min(y1 - w * ratio, Math.max(y0, v.y)) };
         };
-        /** Writes the view into the address without a new history entry (replaceState fires no hashchange). */
+        /** Writes the layers and the view into the address without a new history entry (replaceState fires no hashchange). */
         const remember = (): void => {
           if (host !== root) return;
-          const hash = view.w >= full.w ? `#${cfg.route}` : `#${cfg.route}:${Math.round(view.x)},${Math.round(view.y)},${Math.round(view.w)}`;
+          const parts = [on.length === ready.length ? "" : on.join("+"), view.w >= full.w ? "" : `${Math.round(view.x)},${Math.round(view.y)},${Math.round(view.w)}`].filter(Boolean);
+          const hash = parts.length ? `#maps:${parts.join(":")}` : "#maps";
           if (window.location.hash !== hash) window.history.replaceState(null, "", hash);
         };
         const el = (tag: string, attrs: Record<string, string | number>, text?: string): SVGElement => {
@@ -228,9 +302,9 @@ export function pointMapPage(cfg: PointMapConfig): Page {
           const ids = shown();
           for (const i of [...ids.filter((n) => !selected.includes(n)), ...selected.filter((n) => ids.includes(n))]) {
             const trap = all[i] as Trap;
-            const on = selected.includes(i);
+            const sel = selected.includes(i);
             const [cx, cy] = mid(trap);
-            parts.push(el("circle", { cx, cy, r: on ? r * 1.6 : r, class: `dot t-${color(trap.item)}${on ? " sel" : ""}`, "data-i": i }));
+            parts.push(el("circle", { cx, cy, r: sel ? r * 1.6 : r, class: `dot t-${colorOf(trap)}${sel ? " sel" : ""}`, "data-i": i, "data-layer": layerOf(trap).id }));
           }
           dots.replaceChildren(...parts);
           qs<HTMLButtonElement>(body, "#trapin").disabled = view.w <= MIN_WIDTH;
@@ -240,19 +314,24 @@ export function pointMapPage(cfg: PointMapConfig): Page {
         };
         const list = (): void => {
           const ids = shown();
-          qs(body, "#trapcount").textContent = t(keys.count, { n: ids.length });
+          qs(body, "#trapcount").textContent = t(word((k) => k.count, "maps.count"), { n: ids.length });
           setHtml(
             rows,
             html`${ids.map((i): Raw => {
               const trap = all[i] as Trap;
-              const on = selected.includes(i);
-              return html`<tr data-i="${i}" class="${on ? "sel" : ""}">
-                <td><button type="button" class="trapname" aria-pressed="${String(on)}"><span class="sw t-${color(trap.item)}" aria-hidden="true"></span>${name(trap)}</button></td>
+              const sel = selected.includes(i);
+              return html`<tr data-i="${i}" data-layer="${layerOf(trap).id}" class="${sel ? "sel" : ""}">
+                <td><button type="button" class="trapname" aria-pressed="${String(sel)}"><span class="sw t-${colorOf(trap)}" aria-hidden="true"></span>${name(trap)}</button></td>
                 ${map ? html`<td class="near">${near[i]}</td>` : null}<td class="num">${trap.x}, ${trap.y}</td><td class="num">${trap.z}</td>
               </tr>`;
             })}`,
           );
           body.querySelectorAll<HTMLElement>("#traptypes [data-type]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset["type"] ?? "") === type)));
+        };
+        /** "N here": the layer's own words when every one is of one layer, else the page's. */
+        const hereKey = (ids: number[]): Key => {
+          const kinds = new Set(ids.map((i) => (all[i] as Trap).layer));
+          return kinds.size === 1 ? (layers[[...kinds][0] as number] as MapLayer).keys.here : "maps.here";
         };
         const describe = (ids: number[]): void => {
           if (!ids.length) {
@@ -261,29 +340,30 @@ export function pointMapPage(cfg: PointMapConfig): Page {
           }
           setHtml(
             caption,
-            html`${ids.length > 1 ? html`<b>${t(keys.here, { n: ids.length })}</b>` : null}
+            html`${ids.length > 1 ? html`<b>${t(hereKey(ids), { n: ids.length })}</b>` : null}
               <ul>
                 ${ids.map((i) => {
                   const trap = all[i] as Trap;
-                  return html`<li><span class="sw t-${color(trap.item)}" aria-hidden="true"></span>${linked(trap)}${near[i] ? ` · ${t("traps.nearPlace", { x: near[i] as string })}` : ""} · ${t("traps.square")} ${trap.x}, ${trap.y} · ${t("traps.floor")} ${trap.z}</li>`;
+                  return html`<li><span class="sw t-${colorOf(trap)}" aria-hidden="true"></span>${linked(trap)}${near[i] ? ` · ${t("traps.nearPlace", { x: near[i] as string })}` : ""} · ${t("traps.square")} ${trap.x}, ${trap.y} · ${t("traps.floor")} ${trap.z}</li>`;
                 })}
               </ul>`,
           );
         };
-        /** The chosen traps over the page: one photo at a time, and the traps there to switch between. */
+        /** The chosen things over the page: one photo at a time, and the things there to switch between. */
         const popup: Popup = createPopup(body, { dialog: t("metal.details"), close: t("popup.close") }, () => opener?.focus({ preventScroll: true }));
         popup.element.classList.add("trappop");
         let opener: HTMLElement | SVGElement | null = null;
         const showPopup = (ids: number[], active: number): void => {
           const trap = all[active] as Trap;
           const src = photo(trap);
+          const keys = layerOf(trap).keys;
           popup.open(
-            html`<h3><span class="sw t-${color(trap.item)}" aria-hidden="true"></span>${linked(trap)}</h3>
+            html`<h3><span class="sw t-${colorOf(trap)}" aria-hidden="true"></span>${linked(trap)}</h3>
               <p class="trapwhere">${[near[active] ? t("traps.nearPlace", { x: near[active] as string }) : "", `${t("traps.square")} ${trap.x}, ${trap.y}`, `${t("traps.floor")} ${trap.z}`].filter(Boolean).join(" · ")}</p>
               ${ids.length > 1
-                ? html`<div class="trappick" role="group" aria-label="${t(keys.here, { n: ids.length })}"><b>${t(keys.here, { n: ids.length })}</b>${ids.map((i) => {
+                ? html`<div class="trappick" role="group" aria-label="${t(hereKey(ids), { n: ids.length })}"><b>${t(hereKey(ids), { n: ids.length })}</b>${ids.map((i) => {
                     const other = all[i] as Trap;
-                    return html`<button type="button" class="chipbtn" data-pick="${i}" aria-pressed="${String(i === active)}"><span class="sw t-${color(other.item)}" aria-hidden="true"></span>${name(other)} ${other.x}, ${other.y}</button>`;
+                    return html`<button type="button" class="chipbtn" data-pick="${i}" aria-pressed="${String(i === active)}"><span class="sw t-${colorOf(other)}" aria-hidden="true"></span>${name(other)} ${other.x}, ${other.y}</button>`;
                   })}</div>`
                 : null}
               ${src
@@ -300,7 +380,7 @@ export function pointMapPage(cfg: PointMapConfig): Page {
           if (pick) showPopup(selected, Number(pick.dataset["pick"]));
           else if (target.closest("a[href^='#']")) popup.close();
         });
-        /** Chooses traps. From the list the zoomed map moves to the first one; from the map the list scrolls to it. */
+        /** Chooses things. From the list the zoomed map moves to the first one; from the map the list scrolls to it. */
         const select = (ids: number[], from: "map" | "list"): void => {
           selected = ids;
           const first = ids.length ? (all[ids[0] as number] as Trap) : null;
@@ -312,14 +392,28 @@ export function pointMapPage(cfg: PointMapConfig): Page {
           } else popup.close();
           let scrolled = false;
           rows.querySelectorAll<HTMLElement>("tr").forEach((row) => {
-            const on = ids.includes(Number(row.dataset["i"]));
-            row.classList.toggle("sel", on);
-            row.querySelector("button")?.setAttribute("aria-pressed", String(on));
-            if (on && from === "map" && !scrolled) {
+            const sel = ids.includes(Number(row.dataset["i"]));
+            row.classList.toggle("sel", sel);
+            row.querySelector("button")?.setAttribute("aria-pressed", String(sel));
+            if (sel && from === "map" && !scrolled) {
               row.scrollIntoView({ block: "nearest" });
               scrolled = true;
             }
           });
+          draw();
+        };
+        /** Turns layers on: the filters start over, and only the chosen things still shown stay chosen. */
+        const setLayers = (next: string[]): void => {
+          const want = ready.filter((id) => next.includes(id));
+          if (!want.length || want.join("+") === on.join("+")) return;
+          on = want;
+          lastOn = on;
+          type = "";
+          controls();
+          list();
+          selected = selected.filter(matches);
+          describe(selected);
+          if (!selected.length) popup.close();
           draw();
         };
         /** The world square under a point of the screen. */
@@ -336,7 +430,7 @@ export function pointMapPage(cfg: PointMapConfig): Page {
           view = clamp({ w, x: cx - (cx - view.x) * k, y: cy - (cy - view.y) * k });
           draw();
         };
-        /** Zooms on the chosen trap, or on the middle of the view. */
+        /** Zooms on the chosen thing, or on the middle of the view. */
         const zoom = (factor: number): void => {
           const trap = selected.length ? (all[selected[0] as number] as Trap) : null;
           if (trap) {
@@ -354,7 +448,7 @@ export function pointMapPage(cfg: PointMapConfig): Page {
           draw();
         };
 
-        // Dragging moves the map; a press that does not move picks the traps under it.
+        // Dragging moves the map; a press that does not move picks the things under it.
         let drag: { px: number; py: number; view: View; moved: boolean } | null = null;
         const onDown = (event: PointerEvent): void => {
           if (event.button === 0) drag = { px: event.clientX, py: event.clientY, view, moved: false };
@@ -422,6 +516,12 @@ export function pointMapPage(cfg: PointMapConfig): Page {
         };
         const onClick = (event: Event): void => {
           const target = event.target as Element;
+          const toggle = target.closest<HTMLElement>("#maplayers [data-layer]");
+          if (toggle) {
+            const id = toggle.dataset["layer"] ?? "";
+            setLayers(on.includes(id) ? on.filter((other) => other !== id) : [...on, id]);
+            return;
+          }
           const chip = target.closest<HTMLElement>("#traptypes [data-type]");
           if (chip) {
             type = chip.dataset["type"] ?? "";
@@ -465,19 +565,32 @@ export function pointMapPage(cfg: PointMapConfig): Page {
           window.removeEventListener("pointerup", onUp);
         };
         goTo = (next: Route): void => {
-          const asked = parseView(next.id);
-          view = asked ? clamp(asked) : full;
+          const asked = parseMapId(next.id, ready);
+          const want = wanted(next);
+          if (want.join("+") !== on.join("+")) {
+            on = want;
+            lastOn = on;
+            type = "";
+            selected = [];
+            describe([]);
+            popup.close();
+          }
+          view = asked.view ? clamp(asked.view) : full;
+          controls();
+          list();
           draw();
         };
-        list();
         goTo(pending);
       };
 
-      // The map data is optional: without it the traps are drawn on the grid alone.
-      Promise.all([cfg.load(), loadMap().catch(() => null)]).then(
-        ([data, map]) => host === root && show(data, map),
-        () => host === root && setHtml(body, html`<p class="note" id="traperror">${t("shell.error.load")}</p>`),
-      );
+      // The map data is optional: without it the things are drawn on the grid alone. A layer whose data fails
+      // to load is left out and said so; if every one fails, the page says only that.
+      Promise.all([...layers.map((l) => l.load().catch(() => null)), loadMap().catch(() => null)]).then((results) => {
+        if (host !== root) return;
+        const loaded = results.slice(0, layers.length) as Loaded[];
+        if (loaded.every((data) => !data)) setHtml(body, html`<p class="note" id="traperror">${t("shell.error.load")}</p>`);
+        else show(loaded, results[layers.length] as MapData | null);
+      });
     },
     update(route: Route) {
       goTo?.(route);
@@ -492,6 +605,7 @@ export function pointMapPage(cfg: PointMapConfig): Page {
     reset() {
       type = "";
       query = "";
+      lastOn = null;
     },
   };
 }

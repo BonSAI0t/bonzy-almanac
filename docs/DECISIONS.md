@@ -107,10 +107,10 @@ Today it holds the map tiles (`map/tiles/`), the item, trait and build icons (`i
 **Why:** Rob's call on Dec 18, 2026, after Facepunch's public board (only the team adds, everyone votes). GitHub Pages can't see IPs or keep votes, so the votes need a small server; a plain hash of an IP can be reversed by trying all addresses, a keyed one can't.
 **Status:** accepted. The Worker runs on Rob's Cloudflare account (Dec 18, 2026). The upload app is the Google Cloud project "Bonzy Almanac Lab" on his account, published to production without verification (testing-mode sign-ins expire after 7 days), with `https://bonsai0t.github.io/bonzy-almanac/privacy/` as its privacy link. He greenlit the lab's uploader and patch checks on Dec 18, 2026, with a lab rule exception for these clips. On Dec 19, 2026 he chose the same route (YouTube unlisted, through the uploader, embedded from `youtube-nocookie.com` on Watch) for the planned Combat page's demo clips, starting with push-dodging; he gave the lab that wider exception in its own chat the same day.
 
-## D20: Leather and greenhouse maps, sharing a Maps tab with the trap map
+## D20: One Maps page, with traps, leather rugs and greenhouses as layers
 
-**Decision:** A Leather map page shows the animal-skin rugs placed in the world's map files, each of which picks up as one tanned fur leather (a Reddit request, Dec 2026), as a copy of the trap map: the lab's offline scan, in-game photos, and the same map widget. It filters by animal, not by each of its 15 leathers. A Greenhouse map page shows the map's rooms named "greenhouse", where the farming code spares indoor crops (Rob's request, Dec 20, 2026), the same way, filtered by size. The three maps share one tab, Maps, with a switch at the top of each page.
-**Why:** Rob's calls on Dec 19 and 20, 2026. An eleventh tab didn't fit on one row at 1200 px; 15 leather chips took a phone screen.
+**Decision:** A Leather map page shows the animal-skin rugs placed in the world's map files, each of which picks up as one tanned fur leather (a Reddit request, Dec 2026), as a copy of the trap map: the lab's offline scan, in-game photos, and the same map widget. It filters by animal, not by each of its 15 leathers. A Greenhouse map page shows the map's rooms named "greenhouse", where the farming code spares indoor crops (Rob's request, Dec 20, 2026), the same way, filtered by size. They are layers of one map on one page, Maps: buttons turn each layer on and off; with several on, each layer has one color; a layer on alone brings back its own filters, words and notes. The layers on and the view are kept in the address, and the old `#traps`, `#leather` and `#greenhouses` addresses open the map with that layer. More layers are coming the same way (placed generators and propane; zombie density under Rob's TGSRR preset).
+**Why:** Rob's calls on Dec 19, 20 and 21, 2026. An eleventh tab didn't fit on one row at 1200 px; 15 leather chips took a phone screen; and with five or six kinds of things, seeing what is near what (a greenhouse with a generator nearby, away from the crowds) matters more than one kind at a time.
 **Status:** accepted.
 
 ## Superseded
@@ -123,6 +123,7 @@ One line each. The entries above are current.
 - D17: named Fable alone until Dec 6, 2026, when Rob handed the work to Opus and named both.
 - D17: until Dec 6, 2026 an implementing agent handed work to Fable for gate reviews (data contract, design direction, first ported page, cutover) through `HANDOFF-fable.md` and `REVIEW-fable.md`.
 - D5: "parity" first meant matching v1's layout. Now information parity (D13).
+- D20: from Dec 19 to Dec 21, 2026 the trap, leather and greenhouse maps were separate pages sharing the Maps tab, with a switch at the top of each.
 - D7: was a pending proposal, then an optional layer kept off until the terms were checked, then allowed with a single downscaled map image. The single-image limit was dropped because the map needs tile-level zoom.
 - D10: the changelog first carried an embedded `verified` field, then one fact id per change. Now a list of fact ids, because a mapped output needs one fact per pair.
 - D11: first proposed a dedicated test machine with a GitHub token running scheduled update, parse, diff and pull request. Narrowed to fact checks first, with Rob opening pull requests.

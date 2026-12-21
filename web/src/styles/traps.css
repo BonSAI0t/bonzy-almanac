@@ -1,7 +1,9 @@
-/* Trap map and Leather map (widgets/point-map.ts). The switch between them: */
-.mapswitch { display: flex; flex-wrap: wrap; gap: var(--gap-2); margin: 0 0 var(--gap-2); }
-.mapswitch a { text-decoration: none; }
-.mapswitch a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* The Maps page (widgets/point-map.ts): its layer buttons, each layer's notes, the filters of a layer on its own. */
+.maplayers { margin-bottom: var(--gap-2); }
+.mapnote { margin: 0 0 var(--gap-2); }
+.mapnote summary { cursor: pointer; font-weight: 600; }
+.mapnote p { margin: var(--gap-2) 0 0; }
+#traptypes[hidden] { display: none; }
 .trapbar { display: flex; flex-wrap: wrap; gap: var(--gap-2); margin: var(--gap-3) 0; }
 .chipbtn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); cursor: pointer; }
 .chipbtn b { font-weight: 600; color: var(--muted); }
@@ -24,6 +26,9 @@
 .t-glass-small { --c: var(--glass-small); }
 .t-glass-medium { --c: var(--glass-medium); }
 .t-glass-large { --c: var(--glass-large); }
+.t-layer-traps { --c: var(--layer-traps); }
+.t-layer-leather { --c: var(--layer-leather); }
+.t-layer-greenhouses { --c: var(--layer-greenhouses); }
 .trapcols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--gap-4); align-items: start; }
 .trapmap { min-width: 0; }
 .trapframe { position: relative; }

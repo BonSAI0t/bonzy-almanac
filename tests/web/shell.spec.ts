@@ -42,11 +42,10 @@ for (const code of CODES) {
 test("page links route, mark the current page and set the title", async ({ page }) => {
   await open(page, { lang: "en" });
   const en = strings("en");
-  // The trap map's tab is Maps, shared with the leather and greenhouse maps.
-  for (const [id, key] of [["build", "nav.build"], ["seasons", "nav.seasons"], ["metal", "nav.metal"], ["traps", "nav.traps"], ["credits", "nav.credits"], ["items", "nav.items"]] as const) {
+  for (const [id, key] of [["build", "nav.build"], ["seasons", "nav.seasons"], ["metal", "nav.metal"], ["maps", "nav.maps"], ["credits", "nav.credits"], ["items", "nav.items"]] as const) {
     await page.locator(`.tabs a[data-page="${id}"]`).click();
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
-    await expect(page.locator('.tabs a[aria-current="page"]')).toHaveText(en[id === "traps" ? "nav.maps" : key] as string);
+    await expect(page.locator('.tabs a[aria-current="page"]')).toHaveText(en[key] as string);
     await expect(page.locator("#page h1")).toHaveText(en[key] as string);
     await expect(page).toHaveTitle(`${en[key]} · The Bonzy Almanac`);
   }
