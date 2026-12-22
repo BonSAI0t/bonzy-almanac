@@ -127,3 +127,21 @@ for (const code of ["en", "de", "jp", "th", "ru", "ar"]) {
     });
   }
 }
+
+test("the list beside the map can be hidden, the map taking the full width, and brought back; kept across layers", async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await open(page, { lang: "en", hash: "#maps" });
+  const btn = page.locator("#traplistbtn");
+  await expect(btn).toHaveText(en["maps.hideList"] as string);
+  const before = (await page.locator("#trapsvg").boundingBox())!.width;
+  await btn.click();
+  await expect(page.locator("#traplist")).toBeHidden();
+  await expect(btn).toHaveText(en["maps.showList"] as string);
+  await expect(btn).toHaveAttribute("aria-expanded", "false");
+  await expect.poll(async () => (await page.locator("#trapsvg").boundingBox())!.width).toBeGreaterThan(before * 1.3);
+  await page.locator('#maplayers [data-layer="traps"]').click();
+  await expect(page.locator("#traplist")).toBeHidden();
+  await btn.click();
+  await expect(page.locator("#traplist")).toBeVisible();
+  await expect(btn).toHaveAttribute("aria-expanded", "true");
+});

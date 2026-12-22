@@ -86,6 +86,8 @@ export function pointMapPage(layers: MapLayer[]): Page {
   const ids = layers.map((layer) => layer.id);
   let type = "";
   let query = "";
+  /** Whether the list beside the map is hidden, so the map takes the full width; kept like the filters. */
+  let noList = false;
   /** The layers last on, kept like the filters: the Maps tab (#maps, no layers named) opens them again. */
   let lastOn: string[] | null = null;
   let stop: (() => void) | null = null;
@@ -165,12 +167,13 @@ export function pointMapPage(layers: MapLayer[]): Page {
             ${failed.length ? html`<p class="note" id="traperror">${t("shell.error.load")}</p>` : null}
             <div id="mapnotes"></div>
             <div class="trapbar" id="traptypes"></div>
-            <div class="trapcols">
+            <div class="trapcols${noList ? " nolist" : ""}">
               <div class="trapmap">
                 <div class="trapzoom">
                   <button type="button" id="trapin" aria-label="${t("traps.zoomIn")}" title="${t("traps.zoomIn")} (+)">+</button>
                   <button type="button" id="trapout" aria-label="${t("traps.zoomOut")}" title="${t("traps.zoomOut")} (−)">−</button>
                   <button type="button" id="trapfit" title="${t("traps.fit")} (0)">${t("traps.fit")}</button>
+                  <button type="button" id="traplistbtn" aria-controls="traplist" aria-expanded="${String(!noList)}">${t(noList ? "maps.showList" : "maps.hideList")}</button>
                 </div>
                 <div class="trapframe">
                   <svg id="trapsvg" class="${map ? "hasmap" : ""}" tabindex="0" role="img" aria-label="${t("maps.mapHelp")}" style="aspect-ratio: ${String(1 / ratio)}"
@@ -181,7 +184,7 @@ export function pointMapPage(layers: MapLayer[]): Page {
                 ${map ? indieCreditHtml("mapcredit", "mapcredit") : null}
                 <div class="trapsel" id="trapsel" aria-live="polite"></div>
               </div>
-              <div class="traplist">
+              <div class="traplist" id="traplist">
                 <div class="traphead">
                   <input type="search" id="trapq" />
                   <span class="trapcount" id="trapcount"></span>
@@ -562,6 +565,14 @@ export function pointMapPage(layers: MapLayer[]): Page {
           if (target.closest("#trapin")) zoom(0.5);
           else if (target.closest("#trapout")) zoom(2);
           else if (target.closest("#trapfit")) whole();
+          else if (target.closest("#traplistbtn")) {
+            noList = !noList;
+            qs(body, ".trapcols").classList.toggle("nolist", noList);
+            const btn = qs(body, "#traplistbtn");
+            btn.setAttribute("aria-expanded", String(!noList));
+            btn.textContent = t(noList ? "maps.showList" : "maps.hideList");
+            draw();
+          }
         };
         const onSearch = (): void => {
           query = search.value;

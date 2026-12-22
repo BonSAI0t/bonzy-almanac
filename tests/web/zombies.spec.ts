@@ -40,7 +40,7 @@ test("TGSRR: a shaded cell and a row each, the most populous first, in four band
   ]);
   await page.locator('#traptypes [data-type="4"]').click();
   await expect(page.locator("#trapsvg rect.cell.t-zom-4")).toHaveCount(T.filter((c) => c.n >= 10000).length);
-  await expect(page.locator(".mapnote[data-layer=\"zombies\"] p")).toHaveText(en["zombies.intro"] as string);
+  await expect(page.locator(".mapnote[data-layer=\"zombies\"] p")).toHaveText([en["zombies.intro"], en["zombies.leftOut"]] as string[]);
 });
 
 test("default: its own cells and bands, and one zombie is one", async ({ page }) => {
@@ -81,7 +81,7 @@ for (const code of ["en", "de", "jp", "th", "ru", "ar"]) {
       const noErrors = watchErrors(page);
       await open(page, { lang: code, hash: "#maps:zombies" });
       const s = strings(code);
-      await expect(page.locator(".mapnote[data-layer=\"zombies\"] p")).toHaveText(s["zombies.intro"] as string);
+      await expect(page.locator(".mapnote[data-layer=\"zombies\"] p")).toHaveText([s["zombies.intro"], s["zombies.leftOut"]] as string[]);
       await page.locator('#maplayers [data-layer="zombies-default"]').click();
       await expect(page.locator("#traprows tr")).toHaveCount(T.length + D.length);
       await expect(page.locator("html")).not.toHaveAttribute("data-i18n-missing", /.*/);

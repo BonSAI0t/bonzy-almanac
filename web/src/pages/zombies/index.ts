@@ -39,6 +39,7 @@ function layer(world: World, id: string, keys: Pick<MapLayer["keys"], "label" | 
     },
     keys: {
       ...keys,
+      leftOut: "zombies.leftOut",
       all: "zombies.all", count: "zombies.count", name: "zombies.name", search: "zombies.search",
       here: "maps.here", photoAlt: "traps.photoAlt", photoNote: "maps.photoNote",
     },

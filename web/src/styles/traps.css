@@ -49,6 +49,9 @@
 .t-propane-bbq-empty { --c: var(--propane-bbq-empty); }
 .trapcols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--gap-4); align-items: start; }
 .trapmap { min-width: 0; }
+.trapcols.nolist { grid-template-columns: minmax(0, 1fr); }
+.trapcols.nolist .traplist { display: none; }
+#traplistbtn { margin-left: var(--gap-3); }
 .trapframe { position: relative; }
 #trapsvg { display: block; width: 100%; max-height: 80vh; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; touch-action: none; cursor: grab; user-select: none; }
 #trapsvg.dragging { cursor: grabbing; }
