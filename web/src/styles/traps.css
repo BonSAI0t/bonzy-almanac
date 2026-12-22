@@ -35,6 +35,15 @@
 .t-gen-blue { --c: var(--gen-blue); }
 .t-gen-yellow { --c: var(--gen-yellow); }
 .t-gen-old { --c: var(--gen-old); }
+.t-layer-zombies { --c: var(--layer-zombies); }
+.t-layer-zombies-default { --c: var(--layer-zombies-default); }
+.t-zom-1 { --c: var(--zom-1); }
+.t-zom-2 { --c: var(--zom-2); }
+.t-zom-3 { --c: var(--zom-3); }
+.t-zom-4 { --c: var(--zom-4); }
+#trapsvg .cell { fill: var(--c); fill-opacity: 0.55; stroke: none; cursor: pointer; }
+#trapsvg .cell.sel { fill-opacity: 0.8; stroke: var(--ink); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+#trapsvg.hasmap .cell.sel { stroke: var(--map-ink); }
 .t-propane-tank { --c: var(--propane-tank); }
 .t-propane-bbq-tank { --c: var(--propane-bbq-tank); }
 .t-propane-bbq-empty { --c: var(--propane-bbq-empty); }

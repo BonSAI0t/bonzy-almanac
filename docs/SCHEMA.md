@@ -323,6 +323,27 @@ interface PowerThing {
 
 Its photo is at `<staticBase>power/photos/<photos>/<x>_<y>_<z>.jpg` (1280×720 JPG, the object at its center).
 
+## data/zombies.json
+
+Written by `parser/zombies.py` from the lab's per-cell population reads (DATA.md, Map export). The Maps page's two zombie layers read it.
+
+```ts
+interface Zombies {
+  schema: number;
+  game_build: string;                 // as traps.json
+  read_at: string;                    // the day the lab delivered the reads
+  cell: number;                       // squares per cell side: 256
+  worlds: { tgsrr: ZombieWorld; default: ZombieWorld };
+}
+interface ZombieWorld {
+  scan: string;                       // "sha256:…" of the world's CSV
+  read: number;                       // cells read (every cell of the map)
+  total: number;                      // the sum of n over cells
+  cells: ZombieCell[];                // the cells with n above 0, sorted by x, y
+}
+interface ZombieCell { x: number; y: number; n: number }   // cell x, y (world square = x * cell); its Target population
+```
+
 ## data/icons.json
 
 Written by `parser/icons.py` (DATA.md, Icons).

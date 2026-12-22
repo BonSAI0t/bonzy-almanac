@@ -1,5 +1,6 @@
 // The Maps page: things placed in the world's map files (traps, leather rugs, greenhouses, generators, propane), each kind a layer that
-// can be turned on and off, as dots on a grid of world squares and a list. The game's map lies under the dots when
+// can be turned on and off, as dots on a grid of world squares and a list; and per-cell values (the zombie
+// population), as shaded squares under the dots. The game's map lies under the dots when
 // its tiles load (map-layer.ts), but the page works as data alone (D7). The layers on and the view are kept in the
 // address (#maps:<layer>+<layer>:<x>,<y>,<width>; either part left out when it is the default), so a link opens
 // the same thing.
@@ -28,13 +29,16 @@ type View = { x: number; y: number; w: number };
 
 /** One thing on the map: the world square of its north corner, its floor and item (or group, for a greenhouse),
  *  its size in tiles (a rug of 4 or 9; 1 for a trap or a greenhouse's middle square), whether the lab
- *  photographed it, and a greenhouse's floor squares. */
-export type MapPoint = { x: number; y: number; z: number; item: string; tiles: number; photo: boolean; squares?: number };
+ *  photographed it, a greenhouse's floor squares, and a cell's value (its zombies). */
+export type MapPoint = { x: number; y: number; z: number; item: string; tiles: number; photo: boolean; squares?: number; n?: number };
 
 /** One kind of thing on the map. */
 export type MapLayer = {
   /** Its name in the address. */
   id: string;
+  /** Each point is a square area of `tiles` squares (a map cell), drawn shaded under the dots in its own color
+   *  whatever else is on, and chosen by pressing inside it when no dot is near. Such a layer starts off. */
+  cells?: boolean;
   load: () => Promise<{ photos: string | null; points: MapPoint[] }>;
   /** Photos are at <staticBase><photoDir>/<photos>/<x>_<y>_<z>.jpg. */
   photoDir: string;
@@ -43,10 +47,10 @@ export type MapLayer = {
   color: (item: string) => string;
   /** A point's name when it is not an item (a greenhouse, a barbecue); without it, or when it gives null, the name
    *  is the item's, linked to its page. */
-  name?: (point: MapPoint, t: Ctx["t"]) => string | null;
+  name?: (point: MapPoint, t: Ctx["t"], lang: string) => string | null;
   /** The filter chips shown when the layer is the only one on: by item when absent; else each item's group and
-   *  the group's label (the leather map's animals). */
-  groups?: { of: (item: string) => string; label: (group: string) => Key };
+   *  the group's label (the leather map's animals), sorted by label, or by group id when `ordered`. */
+  groups?: { of: (item: string) => string; label: (group: string, t: Ctx["t"], lang: string) => string; ordered?: boolean };
   keys: {
     /** label: the layer's button; intro, more and leftOut: its notes. The rest are used when it is the only one on. */
     label: Key; intro: Key; more?: Key; leftOut?: Key; all: Key; count: Key; name: Key;
@@ -111,25 +115,27 @@ export function pointMapPage(layers: MapLayer[]): Page {
         const failed = layers.filter((_, i) => !loaded[i]).map((layer) => layer.id);
         const ready = ids.filter((id) => !failed.includes(id));
         const layerOf = (trap: Trap): MapLayer => layers[trap.layer] as MapLayer;
-        /** The layers a route asks for: those it names, else the ones last on, else all. */
+        /** The layers on when none are named: all but the cell layers. */
+        const defaults = ready.filter((id) => !layers.find((l) => l.id === id)?.cells);
+        /** The layers a route asks for: those it names, else the ones last on, else the defaults. */
         const wanted = (next: Route): string[] => {
           const named = parseMapId(next.id, ready).on;
           const kept = (lastOn ?? []).filter((id) => ready.includes(id));
-          return named.length ? named : kept.length ? kept : ready;
+          return named.length ? named : kept.length ? kept : defaults;
         };
         let on: string[] = wanted(pending);
         lastOn = on;
         /** The layer on, when only one is: its own colors, filters and words are used. */
         const single = (): MapLayer | null => (on.length === 1 ? (layers.find((layer) => layer.id === on[0]) ?? null) : null);
         const groupOf = (trap: Trap): string => layerOf(trap).groups?.of(trap.item) ?? trap.item;
-        const colorOf = (trap: Trap): string => (single() ? layerOf(trap).color(trap.item) : `layer-${layerOf(trap).id}`);
+        const colorOf = (trap: Trap): string => (single() || layerOf(trap).cells ? layerOf(trap).color(trap.item) : `layer-${layerOf(trap).id}`);
         /** The middle of a thing, in world squares: a 3 by 3 rug's is 1.5 squares in from its north corner. */
         const mid = (trap: Trap): [number, number] => {
           const half = Math.sqrt(trap.tiles) / 2;
           return [trap.x + half, trap.y + half];
         };
-        const near = all.map((trap) => (map ? nearPlace(map, trap.x, trap.y) : ""));
-        const own = (trap: Trap): string | null => layerOf(trap).name?.(trap, t) ?? null;
+        const near = all.map((trap) => (map ? nearPlace(map, ...mid(trap)) : ""));
+        const own = (trap: Trap): string | null => layerOf(trap).name?.(trap, t, ctx.lang.html) ?? null;
         const name = (trap: Trap): string => own(trap) ?? itemName(names, trap.item);
         /** The name, linked to the item's page when it is an item. */
         const linked = (trap: Trap): Raw => (own(trap) !== null ? html`${name(trap)}` : html`<a href="#item:${encodeURIComponent(trap.item)}">${name(trap)}</a>`);
@@ -204,10 +210,13 @@ export function pointMapPage(layers: MapLayer[]): Page {
           return !q || `${name(trap)} ${near[i]} ${trap.x},${trap.y} ${trap.x}, ${trap.y}`.toLowerCase().includes(q);
         };
         // With place names the list goes by place, then name, then square; without, in the data's order.
+        // Cells come after the dots, the most populous first.
         const order = all.map((_, i) => i);
+        const isCell = (trap: Trap): boolean => Boolean(layerOf(trap).cells);
         if (map) {
           const by = (a: number, b: number): number => {
             const [ta, tb] = [all[a] as Trap, all[b] as Trap];
+            if (isCell(ta) || isCell(tb)) return Number(isCell(ta)) - Number(isCell(tb)) || (tb.n ?? 0) - (ta.n ?? 0) || ta.y - tb.y || ta.x - tb.x;
             return (near[a] ?? "").localeCompare(near[b] ?? "", ctx.lang.html) || name(ta).localeCompare(name(tb), ctx.lang.html) || ta.y - tb.y || ta.x - tb.x;
           };
           order.sort(by);
@@ -233,8 +242,8 @@ export function pointMapPage(layers: MapLayer[]): Page {
               )}`,
           );
           const members = all.filter((trap) => one && layerOf(trap) === one);
-          const label = (group: string): string => (one?.groups ? t(one.groups.label(group)) : itemName(names, group));
-          const types = [...new Set(members.map(groupOf))].sort((a, b) => label(a).localeCompare(label(b), ctx.lang.html));
+          const label = (group: string): string => (one?.groups ? one.groups.label(group, t, ctx.lang.html) : itemName(names, group));
+          const types = [...new Set(members.map(groupOf))].sort((a, b) => (one?.groups?.ordered ? a.localeCompare(b) : label(a).localeCompare(label(b), ctx.lang.html)));
           if (!types.includes(type)) type = "";
           setHtml(
             qs(body, "#traptypes"),
@@ -264,7 +273,7 @@ export function pointMapPage(layers: MapLayer[]): Page {
         /** Writes the layers and the view into the address without a new history entry (replaceState fires no hashchange). */
         const remember = (): void => {
           if (host !== root) return;
-          const parts = [on.length === ready.length ? "" : on.join("+"), view.w >= full.w ? "" : `${Math.round(view.x)},${Math.round(view.y)},${Math.round(view.w)}`].filter(Boolean);
+          const parts = [on.join("+") === defaults.join("+") ? "" : on.join("+"), view.w >= full.w ? "" : `${Math.round(view.x)},${Math.round(view.y)},${Math.round(view.w)}`].filter(Boolean);
           const hash = parts.length ? `#maps:${parts.join(":")}` : "#maps";
           if (window.location.hash !== hash) window.history.replaceState(null, "", hash);
         };
@@ -297,11 +306,17 @@ export function pointMapPage(layers: MapLayer[]): Page {
           grid.replaceChildren(...parts);
           parts.length = 0;
           const r = w * 0.008;
-          // Chosen ones are drawn last, on top.
+          // Cells first, under the dots; chosen ones are drawn last, on top.
           const ids = shown();
-          for (const i of [...ids.filter((n) => !selected.includes(n)), ...selected.filter((n) => ids.includes(n))]) {
+          const cell = (i: number): boolean => Boolean(layerOf(all[i] as Trap).cells);
+          for (const i of [...ids.filter((n) => !selected.includes(n)), ...selected.filter((n) => ids.includes(n))].sort((a, b) => Number(cell(b)) - Number(cell(a)))) {
             const trap = all[i] as Trap;
             const sel = selected.includes(i);
+            if (cell(i)) {
+              const side = Math.sqrt(trap.tiles);
+              parts.push(el("rect", { x: trap.x, y: trap.y, width: side, height: side, class: `cell t-${colorOf(trap)}${sel ? " sel" : ""}`, "data-i": i, "data-layer": layerOf(trap).id }));
+              continue;
+            }
             const [cx, cy] = mid(trap);
             parts.push(el("circle", { cx, cy, r: sel ? r * 1.6 : r, class: `dot t-${colorOf(trap)}${sel ? " sel" : ""}`, "data-i": i, "data-layer": layerOf(trap).id }));
           }
@@ -321,7 +336,7 @@ export function pointMapPage(layers: MapLayer[]): Page {
               const sel = selected.includes(i);
               return html`<tr data-i="${i}" data-layer="${layerOf(trap).id}" class="${sel ? "sel" : ""}">
                 <td><button type="button" class="trapname" aria-pressed="${String(sel)}"><span class="sw t-${colorOf(trap)}" aria-hidden="true"></span>${name(trap)}</button></td>
-                ${map ? html`<td class="near">${near[i]}</td>` : null}<td class="num">${trap.x}, ${trap.y}</td><td class="num">${trap.z}</td>
+                ${map ? html`<td class="near">${near[i]}</td>` : null}<td class="num">${trap.x}, ${trap.y}</td><td class="num">${isCell(trap) ? "" : trap.z}</td>
               </tr>`;
             })}`,
           );
@@ -343,7 +358,7 @@ export function pointMapPage(layers: MapLayer[]): Page {
               <ul>
                 ${ids.map((i) => {
                   const trap = all[i] as Trap;
-                  return html`<li><span class="sw t-${colorOf(trap)}" aria-hidden="true"></span>${linked(trap)}${near[i] ? ` · ${t("traps.nearPlace", { x: near[i] as string })}` : ""} · ${t("traps.square")} ${trap.x}, ${trap.y} · ${t("traps.floor")} ${trap.z}</li>`;
+                  return html`<li><span class="sw t-${colorOf(trap)}" aria-hidden="true"></span>${linked(trap)}${near[i] ? ` · ${t("traps.nearPlace", { x: near[i] as string })}` : ""} · ${t("traps.square")} ${trap.x}, ${trap.y}${isCell(trap) ? "" : ` · ${t("traps.floor")} ${trap.z}`}</li>`;
                 })}
               </ul>`,
           );
@@ -358,7 +373,7 @@ export function pointMapPage(layers: MapLayer[]): Page {
           const keys = layerOf(trap).keys;
           popup.open(
             html`<h3><span class="sw t-${colorOf(trap)}" aria-hidden="true"></span>${linked(trap)}</h3>
-              <p class="trapwhere">${[near[active] ? t("traps.nearPlace", { x: near[active] as string }) : "", `${t("traps.square")} ${trap.x}, ${trap.y}`, `${t("traps.floor")} ${trap.z}`].filter(Boolean).join(" · ")}</p>
+              <p class="trapwhere">${[near[active] ? t("traps.nearPlace", { x: near[active] as string }) : "", `${t("traps.square")} ${trap.x}, ${trap.y}`, isCell(trap) ? "" : `${t("traps.floor")} ${trap.z}`].filter(Boolean).join(" · ")}</p>
               ${ids.length > 1
                 ? html`<div class="trappick" role="group" aria-label="${t(hereKey(ids), { n: ids.length })}"><b>${t(hereKey(ids), { n: ids.length })}</b>${ids.map((i) => {
                     const other = all[i] as Trap;
@@ -475,11 +490,20 @@ export function pointMapPage(layers: MapLayer[]): Page {
           if (!was || was.moved) return;
           const px = perPixel();
           const [wx, wy] = world(event.clientX, event.clientY);
-          const here = shown().filter((i) => {
-            const [cx, cy] = mid(all[i] as Trap);
+          const ids = shown();
+          const dotsHere = ids.filter((i) => {
+            const trap = all[i] as Trap;
+            if (layerOf(trap).cells) return false;
+            const [cx, cy] = mid(trap);
             return Math.hypot(cx - wx, cy - wy) <= NEAR_PX * px;
           });
-          select(here, "map");
+          // With no dot near, the cells the press is in.
+          const cellsHere = ids.filter((i) => {
+            const trap = all[i] as Trap;
+            const side = Math.sqrt(trap.tiles);
+            return Boolean(layerOf(trap).cells) && wx >= trap.x && wx < trap.x + side && wy >= trap.y && wy < trap.y + side;
+          });
+          select(dotsHere.length ? dotsHere : cellsHere, "map");
         };
         const onLeave = (): void => {
           readout.textContent = "";

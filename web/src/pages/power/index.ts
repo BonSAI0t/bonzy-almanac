@@ -46,7 +46,7 @@ export const propaneLayer: MapLayer = {
   photoDir: "power/photos",
   color: (item) => `propane-${PROPANE[item]?.group ?? "tank"}`,
   name: (point, t) => (point.item.startsWith("bbq-") ? t(PROPANE[point.item]!.label) : null),
-  groups: { of: (item) => PROPANE[item]?.group ?? item, label: (group) => BY_GROUP[group] as Key },
+  groups: { of: (item) => PROPANE[item]?.group ?? item, label: (group, t) => t(BY_GROUP[group] as Key) },
   keys: {
     label: "maps.layer.propane", intro: "propane.intro", all: "propane.all", count: "propane.count",
     name: "propane.thing", search: "propane.search", here: "maps.here", photoAlt: "traps.photoAlt", photoNote: "maps.photoNote",

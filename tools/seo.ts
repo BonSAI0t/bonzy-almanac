@@ -7,7 +7,7 @@ import type { LangPack } from "../web/src/core/data";
 import { indexes } from "../web/src/core/derive";
 import { itemName, personName, recipeName, skillName } from "../web/src/core/names";
 import { autoLearn, researchLevel } from "../web/src/core/rules";
-import type { Core, Greenhouses, Meta, Power, Recipe, Rugs, SkillLevel, Traps } from "../web/src/types/data";
+import type { Core, Greenhouses, Meta, Power, Zombies, Recipe, Rugs, SkillLevel, Traps } from "../web/src/types/data";
 
 const SITE = config.siteUrl;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -42,7 +42,7 @@ export function recipeLine(core: Core, names: LangPack, id: string, recipe: Reci
   return `- ${recipeName(names, id)} (${id}): ${parts.join("; ")}`;
 }
 
-type Facts = { date: string; iso: string; build: string; learnable: number; items: number; builds: number; crops: number; traps: number; rugs: number; greenhouses: number; generators: number; propane: number };
+type Facts = { date: string; iso: string; build: string; learnable: number; items: number; builds: number; crops: number; traps: number; rugs: number; greenhouses: number; generators: number; propane: number; zombieCells: number };
 
 const PAGES = (f: Facts): [string, string, string][] => [
   ["Items and recipes", "#items", `all ${f.items.toLocaleString("en-US")} items and every recipe, with what makes and uses each item; for a recipe that must be learned, its craft skill, auto-learn level, research level and research items, magazines, and the occupations and traits that grant it.`],
@@ -57,13 +57,14 @@ const PAGES = (f: Facts): [string, string, string][] => [
   ["Greenhouse map", "#maps:greenhouses", `on the Maps page, the ${f.greenhouses} rooms the game's map names \"greenhouse\", where crops grow indoors without dying to the Kill Crops Grown Inside setting, on the game's map.`],
   ["Generator map", "#maps:generators", `on the Maps page, the ${f.generators} generators already standing in the world when a new game starts (all without fuel), on the game's map.`],
   ["Propane map", "#maps:propane", `on the Maps page, the ${f.propane} standing propane tanks and propane barbecues, showing which barbecues have their tank, on the game's map.`],
+  ["Zombie population map", "#maps:zombies", `on the Maps page, the zombies in each of the ${f.zombieCells} populated map cells at the start of a new game with the TGSRR sandbox settings, and with the default ones, as the lab read them from the game's debug population window.`],
   ["Bug tracker", "#bugs", "Project Zomboid bugs BonSAI0t has approved (not confirmed by The Indie Stone), each rechecked on every game patch with a video, and voted on by visitors."],
 ];
 
 export function llms(f: Facts): string {
   return `# ${config.siteName}
 
-> A free Project Zomboid Build 42 reference built straight from the game's script, translation and farming files (game build ${f.build}, as of ${f.date}). It lists every item and recipe and every way to unlock a recipe, plus a character builder, how every skill earns experience, crop growing seasons, a metalworking tech tree, craft paths and maps of pre-placed traps, leather rugs, greenhouses, generators and propane. Made by BonSAI0t (twitch.tv/sogoodbonzy). Fan project, not affiliated with The Indie Stone.
+> A free Project Zomboid Build 42 reference built straight from the game's script, translation and farming files (game build ${f.build}, as of ${f.date}). It lists every item and recipe and every way to unlock a recipe, plus a character builder, how every skill earns experience, crop growing seasons, a metalworking tech tree, craft paths and maps of pre-placed traps, leather rugs, greenhouses, generators, propane and zombie population. Made by BonSAI0t (twitch.tv/sogoodbonzy). Fan project, not affiliated with The Indie Stone.
 
 Site: ${SITE}
 
@@ -111,7 +112,7 @@ ${url("metalworking-tech-tree-2026-11.png")}
 
 export function head(f: Facts): string {
   const title = `${config.siteName} · Project Zomboid B42 items, recipes, builds & metalworking`;
-  const description = `Project Zomboid Build 42 reference: every item and recipe and how to unlock each recipe (auto-learn levels, research, magazines, traits), a character builder with saved_builds.txt export, crop growing seasons, a metalworking tech tree, craft paths and maps of pre-placed traps, leather rugs, greenhouses, generators and propane. Read from the game files as of ${f.date}.`;
+  const description = `Project Zomboid Build 42 reference: every item and recipe and how to unlock each recipe (auto-learn levels, research, magazines, traits), a character builder with saved_builds.txt export, crop growing seasons, a metalworking tech tree, craft paths and maps of pre-placed traps, leather rugs, greenhouses, generators, propane and zombie population. Read from the game files as of ${f.date}.`;
   const short = "Every Project Zomboid Build 42 item and recipe and how to unlock it, plus a character builder, growing seasons, a metalworking tech tree and a trap map.";
   const ogTitle = `${config.siteName}: Project Zomboid B42 items, recipes, builds and metalworking`;
   const ld = {
@@ -123,7 +124,7 @@ export function head(f: Facts): string {
         operatingSystem: "Any (web browser)", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         inLanguage: "en-US", dateModified: f.iso, description,
         about: { "@type": "VideoGame", name: "Project Zomboid", author: { "@type": "Organization", name: "The Indie Stone" }, url: "https://projectzomboid.com/" },
-        featureList: ["Every item and recipe with unlock routes", "Research level rules from the game code", "Inventive trait adjustments", "Character builder with saved_builds.txt import and export", "Crop growing season calendar", "Metalworking tech tree", "Craft paths", "Map of pre-placed traps", "Map of leather rugs", "Map of greenhouses", "Map of generators and propane"],
+        featureList: ["Every item and recipe with unlock routes", "Research level rules from the game code", "Inventive trait adjustments", "Character builder with saved_builds.txt import and export", "Crop growing season calendar", "Metalworking tech tree", "Craft paths", "Map of pre-placed traps", "Map of leather rugs", "Map of greenhouses", "Map of generators and propane", "Zombie population map"],
         author: { "@id": `${SITE}#author` },
         // Retanaru's video, with the fields Google requires of every VideoObject (uploadDate, thumbnailUrl); the date,
         // length and thumbnail are the ones YouTube's own page gives (read Dec 20, 2026).
@@ -197,6 +198,7 @@ export function writeSeo(out: string): void {
   const rugs = read<Rugs>("data/leather.json");
   const greenhouses = read<Greenhouses>("data/greenhouses.json");
   const power = read<Power>("data/power.json");
+  const zombies = read<Zombies>("data/zombies.json");
   const f: Facts = {
     iso: meta.parsed_at,
     date: englishDate(meta.parsed_at),
@@ -210,6 +212,7 @@ export function writeSeo(out: string): void {
     greenhouses: greenhouses.greenhouses.length,
     generators: power.things.filter((t) => t.kind === "generator").length,
     propane: power.things.filter((t) => t.kind !== "generator").length,
+    zombieCells: zombies.worlds.tgsrr.cells.length,
   };
   writeFileSync(`${out}/sitemap.xml`, sitemap(f));
   writeFileSync(`${out}/llms.txt`, llms(f));

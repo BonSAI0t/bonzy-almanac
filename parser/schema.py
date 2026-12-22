@@ -133,6 +133,9 @@ TYPES: dict[str, Any] = {
                     tank=N(BOOL), photo=BOOL),
     "Power": O(schema=INT, game_build=STR, scanned_at=STR, scan=STR, left_out=O(basement=INT), photos=N(STR),
                things=L(R("PowerThing"))),
+    "ZombieCell": O(x=INT, y=INT, n=INT),
+    "ZombieWorld": O(scan=STR, read=INT, total=INT, cells=L(R("ZombieCell"))),
+    "Zombies": O(schema=INT, game_build=STR, read_at=STR, cell=INT, worlds=O(tgsrr=R("ZombieWorld"), default=R("ZombieWorld"))),
     "MapLabel": O(name=STR, kind=E("town", "place", "building", "forest", "water"), x=INT, y=INT),
     "MapData": O(schema=INT, game_build=STR, tile=INT, extent=O(x=INT, y=INT), labels=L(R("MapLabel")),
                  tiles=M(L(T(INT, INT)))),
@@ -333,6 +336,14 @@ def main(argv: list[str]) -> int:
             errs += [f"power.json: {t['item']} is not an item" for t in power["things"] if t["item"] is not None and t["item"] not in items]
             if _build_key(power["game_build"]) > _build_key(build):
                 errs.append(f"power.json is of {power['game_build']}, newer than meta.json's {build}")
+    zombies_p = os.path.join(data, "zombies.json")
+    if os.path.exists(zombies_p):
+        zombies = json.load(open(zombies_p, encoding="utf-8"))
+        errs += validate("Zombies", zombies)
+        if os.path.exists(meta_p) and not errs:
+            build = json.load(open(meta_p, encoding="utf-8"))["game_build"]
+            if _build_key(zombies["game_build"]) > _build_key(build):
+                errs.append(f"zombies.json is of {zombies['game_build']}, newer than meta.json's {build}")
     map_p = os.path.join(data, "map.json")
     if os.path.exists(map_p):
         mapdata = json.load(open(map_p, encoding="utf-8"))

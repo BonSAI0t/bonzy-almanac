@@ -18,7 +18,7 @@ export const greenhousesLayer: MapLayer = {
     photoDir: "greenhouses/photos",
     color: (group) => `glass-${group}`,
     name: (point, t) => t("greenhouses.name", { n: point.squares ?? 0 }),
-    groups: { of: (group) => group, label: (group) => `greenhouses.${group}` as Key },
+    groups: { of: (group) => group, label: (group, t) => t(`greenhouses.${group}` as Key) },
     keys: {
       label: "maps.layer.greenhouses", intro: "greenhouses.intro", more: "greenhouses.crops", all: "greenhouses.all", count: "greenhouses.count", name: "greenhouses.greenhouse",
       search: "greenhouses.search", here: "greenhouses.here", photoAlt: "greenhouses.photoAlt", photoNote: "greenhouses.photoNote",

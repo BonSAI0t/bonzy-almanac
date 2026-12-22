@@ -23,7 +23,7 @@ export const leatherLayer: MapLayer = {
     load: () => loadRugs().then((data) => ({ photos: data.photos, points: data.rugs })),
     photoDir: "leather/photos",
     color: animal,
-    groups: { of: animal, label: (group) => `leather.${group}` as Key },
+    groups: { of: animal, label: (group, t) => t(`leather.${group}` as Key) },
     keys: {
       label: "maps.layer.leather", intro: "leather.intro", leftOut: "leather.leftOut", all: "leather.all", count: "leather.count", name: "leather.rug",
       search: "leather.search", here: "leather.here", photoAlt: "leather.photoAlt", photoNote: "leather.photoNote",

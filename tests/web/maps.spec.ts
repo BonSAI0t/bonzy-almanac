@@ -24,7 +24,13 @@ test("the Maps tab opens every layer, each in one color, with no filters and the
   await expect(page.locator("#page h1")).toHaveText(en["nav.maps"] as string);
   await expect(page.locator('.tabs a[aria-current="page"]')).toHaveText(en["nav.maps"] as string);
   await expect(page).toHaveTitle(`${en["nav.maps"]} · The Bonzy Almanac`);
-  await expect(page.locator("#maplayers [data-layer]")).toHaveText(Object.entries(N).map(([layer, n]) => `${en[`maps.layer.${layer}`]} ${n}`));
+  const ZOMBIES = (JSON.parse(readFileSync("data/zombies.json", "utf8")) as { worlds: Record<string, { cells: unknown[] }> }).worlds;
+  await expect(page.locator("#maplayers [data-layer]")).toHaveText([
+    ...Object.entries(N).map(([layer, n]) => `${en[`maps.layer.${layer}`]} ${n}`),
+    `${en["maps.layer.zombies"]} ${ZOMBIES["tgsrr"]?.cells.length}`,
+    `${en["maps.layer.zombiesDefault"]} ${ZOMBIES["default"]?.cells.length}`,
+  ]);
+  // The zombie layers start off.
   await expect(pressed(page)).toHaveCount(5);
   await expect(page.locator("#traprows tr")).toHaveCount(ALL);
   await expect(page.locator("#trapcount")).toHaveText(`${ALL} on the map`);
@@ -98,7 +104,7 @@ test("a layer whose data fails to load is turned off and said so; the others sti
 });
 
 test("every layer failing says only that", async ({ page }) => {
-  await page.route(/\/data\/(traps|leather|greenhouses|power)\.json/, (route) => route.abort());
+  await page.route(/\/data\/(traps|leather|greenhouses|power|zombies)\.json/, (route) => route.abort());
   await open(page, { lang: "en", hash: "#maps" });
   await expect(page.locator("#traperror")).toHaveText(en["shell.error.load"] as string);
   await expect(page.locator("#maplayers")).toHaveCount(0);

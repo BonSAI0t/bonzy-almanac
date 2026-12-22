@@ -1,5 +1,5 @@
 // Loading the generated data (ARCHITECTURE.md, Boot). The only place JSON crosses into typed code.
-import { SCHEMA_VERSION, type Core, type Icons, type MapData, type Greenhouses, type Meta, type Power, type Rugs, type Traps } from "../types/data";
+import { SCHEMA_VERSION, type Core, type Icons, type MapData, type Greenhouses, type Meta, type Power, type Zombies, type Rugs, type Traps } from "../types/data";
 import type { Strings } from "./i18n";
 
 type NameMap = Record<string, string>;
@@ -112,6 +112,16 @@ export function loadPower(): Promise<Power> {
     throw error;
   });
   return power;
+}
+
+/** The zombie population map's data, fetched when the Maps page is first opened. */
+let zombies: Promise<Zombies> | null = null;
+export function loadZombies(): Promise<Zombies> {
+  zombies ??= fetchJson<Zombies>("data/zombies.json").catch((error: unknown) => {
+    zombies = null;
+    throw error;
+  });
+  return zombies;
 }
 
 /** The map's labels and tile index (data/map.json), fetched with the trap map. */

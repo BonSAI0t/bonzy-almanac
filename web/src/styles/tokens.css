@@ -25,6 +25,9 @@
   --layer-traps: #D55E00; --layer-leather: #CC79A7; --layer-greenhouses: #56B4E9; --layer-generators: #F0E442; --layer-propane: #0072B2;
   /* Generators by kind, and propane by tank or barbecue. */
   --gen: #D55E00; --gen-blue: #0072B2; --gen-yellow: #F0E442; --gen-old: #8C6D46;
+  /* Zombie population bands, light to dark. */
+  --layer-zombies: #D7301F; --layer-zombies-default: #FC8D59;
+  --zom-1: #FDD49E; --zom-2: #FC8D59; --zom-3: #D7301F; --zom-4: #7F0000;
   --propane-tank: #0072B2; --propane-bbq-tank: #009E73; --propane-bbq-empty: #9A9A9A;
   /* How-to-get markers (v1's colors). */
   --obtain-loot: #B07D2A; --obtain-forage: #5E9A4C; --obtain-farm: #7FA83C; --obtain-animals: #A0645A; --obtain-fishing: #4B86A8;
