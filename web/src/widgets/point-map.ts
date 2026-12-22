@@ -1,4 +1,4 @@
-// The Maps page: things placed in the world's map files (traps, leather rugs, greenhouses), each kind a layer that
+// The Maps page: things placed in the world's map files (traps, leather rugs, greenhouses, generators, propane), each kind a layer that
 // can be turned on and off, as dots on a grid of world squares and a list. The game's map lies under the dots when
 // its tiles load (map-layer.ts), but the page works as data alone (D7). The layers on and the view are kept in the
 // address (#maps:<layer>+<layer>:<x>,<y>,<width>; either part left out when it is the default), so a link opens
@@ -41,8 +41,9 @@ export type MapLayer = {
   /** The color class of an item (t-<color>, tokens.css), used when the layer is the only one on; with several
    *  on, each layer has one color (t-layer-<id>). */
   color: (item: string) => string;
-  /** A point's name when it is not an item (a greenhouse); without it the name is the item's, linked to its page. */
-  name?: (point: MapPoint, t: Ctx["t"]) => string;
+  /** A point's name when it is not an item (a greenhouse, a barbecue); without it, or when it gives null, the name
+   *  is the item's, linked to its page. */
+  name?: (point: MapPoint, t: Ctx["t"]) => string | null;
   /** The filter chips shown when the layer is the only one on: by item when absent; else each item's group and
    *  the group's label (the leather map's animals). */
   groups?: { of: (item: string) => string; label: (group: string) => Key };
@@ -128,12 +129,10 @@ export function pointMapPage(layers: MapLayer[]): Page {
           return [trap.x + half, trap.y + half];
         };
         const near = all.map((trap) => (map ? nearPlace(map, trap.x, trap.y) : ""));
-        const name = (trap: Trap): string => {
-          const layer = layerOf(trap);
-          return layer.name ? layer.name(trap, t) : itemName(names, trap.item);
-        };
+        const own = (trap: Trap): string | null => layerOf(trap).name?.(trap, t) ?? null;
+        const name = (trap: Trap): string => own(trap) ?? itemName(names, trap.item);
         /** The name, linked to the item's page when it is an item. */
-        const linked = (trap: Trap): Raw => (layerOf(trap).name ? html`${name(trap)}` : html`<a href="#item:${encodeURIComponent(trap.item)}">${name(trap)}</a>`);
+        const linked = (trap: Trap): Raw => (own(trap) !== null ? html`${name(trap)}` : html`<a href="#item:${encodeURIComponent(trap.item)}">${name(trap)}</a>`);
         /** The lab's in-game photo of a spot, in the static repo (SCHEMA.md). */
         const photo = (trap: Trap): string | null => {
           const photos = loaded[trap.layer]?.photos;

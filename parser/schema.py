@@ -129,6 +129,10 @@ TYPES: dict[str, Any] = {
     "Greenhouse": O(x=INT, y=INT, z=INT, x1=INT, y1=INT, x2=INT, y2=INT, squares=INT, photo=BOOL),
     "Greenhouses": O(schema=INT, game_build=STR, scanned_at=STR, scan=STR, left_out=O(basement=INT),
                      photos=N(STR), greenhouses=L(R("Greenhouse"))),
+    "PowerThing": O(x=INT, y=INT, z=INT, kind=E("generator", "propane_tank", "propane_bbq"), item=N(R("ItemId")),
+                    tank=N(BOOL), photo=BOOL),
+    "Power": O(schema=INT, game_build=STR, scanned_at=STR, scan=STR, left_out=O(basement=INT), photos=N(STR),
+               things=L(R("PowerThing"))),
     "MapLabel": O(name=STR, kind=E("town", "place", "building", "forest", "water"), x=INT, y=INT),
     "MapData": O(schema=INT, game_build=STR, tile=INT, extent=O(x=INT, y=INT), labels=L(R("MapLabel")),
                  tiles=M(L(T(INT, INT)))),
@@ -319,6 +323,16 @@ def main(argv: list[str]) -> int:
             build = json.load(open(meta_p, encoding="utf-8"))["game_build"]
             if _build_key(green["game_build"]) > _build_key(build):
                 errs.append(f"greenhouses.json is of {green['game_build']}, newer than meta.json's {build}")
+    power_p = os.path.join(data, "power.json")
+    if os.path.exists(power_p):
+        power = json.load(open(power_p, encoding="utf-8"))
+        errs += validate("Power", power)
+        if os.path.exists(core_p) and os.path.exists(meta_p) and not errs:
+            items = json.load(open(core_p, encoding="utf-8"))["items"]
+            build = json.load(open(meta_p, encoding="utf-8"))["game_build"]
+            errs += [f"power.json: {t['item']} is not an item" for t in power["things"] if t["item"] is not None and t["item"] not in items]
+            if _build_key(power["game_build"]) > _build_key(build):
+                errs.append(f"power.json is of {power['game_build']}, newer than meta.json's {build}")
     map_p = os.path.join(data, "map.json")
     if os.path.exists(map_p):
         mapdata = json.load(open(map_p, encoding="utf-8"))

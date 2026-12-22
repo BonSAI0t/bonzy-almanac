@@ -29,6 +29,15 @@
 .t-layer-traps { --c: var(--layer-traps); }
 .t-layer-leather { --c: var(--layer-leather); }
 .t-layer-greenhouses { --c: var(--layer-greenhouses); }
+.t-layer-generators { --c: var(--layer-generators); }
+.t-layer-propane { --c: var(--layer-propane); }
+.t-gen { --c: var(--gen); }
+.t-gen-blue { --c: var(--gen-blue); }
+.t-gen-yellow { --c: var(--gen-yellow); }
+.t-gen-old { --c: var(--gen-old); }
+.t-propane-tank { --c: var(--propane-tank); }
+.t-propane-bbq-tank { --c: var(--propane-bbq-tank); }
+.t-propane-bbq-empty { --c: var(--propane-bbq-empty); }
 .trapcols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--gap-4); align-items: start; }
 .trapmap { min-width: 0; }
 .trapframe { position: relative; }

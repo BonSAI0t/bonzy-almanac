@@ -1,13 +1,20 @@
-// The Maps page's layers: traps, leather rugs and greenhouses on one map, turned on and off, kept in the address,
-// and the old addresses of the three maps. Each layer's own data, filters and photos are tested in traps.spec.ts,
-// leather.spec.ts and greenhouses.spec.ts.
+// The Maps page's layers: traps, leather rugs, greenhouses, generators and propane on one map, turned on and off, kept in the address,
+// and the old addresses of the three first maps. Each layer's own data, filters and photos are tested in
+// traps.spec.ts, leather.spec.ts, greenhouses.spec.ts and power.spec.ts.
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { expectNoOverflow, open, watchErrors } from "./helpers";
 
 const count = (file: string, list: string): number => (JSON.parse(readFileSync(`data/${file}.json`, "utf8")) as Record<string, unknown[]>)[list]!.length;
-const N = { traps: count("traps", "traps"), leather: count("leather", "rugs"), greenhouses: count("greenhouses", "greenhouses") };
-const ALL = N.traps + N.leather + N.greenhouses;
+const POWER = (JSON.parse(readFileSync("data/power.json", "utf8")) as { things: { kind: string }[] }).things;
+const N = {
+  traps: count("traps", "traps"),
+  leather: count("leather", "rugs"),
+  greenhouses: count("greenhouses", "greenhouses"),
+  generators: POWER.filter((t) => t.kind === "generator").length,
+  propane: POWER.filter((t) => t.kind !== "generator").length,
+};
+const ALL = Object.values(N).reduce((a, b) => a + b, 0);
 const strings = (code: string): Record<string, string> => JSON.parse(readFileSync(`i18n/${code}.json`, "utf8"));
 const en = strings("en");
 const pressed = (page: import("@playwright/test").Page) => page.locator('#maplayers [aria-pressed="true"]');
@@ -17,21 +24,22 @@ test("the Maps tab opens every layer, each in one color, with no filters and the
   await expect(page.locator("#page h1")).toHaveText(en["nav.maps"] as string);
   await expect(page.locator('.tabs a[aria-current="page"]')).toHaveText(en["nav.maps"] as string);
   await expect(page).toHaveTitle(`${en["nav.maps"]} · The Bonzy Almanac`);
-  await expect(page.locator("#maplayers [data-layer]")).toHaveText([`${en["maps.layer.traps"]} ${N.traps}`, `${en["maps.layer.leather"]} ${N.leather}`, `${en["maps.layer.greenhouses"]} ${N.greenhouses}`]);
-  await expect(pressed(page)).toHaveCount(3);
+  await expect(page.locator("#maplayers [data-layer]")).toHaveText(Object.entries(N).map(([layer, n]) => `${en[`maps.layer.${layer}`]} ${n}`));
+  await expect(pressed(page)).toHaveCount(5);
   await expect(page.locator("#traprows tr")).toHaveCount(ALL);
   await expect(page.locator("#trapcount")).toHaveText(`${ALL} on the map`);
   await expect(page.locator(".traplist th").first()).toHaveText(en["maps.name"] as string);
   await expect(page.locator("#trapq")).toHaveAttribute("placeholder", en["maps.search"] as string);
   await expect(page.locator("#traptypes")).toBeHidden();
   for (const [layer, n] of Object.entries(N)) await expect(page.locator(`#trapsvg circle.t-layer-${layer}`)).toHaveCount(n);
-  await expect(page.locator(".mapnote")).toHaveCount(3);
+  await expect(page.locator(".mapnote")).toHaveCount(5);
   await expect(page.locator(".mapnote[open]")).toHaveCount(0);
   await expect(page).toHaveURL(/#maps$/);
 });
 
 test("layers turn on and off, kept in the address; one on alone brings its filters, words and notes", async ({ page }) => {
   await open(page, { lang: "en", hash: "#maps" });
+  for (const layer of ["generators", "propane"]) await page.locator(`#maplayers [data-layer="${layer}"]`).click();
   await page.locator('#maplayers [data-layer="traps"]').click();
   await expect(page).toHaveURL(/#maps:leather\+greenhouses$/);
   await expect(page.locator("#traprows tr")).toHaveCount(N.leather + N.greenhouses);
@@ -86,11 +94,11 @@ test("a layer whose data fails to load is turned off and said so; the others sti
   await open(page, { lang: "en", hash: "#maps" });
   await expect(page.locator("#traperror")).toHaveText(en["shell.error.load"] as string);
   await expect(page.locator('#maplayers [data-layer="leather"]')).toBeDisabled();
-  await expect(page.locator("#traprows tr")).toHaveCount(N.traps + N.greenhouses);
+  await expect(page.locator("#traprows tr")).toHaveCount(ALL - N.leather);
 });
 
 test("every layer failing says only that", async ({ page }) => {
-  await page.route(/\/data\/(traps|leather|greenhouses)\.json/, (route) => route.abort());
+  await page.route(/\/data\/(traps|leather|greenhouses|power)\.json/, (route) => route.abort());
   await open(page, { lang: "en", hash: "#maps" });
   await expect(page.locator("#traperror")).toHaveText(en["shell.error.load"] as string);
   await expect(page.locator("#maplayers")).toHaveCount(0);

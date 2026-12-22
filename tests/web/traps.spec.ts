@@ -66,7 +66,7 @@ test("a type button shows only that trap, and the choice and layer are kept unti
   await page.locator('.tabs a[data-page="maps"]').click();
   // The logo link starts over: every layer on, no filter.
   await expect(page).toHaveURL(/#maps$/);
-  await expect(page.locator('#maplayers [aria-pressed="true"]')).toHaveCount(3);
+  await expect(page.locator('#maplayers [aria-pressed="true"]')).toHaveCount(5);
   await expect(page.locator("#traptypes")).toBeHidden();
 });
 

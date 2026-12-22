@@ -14,7 +14,7 @@ export type Route = {
 };
 
 /** The Maps page's layers (pages/maps LAYERS); each was a page of its own, and its old address opens the map with it. */
-const MAP_LAYERS = ["traps", "leather", "greenhouses"];
+const MAP_LAYERS = ["traps", "leather", "greenhouses", "generators", "propane"];
 
 // v1 addresses that moved.
 const V1_PAGES: Record<string, PageId> = { recipes: "items" };

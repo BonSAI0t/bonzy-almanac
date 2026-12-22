@@ -298,6 +298,31 @@ interface Greenhouse { x: number; y: number; z: number; x1: number; y1: number; 
 
 Its photo is at `<staticBase>greenhouses/photos/<photos>/<x>_<y>_<z>.jpg` (1280×720 JPG, the room's middle at its center).
 
+## data/power.json
+
+Written by `parser/power.py` from the lab's power scan (DATA.md, Map export). The Maps page's generators and propane layers read it.
+
+```ts
+interface Power {
+  schema: number;
+  game_build: string;                 // as traps.json
+  scanned_at: string;
+  scan: string;                       // "sha256:…" of the scan CSV
+  left_out: { basement: number };     // objects in seeded basements
+  photos: string | null;              // the game build of the lab's photos, or null when there are none
+  things: PowerThing[];               // sorted by x, y, z; one per object
+}
+interface PowerThing {
+  x: number; y: number; z: number;
+  kind: "generator" | "propane_tank" | "propane_bbq";
+  item: ItemId | null;                // what picking it up gives (a generator item or Base.PropaneTank); null for a barbecue
+  tank: boolean | null;               // a barbecue: whether it has its propane tank (from its sprite); null otherwise
+  photo: boolean;
+}
+```
+
+Its photo is at `<staticBase>power/photos/<photos>/<x>_<y>_<z>.jpg` (1280×720 JPG, the object at its center).
+
 ## data/icons.json
 
 Written by `parser/icons.py` (DATA.md, Icons).
